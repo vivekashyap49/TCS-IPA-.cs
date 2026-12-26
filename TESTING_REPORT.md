@@ -2,14 +2,16 @@
 
 ## Result
 
-- Latest completed GitHub Actions run: [#51993152749](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51993152749)
+- Latest completed full regression run before the IPA43–IPA45 test-script repair: [#51994844773](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51994844773)
 - Runtime: .NET 8
 - Full project build: **Passed**
-- Regression scenarios: **207 passed, 7 failed**
-- IPA39: all six dedicated Vegetable-selection scenarios passed.
-- IPA40: all seven dedicated Cars scenarios passed.
-- The remaining failures are in existing scenarios for IPA18 (strict VSWR threshold/stable tie ordering), IPA20 (search-result ID ordering), IPA23 (exact 80% grade boundary), IPA27 (three circle/rate filtering and ordering cases), and IPA28 (first qualifying team in input order).
-- The complete repository regression suite is **not yet green**. These seven failures must be reconciled before claiming a clean full-suite verification.
+- The test script stopped after the fourth IPA43 scenario because the fifth IPA43 call had a malformed expected-output argument (`$3: unbound variable`). IPA44 and later tests did not run in that attempt.
+- IPA41: all seven dedicated scenarios passed.
+- IPA42: all five dedicated scenarios passed.
+- IPA43: first four dedicated scenarios passed; final scenario is being rerun after correcting the test script.
+- IPA44 and IPA45: dedicated tests added/corrected and awaiting the next run.
+- Earlier completed full-suite baseline: **207 passed, 7 failed**. Known unrelated failures remain in IPA18, IPA20, IPA23, IPA27 (three scenarios), and IPA28.
+- Do not treat the full repository suite as green until the corrected run completes and all remaining failures are reconciled.
 
 ## Coverage
 
