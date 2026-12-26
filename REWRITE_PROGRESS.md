@@ -39,7 +39,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA21 — Fruits**: rewritten to return the required Fruits object (rather than the Java source's integer ID), using one-pass maximum selection with strict rating > threshold; detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA22 — Associates**: rewritten using a one-pass List-based filter; case-insensitive technology matching, experience divisible by five, original order preserved, null on no matches; detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA23 — Institution**: rewritten to return one Institution object per the written contract, calculate and assign grade in the method, sum all clearance counts by case-insensitive location, and use floating-point rating arithmetic. Detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
-- [ ] IPA24
+- [ ] **IPA24 — Inventory**: rewritten with one-pass List filtering, inclusive threshold limit, correct status boundaries and correction of Java's `Critical Falling` typo to the question's `Critical Filling`. Detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] IPA25
 - [ ] IPA26
 - [ ] IPA27
