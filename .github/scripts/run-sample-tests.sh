@@ -4095,7 +4095,7 @@ Onion
 INPUT
 
 # IPA40 - Cars
-run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+run_input_sample "IPA40 original sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
 Mercedes
 S-Class
 2020
@@ -4114,6 +4114,132 @@ F-PACE
 1100000
 Audi
 A4
+INPUT
+
+run_input_sample "IPA40 no make/model match" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\nSorry - No car is available' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Honda
+Civic
+INPUT
+
+run_input_sample "IPA40 case-insensitive make and model with maximum at last position" "IPA40/IPA40.cs" $'Tesla\nModel 3\n80000.0\n2022\n2020\n45000.0' <<'INPUT'
+Ford
+Focus
+2018
+20000
+Toyota
+Camry
+2020
+45000
+Honda
+Civic
+2019
+30000
+Tesla
+Model 3
+2022
+80000
+tOyOtA
+cAMry
+INPUT
+
+run_input_sample "IPA40 maximum at first position" "IPA40/IPA40.cs" $'Porsche\n911\n90000.0\n2024\n2021\n40000.0' <<'INPUT'
+Porsche
+911
+2024
+90000
+BMW
+3-Series
+2019
+50000
+Audi
+A3
+2020
+25000
+Lexus
+ES
+2021
+40000
+Lexus
+ES
+INPUT
+
+run_input_sample "IPA40 equal maximum prices keep first car" "IPA40/IPA40.cs" $'Beta\nB\n350.0\n2021\n2022\n350.0' <<'INPUT'
+Alpha
+A
+2020
+200
+Beta
+B
+2021
+350
+Gamma
+C
+2022
+350
+Delta
+D
+2023
+100
+gamma
+c
+INPUT
+
+run_input_sample "IPA40 duplicate make/model returns first match" "IPA40/IPA40.cs" $'Toyota\nCamry\n35000.0\n2022\n2018\n25000.0' <<'INPUT'
+Toyota
+Camry
+2018
+25000
+Honda
+City
+2019
+18000
+Toyota
+Camry
+2022
+35000
+Kia
+Seltos
+2021
+30000
+TOYOTA
+CAMRY
+INPUT
+
+run_input_sample "IPA40 decimal prices retain decimal values" "IPA40/IPA40.cs" $'CarC\nModelC\n12.5\n2022\n2023\n11.125' <<'INPUT'
+CarA
+ModelA
+2020
+10.25
+CarB
+ModelB
+2021
+9.75
+CarC
+ModelC
+2022
+12.5
+CarD
+ModelD
+2023
+11.125
+carD
+modelD
 INPUT
 
 # IPA41 - Bank accounts
