@@ -427,6 +427,54 @@ AIG
 Xplore
 INPUT
 
+run_input_sample "IPA06 case-insensitive project and smallest priority" "IPA06/IPA6.cs" $'30\nReporterC\nAssigneeC' <<'INPUT'
+10
+ReporterA
+AssigneeA
+1
+Other
+20
+ReporterB
+AssigneeB
+4
+AIG
+30
+ReporterC
+AssigneeC
+2
+aig
+40
+ReporterD
+AssigneeD
+3
+AIG
+AiG
+INPUT
+
+run_input_sample "IPA06 equal priority keeps first matching ticket" "IPA06/IPA6.cs" $'71\nFirst Reporter\nFirst Assignee' <<'INPUT'
+71
+First Reporter
+First Assignee
+1
+AIG
+72
+Second Reporter
+Second Assignee
+1
+aig
+73
+Other Reporter
+Other Assignee
+1
+Other
+74
+Fourth Reporter
+Fourth Assignee
+2
+AIG
+AIG
+INPUT
+
 # IPA07 - SIM circle transfer
 run_input_sample "IPA07 sample" "IPA07/IPA7.cs" $'4 kiran KOL 2.2\n5 vijay KOL 1.8\n2 chetan KOL 1.6' <<'INPUT'
 1
