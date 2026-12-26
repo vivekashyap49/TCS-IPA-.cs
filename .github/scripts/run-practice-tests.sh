@@ -431,6 +431,94 @@ run_case "Unique input remains unchanged" "Practice/First_Longest_Nonrepeated_Su
 abc
 INPUT
 
+
+run_case "Characters at zero-based odd indexes" "Practice/Character_odd_place.cs" "rjt" <<'INPUT'
+Arijit
+INPUT
+
+run_case "Words with consecutive vowels" "Practice/Consecutive2vowels.cs" "2" <<'INPUT'
+I enjoy eating spaghetti and meatballs for dinner
+INPUT
+
+run_case "Consonants at one-based odd positions" "Practice/Consonent_OddPosition.cs" "hs" <<'INPUT'
+Arijit Ghosh
+INPUT
+
+run_case "Count vowels consonants and digits" "Practice/CountVowel.cs" $'Vowel : 3\nConsonant : 7\nNumber : 3' <<'INPUT'
+Hello World 123!
+INPUT
+
+run_case "Count lowercase letters" "Practice/Count_LowerCase.cs" "3" <<'INPUT'
+AriJIt
+INPUT
+
+run_case "Count words with repeated spaces and tabs" "Practice/Count_Word.cs" "Number of word : 4" <<'INPUT'
+Kalyani  Government	Engineering College
+INPUT
+
+run_case "Fibonacci numbers up to twenty" "Practice/Fibonacci.cs" "0 1 1 2 3 5 8 13" <<'INPUT'
+20
+INPUT
+
+run_case "Fibonacci includes zero limit" "Practice/Fibonacci.cs" "0" <<'INPUT'
+0
+INPUT
+
+run_case "Find word count while ignoring punctuation and case" "Practice/Find_CountWord.cs" "Number of that word present in the Sentence : 3" <<'INPUT'
+Home, Sweet Home! home.
+HOME
+INPUT
+
+run_case "Split sentence into non-empty words" "Practice/IPA_practice1.cs" $'Kalyani\nGovt\nEng\nCollege' <<'INPUT'
+Kalyani   Govt Eng College
+INPUT
+
+run_case "Find largest word" "Practice/LargestWord.cs" "The largest string is: funny" <<'INPUT'
+He is so funny boy
+INPUT
+
+run_case "Find majority element" "Practice/Majority.cs" "The element : 2" <<'INPUT'
+7
+1 2 3 2 2 2 5
+INPUT
+
+run_case "No majority element" "Practice/Majority.cs" "There are no elements" <<'INPUT'
+4
+1 2 3 4
+INPUT
+
+run_case "Character frequencies preserve first appearance order" "Practice/Occurance.cs" $'b: 1\na: 3\nn: 2' <<'INPUT'
+banana
+INPUT
+
+run_case "Character frequencies ignore whitespace" "Practice/Occurance.cs" $'a: 2\nb: 1' <<'INPUT'
+a b
+a
+INPUT
+
+run_case "Palindrome string" "Practice/Palindrome.cs" "Palindrome" <<'INPUT'
+pop
+INPUT
+
+run_case "Palindrome check is case sensitive" "Practice/Palindrome.cs" "None" <<'INPUT'
+Papa
+INPUT
+
+run_case "Empty string is not treated as a palindrome" "Practice/Palindrome.cs" "None" <<'INPUT'
+INPUT
+
+run_case "Positive perfect square" "Practice/PerfectSquareOrNot.cs" "Perfect Square" <<'INPUT'
+49
+INPUT
+
+run_case "Negative number is not a perfect square" "Practice/PerfectSquareOrNot.cs" "Not a perfect square" <<'INPUT'
+-4
+INPUT
+
+run_case "Large non-square integer" "Practice/PerfectSquareOrNot.cs" "Not a perfect square" <<'INPUT'
+2147483647
+INPUT
+
 echo "========================================"
 echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then

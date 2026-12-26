@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Practice_Common;
 
 namespace Practice_Majority
 {
@@ -7,34 +8,43 @@ namespace Practice_Majority
     {
         public static void Main(string[] args)
         {
-            int n = int.Parse(Console.ReadLine());
-            int[] values = new int[n];
+            TokenReader reader = new TokenReader();
+            int size = reader.ReadInt();
 
-            for (int i = 0; i < n; i++)
-                values[i] = int.Parse(Console.ReadLine());
-
-            HashSet<int> checkedValues = new HashSet<int>();
-            bool found = false;
-
-            for (int i = 0; i < n; i++)
+            if (size <= 0)
             {
-                if (!checkedValues.Add(values[i]))
-                    continue;
+                Console.WriteLine("There are no elements");
+                return;
+            }
 
-                int count = 0;
-                for (int j = 0; j < n; j++)
-                    if (values[j] == values[i])
-                        count++;
+            int[] values = new int[size];
+            Dictionary<int, int> frequencies = new Dictionary<int, int>();
 
-                if (count > n / 2)
+            for (int i = 0; i < size; i++)
+            {
+                values[i] = reader.ReadInt();
+
+                if (frequencies.ContainsKey(values[i]))
                 {
-                    Console.WriteLine("The element : " + values[i]);
-                    found = true;
+                    frequencies[values[i]]++;
+                }
+                else
+                {
+                    frequencies[values[i]] = 1;
                 }
             }
 
-            if (!found)
-                Console.WriteLine("There are no elements");
+            // Scan original order so output behaviour remains deterministic.
+            foreach (int value in values)
+            {
+                if (frequencies[value] > size / 2)
+                {
+                    Console.WriteLine("The element : " + value);
+                    return;
+                }
+            }
+
+            Console.WriteLine("There are no elements");
         }
     }
 }
