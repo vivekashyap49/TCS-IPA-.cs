@@ -159,7 +159,7 @@ F
 30
 INPUT
 
-run_case "Second-lowest distinct salary returns one Employee object" "Practice/2nd_Lowest_Salary/Solution.cs" $'2#B\n2' <<'INPUT'
+run_case "Second-lowest distinct salary returns all tied employees" "Practice/2nd_Lowest_Salary/Solution.cs" $'2#B\n3#C\n2' <<'INPUT'
 4
 1
 A
@@ -184,7 +184,7 @@ F
 30
 INPUT
 
-run_case "Second-lowest distinct salary skips duplicate minimum values" "Practice/2nd_Lowest_Salary/Solution.cs" $'3#C\n2' <<'INPUT'
+run_case "Second-lowest distinct salary skips duplicate minimum values and returns ties" "Practice/2nd_Lowest_Salary/Solution.cs" $'3#C\n4#D\n2' <<'INPUT'
 4
 1
 A
@@ -207,6 +207,31 @@ D
 F
 200
 30
+INPUT
+
+run_case "Second-lowest salary returns tied employees in original input order" "Practice/2nd_Lowest_Salary/Solution.cs" $'1#A\n4#D\n2' <<'INPUT'
+4
+1
+A
+25
+M
+200
+2
+B
+30
+F
+100
+3
+C
+35
+M
+300
+4
+D
+25
+F
+200
+25
 INPUT
 
 run_case "Second-lowest salary returns null for one employee" "Practice/2nd_Lowest_Salary/Solution.cs" $'Null\n1' <<'INPUT'
