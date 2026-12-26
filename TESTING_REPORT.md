@@ -2,12 +2,12 @@
 
 ## Result
 
-- GitHub Actions run: [#51970846739 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51970846739)
+- GitHub Actions run: [#51971770686 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51971770686)
 - Runtime: .NET 8
 - Full project build: **Passed**
 - Build warnings: **0**
 - Build errors: **0**
-- Regression scenarios: **102 passed, 0 failed**
+- Regression scenarios: **107 passed, 0 failed**
 
 ## Coverage
 
@@ -24,6 +24,7 @@
 - Two additional IPA08 regression cases verify aggregation across all hotels booked in a month, case-insensitive month/Wi-Fi matching, selection by second-highest `totalBill` rather than hotel ID, and exact month-token matching.
 - Two additional IPA09 regression cases verify that title matching is case-sensitive, all tied maximum-price books are printed, and the required message appears when the requested title is absent.
 - Three additional IPA10 regression cases verify exact case-sensitive branch matching, exclusion of employees who do not use company transport from the branch count, second-highest rating selection only among non-transport users, and the all-employees-use-transport case.
+- Four additional IPA11 regression cases verify case-insensitive skill and level matching, the no-such-skill messages, the inclusive 20-point eligibility threshold, and rejection of a matching player with fewer than 20 points.
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
 

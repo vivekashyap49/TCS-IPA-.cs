@@ -61,7 +61,8 @@ The existing Java-to-C# translations are being reviewed and rewritten incrementa
 - **IPA08:** rewritten in idiomatic C#; detailed guide added at `IPA08/SOLUTION.md`. Fixes the monthly aggregation early return, compares the exact month token case-insensitively, and selects the second-highest matching Hotel by `totalBill` in one pass.
 - **IPA09:** rewritten in idiomatic C#; detailed guide added at `IPA09/SOLUTION.md`. Enforces case-sensitive title search, returns every book tied at the maximum price to preserve the supplied sample, and prints the required no-match message.
 - **IPA10:** rewritten in idiomatic C#; detailed guide added at `IPA10/SOLUTION.md`. Counts employees using company transport in an exact case-sensitive branch and finds the second-highest rating among non-transport users in one pass.
-- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 102 regression scenarios passed with 0 failures in GitHub Actions run [#51970846739](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51970846739).
+- **IPA11:** rewritten in idiomatic C#; detailed guide added at `IPA11/SOLUTION.md`. Sums all players with a case-insensitive skill match and returns the matching Player object only when both skill and level match and points are at least 20.
+- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 107 regression scenarios passed with 0 failures in GitHub Actions run [#51971770686](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51971770686).
 - **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 
