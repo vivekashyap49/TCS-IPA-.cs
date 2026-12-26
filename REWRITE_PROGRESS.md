@@ -74,13 +74,17 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## Standalone practice programs
 
-- [ ] Source-by-source quality review of all 71 standalone practice programs under `Practice/` remains in progress. All 71 programs have automated regression coverage; all 130 practice scenarios passed in run [#348](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52009272613).
+- [x] Source-by-source quality review of all 71 standalone practice programs under `Practice/` completed. Each C# program was compared with its matching Java source and, where available, the written question. The review led to stricter sign validation in `evencheck.cs`, restoring the required `for` loop in `Sum_Upto_n.cs`, and restoring the Java helper API in `PlayerIPA.cs`.
+- All 71 programs have automated regression coverage. Run [#354](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52011696783) passed all 136 Practice scenarios. The follow-up PlayerIPA compatibility commit `eb24c953` is awaiting run [#355](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52012532137).
+- **Interpretation note — second-lowest salary:** the written question asks for one Employee, while the Java reference returns an array of all employees tied at the second-lowest distinct salary. The C# implementation follows the written singular contract and returns the first such employee in input order.
 
 ## Verification baseline
 
-- Latest full .NET 8 build and regression run: [#348](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52009272613), commit `2eadddf0d66682dc1714db9f2633164da075bc15`.
+- Latest fully completed .NET 8 build and regression run: [#354](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52011696783), code commit `d8cc81688bc1e7a56ff32ac5f11e02b20570c5a0`.
 - The full project build succeeded with **0 warnings and 0 errors**.
 - **271 IPA regression scenarios passed; 0 failed.**
-- **130 standalone Practice regression scenarios passed; 0 failed.**
+- **136 standalone Practice regression scenarios passed; 0 failed.**
+- **407 total regression scenarios passed; 0 failed.**
 - All 54 IPA folders available in the source repository are covered by the IPA regression script; IPA47 does not exist.
-- All 71 standalone Practice programs are included in the automated test coverage (130 scenarios). Source-by-source quality review remains in progress.
+- All 71 standalone Practice programs are included in automated test coverage (136 scenarios), and the source-by-source review is complete.
+- The later PlayerIPA API-compatibility commit `eb24c9539ce8c9014df559e473f1a5fd6ee53988` is undergoing full CI verification in run [#355](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52012532137).
