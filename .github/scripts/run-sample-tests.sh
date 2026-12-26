@@ -121,16 +121,17 @@ run_harness_sample() {
     local name="$1"
     local source_file="$2"
     local expected="$3"
+    local project_namespace="${source_file%%/*}"
     local temp_dir actual
     temp_dir="$(mktemp -d)"
-    cat > "$temp_dir/Sample.csproj" <<'EOF'
+    cat > "$temp_dir/Sample.csproj" <<EOF
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <StartupObject>IPA52RegressionHarness</StartupObject>
+    <StartupObject>${project_namespace}RegressionHarness</StartupObject>
   </PropertyGroup>
 </Project>
 EOF
@@ -5697,8 +5698,8 @@ public static class IPA53RegressionHarness
 }
 CSHARP
 
-# IPA54 - Course count
-run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+# IPA54 - Count courses by mode, rating and certificate
+run_input_sample "IPA54 sample 1 - one qualifying course" "IPA54/Solution.cs" $'1' <<'INPUT'
 1001
 Java
 5
@@ -5722,7 +5723,8 @@ False
 3
 Online
 INPUT
-run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+
+run_input_sample "IPA54 sample 2 - no qualifying course" "IPA54/Solution.cs" $'No course found' <<'INPUT'
 1001
 Java
 5
@@ -5746,6 +5748,154 @@ False
 5
 Offline
 INPUT
+
+run_input_sample "IPA54 case-insensitive mode and inclusive rating" "IPA54/Solution.cs" $'2' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+CSharp
+3
+ONLINE
+True
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+online
+INPUT
+
+run_harness_sample "IPA54 filtering conditions, boundaries and null safety" "IPA54/Solution.cs" $'PASS: all three conditions are required\nPASS: mode matching ignores letter case\nPASS: rating threshold is inclusive\nPASS: course below minimum rating is excluded\nPASS: course without certificate is excluded\nPASS: every qualifying course is counted\nPASS: fractional rating threshold is handled\nPASS: no matching mode returns zero\nPASS: null and empty arrays return zero\nPASS: null course entries are skipped\nPASS: null requested mode returns zero\nPASS: Course properties support get and set' <<'CSHARP'
+using System;
+using IPA54;
+
+public static class IPA54RegressionHarness
+{
+    private static void AssertEqual(string label, int expected, int actual)
+    {
+        if (expected != actual)
+        {
+            throw new Exception(
+                label + ": expected " + expected + ", got " + actual);
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    private static void AssertTrue(string label, bool condition)
+    {
+        if (!condition)
+        {
+            throw new Exception(label + ": expected true");
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    public static void Main()
+    {
+        Course[] courses =
+        {
+            new Course(1, "Java", 5.0, "Online", true),
+            new Course(2, "CSharp", 3.0, "ONLINE", true),
+            new Course(3, "HTML", 4.0, "Offline", true),
+            new Course(4, "JavaScript", 2.0, "Online", false),
+            new Course(5, "Python", 4.5, "Online", false)
+        };
+
+        AssertEqual(
+            "all three conditions are required",
+            1,
+            Solution.CountCourse(courses, "Online", 4.0));
+
+        AssertEqual(
+            "mode matching ignores letter case",
+            2,
+            Solution.CountCourse(courses, "oNlInE", 3.0));
+
+        AssertEqual(
+            "rating threshold is inclusive",
+            2,
+            Solution.CountCourse(courses, "Online", 3.0));
+
+        AssertEqual(
+            "course below minimum rating is excluded",
+            1,
+            Solution.CountCourse(courses, "Online", 4.6));
+
+        AssertEqual(
+            "course without certificate is excluded",
+            0,
+            Solution.CountCourse(courses, "Online", 5.1));
+
+        AssertEqual(
+            "every qualifying course is counted",
+            2,
+            Solution.CountCourse(courses, "Online", 3.0));
+
+        Course[] fractional =
+        {
+            new Course(6, "Data", 4.25, "Hybrid", true),
+            new Course(7, "Cloud", 4.24, "Hybrid", true)
+        };
+
+        AssertEqual(
+            "fractional rating threshold is handled",
+            1,
+            Solution.CountCourse(fractional, "Hybrid", 4.25));
+
+        AssertEqual(
+            "no matching mode returns zero",
+            0,
+            Solution.CountCourse(courses, "Hybrid", 1.0));
+
+        AssertTrue(
+            "null and empty arrays return zero",
+            Solution.CountCourse(null, "Online", 1.0) == 0 &&
+            Solution.CountCourse(Array.Empty<Course>(), "Online", 1.0) == 0);
+
+        Course[] withNull =
+        {
+            null,
+            new Course(8, "Go", 4.0, "Online", true)
+        };
+
+        AssertEqual(
+            "null course entries are skipped",
+            1,
+            Solution.CountCourse(withNull, "Online", 3.0));
+
+        AssertEqual(
+            "null requested mode returns zero",
+            0,
+            Solution.CountCourse(courses, null, 1.0));
+
+        Course mutable = new Course(9, "Rust", 3.5, "Offline", false);
+        mutable.CourseId = 10;
+        mutable.CourseName = "Kotlin";
+        mutable.CourseRating = 4.5;
+        mutable.Mode = "Online";
+        mutable.HaveCertificate = true;
+
+        AssertTrue(
+            "Course properties support get and set",
+            mutable.CourseId == 10 &&
+            mutable.CourseName == "Kotlin" &&
+            mutable.CourseRating == 4.5 &&
+            mutable.Mode == "Online" &&
+            mutable.HaveCertificate);
+    }
+}
+CSHARP
 
 # IPA55 - Resort average price
 run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
