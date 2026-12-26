@@ -17,3 +17,5 @@ jobs:
         run: dotnet build TCS-IPA-CSharp.csproj --configuration Release
       - name: Run sample regression tests
         run: bash .github/scripts/run-sample-tests.sh
+      - name: Run standalone Practice regression tests
+        run: bash .github/scripts/run-practice-tests.sh

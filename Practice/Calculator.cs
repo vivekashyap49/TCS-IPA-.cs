@@ -1,57 +1,103 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
+using Practice_Common;
+
 namespace Practice_Calculator
 {
-/*
-Write a Java program to implement a simple calculator. The program should prompt the user to enter two numbers and an 
-operator (+, -, *, or /) and then perform the corresponding operation and display the result.
+    public class Calculator
+    {
+        public static void Main(string[] args)
+        {
+            TokenReader reader = new TokenReader();
 
-For example, if the user enters 4, 5, and +, the program should display 9 as the result. Similarly, if the user enters 10, 3, 
-and *, the program should display 30 as the result.
+            Console.Write("Enter 1st number: ");
+            if (!decimal.TryParse(
+                reader.ReadToken(),
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out decimal first))
+            {
+                Console.WriteLine("Invalid number");
+                return;
+            }
 
-Your program should handle invalid inputs gracefully, for example, if the user enters an operator that is not one of the four 
-allowed operators or if the user enters non-numeric inputs. 
-*/
+            Console.Write("Enter 2nd number: ");
+            if (!decimal.TryParse(
+                reader.ReadToken(),
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out decimal second))
+            {
+                Console.WriteLine("Invalid number");
+                return;
+            }
 
-public class Calculator {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        Console.Write("Enter 1st number: ");
-        int a = sc.nextInt();sc.nextLine();
-        Console.Write("Enter 2nd number: ");
-        int b = sc.nextInt();sc.nextLine();
-        Console.Write("Enter operator: ");
-        char op = sc.nextLine()[0];
+            Console.Write("Enter operator: ");
+            string operatorText = reader.ReadToken();
 
-        if(op == '+')
-        {
-            Console.WriteLine(a+" "+op+" "+b+" = "+(a+b));
+            if (operatorText.Length != 1)
+            {
+                Console.WriteLine("Invalid operator");
+                return;
+            }
+
+            char operation = operatorText[0];
+
+            if (!TryCalculate(first, second, operation, out decimal result, out string error))
+            {
+                Console.WriteLine(error);
+                return;
+            }
+
+            Console.WriteLine(
+                first.ToString("G", CultureInfo.InvariantCulture) + " " +
+                operation + " " +
+                second.ToString("G", CultureInfo.InvariantCulture) + " = " +
+                result.ToString("G", CultureInfo.InvariantCulture));
         }
-        else if(op == '-')
+
+        public static bool TryCalculate(
+            decimal first,
+            decimal second,
+            char operation,
+            out decimal result,
+            out string error)
         {
-            Console.WriteLine(a+" "+op+" "+b+" = "+(a-b));
-        }
-        else if(op == '*')
-        {
-            Console.WriteLine(a+" "+op+" "+b+" = "+(a*b));
-        }
-        else if(op == '/')
-        {
-            Console.WriteLine(a+" "+op+" "+b+" = "+(a/b));
-        }
-        else
-        {
-            Console.WriteLine("Invalid operator");
+            result = 0;
+            error = null;
+
+            try
+            {
+                switch (operation)
+                {
+                    case '+':
+                        result = first + second;
+                        return true;
+                    case '-':
+                        result = first - second;
+                        return true;
+                    case '*':
+                        result = first * second;
+                        return true;
+                    case '/':
+                        if (second == 0)
+                        {
+                            error = "Cannot divide by zero";
+                            return false;
+                        }
+
+                        result = first / second;
+                        return true;
+                    default:
+                        error = "Invalid operator";
+                        return false;
+                }
+            }
+            catch (OverflowException)
+            {
+                error = "Result is too large";
+                return false;
+            }
         }
     }
-}
-
-
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
-
 }

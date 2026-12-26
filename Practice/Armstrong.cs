@@ -1,41 +1,63 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
+using System.Numerics;
+
 namespace Practice_Armstrong
 {
-/*Write a Java program to check if a given number is an Armstrong number or not.
-
-Here's an example of the expected input and output:
-
-Input number: 153
-Output: "Yes, the number is an Armstrong number."
-
-*/
-
-public class Armstrong {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        string num = sc.nextLine();
-        int sum = 0;
-        for (int i = 0; i < num.Length; i++) {
-            int digit = num[i] - '0';
-            sum += digit * digit * digit;   
-        }
-        if(sum == int.Parse(num))
+    public class Armstrong
+    {
+        public static void Main(string[] args)
         {
-            Console.WriteLine("Yes, the number is an Armstrong number.");
+            string input = Console.ReadLine() ?? string.Empty;
+
+            if (IsArmstrongNumber(input))
+            {
+                Console.WriteLine("Yes, the number is an Armstrong number.");
+            }
+            else
+            {
+                Console.WriteLine("No, the number is not an Armstrong number.");
+            }
         }
-        else{
-            Console.WriteLine("No, the number is not an Armstrong number.");
+
+        public static bool IsArmstrongNumber(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                return false;
+            }
+
+            string trimmed = input.Trim();
+
+            // Armstrong numbers in this exercise are non-negative integers.
+            foreach (char character in trimmed)
+            {
+                if (character < '0' || character > '9')
+                {
+                    return false;
+                }
+            }
+
+            if (!BigInteger.TryParse(
+                trimmed,
+                NumberStyles.None,
+                CultureInfo.InvariantCulture,
+                out BigInteger number))
+            {
+                return false;
+            }
+
+            // Normalize leading zeroes before determining the digit count.
+            string digits = number.ToString(CultureInfo.InvariantCulture);
+            int power = digits.Length;
+            BigInteger sum = BigInteger.Zero;
+
+            foreach (char digit in digits)
+            {
+                sum += BigInteger.Pow(digit - '0', power);
+            }
+
+            return sum == number;
         }
     }
-}
-
-
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
-
 }
