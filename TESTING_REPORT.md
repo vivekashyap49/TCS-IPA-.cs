@@ -2,12 +2,12 @@
 
 ## Result
 
-- GitHub Actions run: [#51972426934 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51972426934)
+- GitHub Actions run: [#51974224582 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51974224582)
 - Runtime: .NET 8
 - Full project build: **Passed**
 - Build warnings: **0**
 - Build errors: **0**
-- Regression scenarios: **111 passed, 0 failed**
+- Regression scenarios: **116 passed, 0 failed**
 
 ## Coverage
 
@@ -26,6 +26,7 @@
 - Three additional IPA10 regression cases verify exact case-sensitive branch matching, exclusion of employees who do not use company transport from the branch count, second-highest rating selection only among non-transport users, and the all-employees-use-transport case.
 - Four additional IPA11 regression cases verify case-insensitive skill and level matching, the no-such-skill messages, the inclusive 20-point eligibility threshold, and rejection of a matching player with fewer than 20 points.
 - Four additional IPA12 regression cases verify case-insensitive disease matching, ascending price sorting, the exact no-match message, one matching medicine, and retention of duplicate prices.
+- Five additional IPA13 regression cases verify case-insensitive environment and brand matching, the exact 80% grade threshold, a below-threshold fractional percentage, missing environment and brand results, first-match behaviour for duplicate brands, and safe handling of zero tests conducted.
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
 

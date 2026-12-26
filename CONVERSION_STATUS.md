@@ -63,7 +63,8 @@ The existing Java-to-C# translations are being reviewed and rewritten incrementa
 - **IPA10:** rewritten in idiomatic C#; detailed guide added at `IPA10/SOLUTION.md`. Counts employees using company transport in an exact case-sensitive branch and finds the second-highest rating among non-transport users in one pass.
 - **IPA11:** rewritten in idiomatic C#; detailed guide added at `IPA11/SOLUTION.md`. Sums all players with a case-insensitive skill match and returns the matching Player object only when both skill and level match and points are at least 20.
 - **IPA12:** rewritten in idiomatic C#; detailed guide added at `IPA12/SOLUTION.md`. Collects all prices for a case-insensitive disease match, sorts them in ascending order, retains duplicate prices, and returns null when no medicine matches.
-- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 111 regression scenarios passed with 0 failures in GitHub Actions run [#51972426934](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51972426934).
+- **IPA13:** rewritten in idiomatic C#; detailed guide added at `IPA13/SOLUTION.md`. Sums passed tests for a case-insensitive environment match and assigns `A1`/`B2` to the first matching brand. The guide documents the discrepancy between the question's singular-object return type and the Java source's array return type.
+- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 116 regression scenarios passed with 0 failures in GitHub Actions run [#51974224582](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51974224582).
 - **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 
