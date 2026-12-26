@@ -518,6 +518,98 @@ run_case "Large non-square integer" "Practice/PerfectSquareOrNot.cs" "Not a perf
 2147483647
 INPUT
 
+
+run_case "Remove consecutive duplicate characters" "Practice/Remove2ConsecutiveLetter.cs" "abcdef" <<'INPUT'
+abbcddeff
+INPUT
+
+run_case "Remove all occurrences of a character" "Practice/RemoveLetter.cs" "Arjt" <<'INPUT'
+Arijit
+i
+INPUT
+
+run_case "Remove letter with empty target leaves input unchanged" "Practice/RemoveLetter.cs" "Arijit" <<'INPUT'
+Arijit
+
+INPUT
+
+run_case "Remove duplicate characters preserving first appearance" "Practice/Remove_Duplicate.cs" "New string removing Duplicates : Arijt Ghos" <<'INPUT'
+Arijit Ghosh
+INPUT
+
+run_case "Remove vowels from a sentence" "Practice/Remove_Vowel.cs" "rjt Ghsh" <<'INPUT'
+Arijit Ghosh
+INPUT
+
+run_case "Decode single digit repetition counts" "Practice/RepeatedNumber.cs" "aabbbc" <<'INPUT'
+a2b3c1
+INPUT
+
+run_case "Decode multi-digit repetition counts" "Practice/RepeatedNumber.cs" "aaaaaaaaaaaab" <<'INPUT'
+a12b1
+INPUT
+
+run_case "Reverse a string" "Practice/ReverseString.cs" "tijirA" <<'INPUT'
+Arijit
+INPUT
+
+run_case "Group employees by city preserving city order" "Practice/Set_Employees_By_Location.cs" $'Number of Employee: 1> Enter name: Enter city: 2> Enter name: Enter city: 3> Enter name: Enter city: Kolkata: A,C\nBengaluru: B' <<'INPUT'
+3
+A
+Kolkata
+B
+Bengaluru
+C
+Kolkata
+INPUT
+
+run_case "Sort books by ascending price and preserve equal-price order" "Practice/SortBookByPrice.cs" $'2 B AuthorB 10\n3 C AuthorC 20\n4 D AuthorD 20\n1 A AuthorA 30' <<'INPUT'
+1
+A
+AuthorA
+30
+2
+B
+AuthorB
+10
+3
+C
+AuthorC
+20
+4
+D
+AuthorD
+20
+INPUT
+
+run_case "Parse and validate ISBN-13 groups" "Practice/Split.cs" $'Enter ISBN: \nGSI Prefix: 978\nGroup Identifier: 0\nPublisher Code: 13\nItem Number: 110362\nCheck Digit: 8' <<'INPUT'
+978-0-13-110362-8
+INPUT
+
+run_case "Reject ISBN with incorrect check digit" "Practice/Split.cs" $'Enter ISBN: \nInvalid ISBN' <<'INPUT'
+978-0-13-110362-9
+INPUT
+
+run_case "Sum even values from five integer inputs" "Practice/SumEven.cs" "Sum of even numbers: 38" <<'INPUT'
+10
+5
+20
+8
+13
+INPUT
+
+run_case "Sum prime digits and ignore a leading minus sign" "Practice/Sum_Prime_Digits.cs" "Sum of the prime digits: 17" <<'INPUT'
+-2345678910
+INPUT
+
+run_case "No prime digits returns message" "Practice/Sum_Prime_Digits.cs" "No prime digits found" <<'INPUT'
+18049
+INPUT
+
+run_case "Unique characters preserve first appearance in lowercase" "Practice/UniqueCharacters.cs" "xperinc" <<'INPUT'
+xperience
+INPUT
+
 echo "========================================"
 echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then
