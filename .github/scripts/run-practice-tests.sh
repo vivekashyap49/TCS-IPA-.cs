@@ -704,6 +704,25 @@ Running
 Puma
 INPUT
 
+
+run_case "Sort three names in dictionary order" "Practice/SortingName.cs" $'Arijit\nArnab\nMinaz' <<'INPUT'
+Arijit
+Minaz
+Arnab
+INPUT
+
+run_case "Count spaces and non-space characters" "Practice/Space_Count.cs" $'Number of space : 3\nNumber of character : 14' <<'INPUT'
+Arijit is bad boy
+INPUT
+
+run_case "Convert a string into a character array" "Practice/StringToArray.cs" "[A, r, i, j, i, t]" <<'INPUT'
+Arijit
+INPUT
+
+run_case "Sum even digits in a number string" "Practice/SumOfEvenDigit.cs" "The sum of even digit : 20" <<'INPUT'
+1234567890
+INPUT
+
 echo "========================================"
 echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then
