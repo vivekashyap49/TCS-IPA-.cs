@@ -1,144 +1,231 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA36_Mobile
+
+namespace IPA36
 {
+    public class Mobile
+    {
+        private const int MobileCount = 5;
 
-public class Mobile {
-    public static void Main(string[] args) 
-    {
-        Scanner sc = new Scanner();
-        MobileDetails[] mb = new MobileDetails[5];
-        for (int i = 0; i < mb.Length; i++) 
+        public static void Main(string[] args)
         {
-            int a = sc.nextInt();sc.nextLine();
-            int b = sc.nextInt();sc.nextLine();
-            string c = sc.nextLine();
-            bool d = sc.nextBoolean();sc.nextLine();
+            MobileDetails[] mobiles = new MobileDetails[MobileCount];
 
-            mb[i] = new MobileDetails(a, b, c, d);
-        }
-        string br = sc.nextLine();
-        int ans1 = getTotalPrice(mb,br);
-        if(ans1!=0)
-        {
-            Console.WriteLine(ans1);
-        }
-        else
-        {
-            Console.WriteLine("There are no mobile with given brand");
-        }
-        MobileDetails[] ans2 = getSecondMin(mb);
-        if(ans2!=null)
-        {
-            for (int i = 0; i < ans2.Length; i++) {
-                Console.WriteLine(ans2[i].getBrand()+" : "+ans2[i].getPrice());
-            }
-        }
-        else
-        {
-            Console.WriteLine("Prices are same");
-        }
-    }
-    public static int getTotalPrice(MobileDetails[] m, string b)
-    {
-        int sum = 0;
-        for (int i = 0; i < m.Length; i++) {
-            if(string.Equals(m[i].getBrand(), b, StringComparison.OrdinalIgnoreCase))
+            for (int i = 0; i < mobiles.Length; i++)
             {
-                sum += m[i].getPrice();
+                int id = ReadInt();
+                int price = ReadInt();
+                string brand = ReadRequiredLine();
+                bool isFlagShip = ReadBoolean();
+
+                mobiles[i] = new MobileDetails(
+                    id,
+                    price,
+                    brand,
+                    isFlagShip);
             }
-        }
-        if(sum>0)
-        {
-            return sum;
-        }
-        return 0;
-    }
-    public static MobileDetails[] getSecondMin(MobileDetails[] m)
-    {
-        MobileDetails[] arr = new MobileDetails[0];
-        
-        for (int i = 0; i < m.Length-1; i++) 
-        {
-            for (int j = i+1; j < m.Length; j++) 
+
+            string requestedBrand = ReadRequiredLine();
+
+            int totalPrice = getTotalPrice(mobiles, requestedBrand);
+
+            if (totalPrice != 0)
             {
-                if(m[i].getPrice() > m[j].getPrice())
+                Console.WriteLine(totalPrice);
+            }
+            else
+            {
+                Console.WriteLine(
+                    "There are no mobile with given brand");
+            }
+
+            MobileDetails[] secondMinimumMobiles = getSecondMin(mobiles);
+
+            if (secondMinimumMobiles == null)
+            {
+                Console.WriteLine("Prices are same");
+            }
+            else
+            {
+                foreach (MobileDetails mobile in secondMinimumMobiles)
                 {
-                    MobileDetails k = m[i];
-                    m[i] = m[j];
-                    m[j] = k;
+                    Console.WriteLine(
+                        mobile.getBrand() + " : " + mobile.getPrice());
                 }
             }
         }
-        
-        for (int i = 1; i < m.Length; i++) {
-            if(m[0].getPrice()<m[i].getPrice())
-            {
-                arr = JavaCompat.CopyOf(arr,arr.Length+1);
-                arr[arr.Length-1] = m[i];
-                break;
-            }
-        }
-        for (int j = 0; j < m.Length; j++) 
-        {
-            if(arr[0].getPrice()==m[j].getPrice() && arr[0].getId()!=m[j].getId()) 
-            {
-                arr = JavaCompat.CopyOf(arr,arr.Length+1);
-                arr[arr.Length-1] = m[j];
-            }
-        }
-        if(arr.Length>0)
-        {
-            return arr;
-        }
-        return null;
-    } 
-}
-public class MobileDetails
-{
-    private int id;
-    private int price;
-    private string brand;
-    private bool flagShip;
-    
-    public MobileDetails(int id, int price, string brand, bool isFlagShip) {
-        this.id = id;
-        this.price = price;
-        this.brand = brand;
-        this.flagShip = isFlagShip;
-    }
-    public int getId() {
-        return id;
-    }
-    public void setId(int id) {
-        this.id = id;
-    }
-    public int getPrice() {
-        return price;
-    }
-    public void setPrice(int price) {
-        this.price = price;
-    }
-    public string getBrand() {
-        return brand;
-    }
-    public void setBrand(string brand) {
-        this.brand = brand;
-    }
-    public bool isFlagShip() {
-        return flagShip;
-    }
-    public void setFlagShip(bool isFlagShip) {
-        this.flagShip = isFlagShip;
-    }
-    
-}
 
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
+        // Returns the sum of prices for every mobile whose brand matches
+        // the requested brand, ignoring letter case. Returns 0 if none match.
+        public static int getTotalPrice(
+            MobileDetails[] mobiles,
+            string brand)
+        {
+            if (mobiles == null || brand == null)
+            {
+                return 0;
+            }
 
+            int totalPrice = 0;
+
+            foreach (MobileDetails mobile in mobiles)
+            {
+                if (mobile != null &&
+                    string.Equals(
+                        mobile.getBrand(),
+                        brand,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    totalPrice += mobile.getPrice();
+                }
+            }
+
+            return totalPrice;
+        }
+
+        // Returns all mobiles at the second DISTINCT minimum price.
+        // If every mobile has the same price (or fewer than two distinct
+        // prices exist), returns null.
+        public static MobileDetails[] getSecondMin(MobileDetails[] mobiles)
+        {
+            if (mobiles == null || mobiles.Length == 0)
+            {
+                return null;
+            }
+
+            int? minimumPrice = null;
+            int? secondMinimumPrice = null;
+
+            // One pass finds the two smallest distinct prices without
+            // sorting or modifying the original array.
+            foreach (MobileDetails mobile in mobiles)
+            {
+                if (mobile == null)
+                {
+                    continue;
+                }
+
+                int price = mobile.getPrice();
+
+                if (!minimumPrice.HasValue || price < minimumPrice.Value)
+                {
+                    secondMinimumPrice = minimumPrice;
+                    minimumPrice = price;
+                }
+                else if (price > minimumPrice.Value &&
+                         (!secondMinimumPrice.HasValue ||
+                          price < secondMinimumPrice.Value))
+                {
+                    secondMinimumPrice = price;
+                }
+            }
+
+            if (!secondMinimumPrice.HasValue)
+            {
+                return null;
+            }
+
+            List<MobileDetails> result = new List<MobileDetails>();
+
+            // Return every mobile at the second distinct minimum price,
+            // preserving its original input order.
+            foreach (MobileDetails mobile in mobiles)
+            {
+                if (mobile != null &&
+                    mobile.getPrice() == secondMinimumPrice.Value)
+                {
+                    result.Add(mobile);
+                }
+            }
+
+            return result.ToArray();
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException(
+                    "Unexpected end of input.");
+            }
+
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static bool ReadBoolean()
+        {
+            return bool.Parse(ReadRequiredLine().Trim());
+        }
+    }
+
+    public class MobileDetails
+    {
+        private int id;
+        private int price;
+        private string brand;
+        private bool isFlagShip;
+
+        public MobileDetails(
+            int id,
+            int price,
+            string brand,
+            bool isFlagShip)
+        {
+            this.id = id;
+            this.price = price;
+            this.brand = brand;
+            this.isFlagShip = isFlagShip;
+        }
+
+        public int getId()
+        {
+            return id;
+        }
+
+        public void setId(int value)
+        {
+            id = value;
+        }
+
+        public int getPrice()
+        {
+            return price;
+        }
+
+        public void setPrice(int value)
+        {
+            price = value;
+        }
+
+        public string getBrand()
+        {
+            return brand;
+        }
+
+        public void setBrand(string value)
+        {
+            brand = value;
+        }
+
+        public bool getIsFlagShip()
+        {
+            return isFlagShip;
+        }
+
+        public void setFlagShip(bool value)
+        {
+            isFlagShip = value;
+        }
+    }
 }
