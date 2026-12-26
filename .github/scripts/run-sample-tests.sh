@@ -2187,7 +2187,7 @@ JAVA
 INPUT
 
 # IPA23 - Institution
-run_input_sample "IPA23 sample" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
+run_input_sample "IPA23 original sample clearance sum and institution grade" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
 111
 Amrita
 5000
@@ -2210,6 +2210,81 @@ Aruna
 Vellore
 Chennai
 Karunya
+INPUT
+
+run_input_sample "IPA23 no location and no institution match" "IPA23/IPA23.cs" $'There are no cleared students in this particular location\nNo Institute is available with the specified name' <<'INPUT'
+111
+Amrita
+5000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Delhi
+Unknown
+INPUT
+
+run_input_sample "IPA23 case-insensitive searches and grade B below 80" "IPA23/IPA23.cs" $'22000\nAmrita::B' <<'INPUT'
+111
+Amrita
+7900
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+chENnai
+aMRITA
+INPUT
+
+run_input_sample "IPA23 exact 80 percent boundary receives grade A" "IPA23/IPA23.cs" $'10000\nAmrita::A' <<'INPUT'
+111
+Amrita
+8000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Chennai
+Amrita
 INPUT
 
 # IPA24 - Inventory
