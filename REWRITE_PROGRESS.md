@@ -32,7 +32,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [x] **IPA14 — Movie**: rewritten in idiomatic C# and documented. `getMovieByGenre()` returns every matching `Movie` object using case-insensitive genre matching and preserves input order. The main method classifies each match using the strict `budget > 80,000,000` threshold. The guide explains that the question requires `Movie[]` while the Java implementation returns `String[]` labels; the C# solution follows the written contract. Original sample plus five edge-case tests passed in run [#51975280088](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975280088).
 - [x] **IPA15 — Phone**: rewritten in idiomatic C# and documented. `findPriceForGivenBrand()` sums every case-insensitive brand match; `getPhoneIdBasedOnOs()` returns the qualifying `Phone` object when the OS matches case-insensitively and price is at least 50,000, otherwise `null`. The guide records the Java source's integer-ID return versus the question's object return and its no-brand message wording discrepancy. Original sample plus five edge-case tests passed in run [#51975919596](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975919596).
 - [ ] **IPA16 — Naval Vessel**: solution and detailed guide rewritten; original sample, classification-boundary, no-match, and zero-planned-voyage tests added. Execution/compilation verification is pending, so this folder is not yet marked complete.
-- [ ] IPA17 (main and alternate solution)
+- [ ] **IPA17 — Student by Grade and Month**: main and loop-based alternate solutions rewritten; detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] IPA18
 - [ ] IPA19
 - [ ] IPA20
