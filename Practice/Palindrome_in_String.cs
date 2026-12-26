@@ -14,7 +14,7 @@ namespace Practice_Palindrome_in_String
 
             if (palindromes == null)
             {
-                Console.WriteLine("No palindrom found");
+                Console.WriteLine("No such palindrom words");
                 return;
             }
 

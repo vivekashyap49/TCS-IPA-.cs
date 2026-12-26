@@ -257,6 +257,10 @@ run_case "Palindrome word search ignores repeated whitespace" "Practice/Palindro
 My  name is nitin and I can speak malayalam
 INPUT
 
+run_case "Palindrome word search reports no-match message" "Practice/Palindrome_in_String.cs" $'Enter a string: \nNo such palindrom words' <<'INPUT'
+This is not one
+INPUT
+
 run_case "Player with zero runs is still a valid match" "Practice/PlayerIPA.cs" $'0\n4\n2' <<'INPUT'
 1
 A
@@ -497,6 +501,10 @@ INPUT
 
 run_case "Count lowercase letters" "Practice/Count_LowerCase.cs" "3" <<'INPUT'
 AriJIt
+INPUT
+
+run_case "Lowercase count ignores uppercase and punctuation" "Practice/Count_LowerCase.cs" "3" <<'INPUT'
+AriJIt-123!
 INPUT
 
 run_case "Count words with repeated spaces and tabs" "Practice/Count_Word.cs" "Number of word : 4" <<'INPUT'
