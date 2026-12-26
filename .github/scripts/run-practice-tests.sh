@@ -608,6 +608,102 @@ run_case "Unique characters preserve first appearance in lowercase" "Practice/Un
 xperience
 INPUT
 
+
+run_case "Average values between two present limits" "Practice/avg.cs" "2" <<'INPUT'
+5
+1 2 3 4 5
+1
+4
+INPUT
+
+run_case "Average limits work when supplied in reverse order" "Practice/avg.cs" "2" <<'INPUT'
+5
+1 2 3 4 5
+4
+1
+INPUT
+
+run_case "Average with adjacent limits reports no interior elements" "Practice/avg.cs" "No elements between limits" <<'INPUT'
+3
+1 2 3
+1
+2
+INPUT
+
+run_case "Even digit count threshold is true" "Practice/evencheck.cs" "True" <<'INPUT'
+2468
+INPUT
+
+run_case "Even digit count below threshold is false" "Practice/evencheck.cs" "False" <<'INPUT'
+12345
+INPUT
+
+run_case "Even digit count handles negative numbers" "Practice/evencheck.cs" "True" <<'INPUT'
+-246
+INPUT
+
+run_case "Even digit count rejects non-numeric characters" "Practice/evencheck.cs" "Invalid number" <<'INPUT'
+24a6
+INPUT
+
+run_case "Count star and hash difference" "Practice/practice2.cs" "1" <<'INPUT'
+***##
+INPUT
+
+run_case "Multiplication table through requested limit" "Practice/table.cs" $'3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15' <<'INPUT'
+3 5
+INPUT
+
+run_case "Footwear count and second-highest brand price" "Practice/test.cs" $'4\n200' <<'INPUT'
+1
+Nike
+Running
+100
+2
+Nike
+Casual
+300
+3
+Nike
+Running
+200
+4
+Adidas
+Running
+150
+5
+Nike
+Running
+200
+Running
+Nike
+INPUT
+
+run_case "Footwear brand missing is handled" "Practice/test.cs" $'4\nBrand not available' <<'INPUT'
+1
+Nike
+Running
+100
+2
+Nike
+Casual
+300
+3
+Nike
+Running
+200
+4
+Adidas
+Running
+150
+5
+Nike
+Running
+200
+Running
+Puma
+INPUT
+
 echo "========================================"
 echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then
