@@ -100,7 +100,7 @@ Run one solution at a time because each file has its own entry point and model c
 
 ## Conversion and validation notes
 
-See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01–IPA08 have been rewritten and documented**; each has a detailed `SOLUTION.md` with its approach, dry run, complexity, C# concepts and edge cases. The repository-wide regression suite passed on .NET 8 in [GitHub Actions run #51969605047](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968999642): 0 warnings, 0 errors, and **96 passing regression scenarios** across the 54 available IPA folders and the alternate IPA17 solution. This confirms the current regression suite; it does not mean every remaining solution has already been rewritten in this quality pass. See [TESTING_REPORT.md](TESTING_REPORT.md) for test scope and known source-question inconsistencies.
+See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01–IPA08 have been rewritten and documented**; each has a detailed `SOLUTION.md` with its approach, dry run, complexity, C# concepts and edge cases. The repository-wide regression suite passed on .NET 8 in [GitHub Actions run #51969605047](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51969605047): 0 warnings, 0 errors, and **96 passing regression scenarios** across the 54 available IPA folders and the alternate IPA17 solution. This confirms the current regression suite; it does not mean every remaining solution has already been rewritten in this quality pass. See [TESTING_REPORT.md](TESTING_REPORT.md) for test scope and known source-question inconsistencies.
 
 ## Source attribution
 
