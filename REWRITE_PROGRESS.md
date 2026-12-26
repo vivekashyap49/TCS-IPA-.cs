@@ -46,7 +46,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA28 — Team**: rewritten with dynamic team count, case-insensitive country match, strict runs threshold, first-qualifying-object return, exact output and no-match message. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA29 — Calculate Interest**: rewritten without Java Scanner/compatibility helpers, with private Account fields, invariant numeric parsing and exact three-decimal output. Documented the source-question ambiguity: the original Java formula ignores balance and is intentionally preserved. Four regression scenarios added; awaiting .NET 8 compile and execution verification.
 - [ ] **IPA30 — Documents with Odd Pages**: rewritten using LINQ filtering and ascending ID sort, returns null when no odd-page documents exist, preserves exact no-result output, and removes Java Scanner/JavaCompat helpers. Detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
-- [ ] IPA31
+- [ ] **IPA31 — Music Playlists**: rewritten to match the stated `findAvgOfCount` and `sortTypeByDuration` contracts. Uses integer average, returns sorted `Music[]`, fixes duplicate records for equal durations, preserves sample punctuation, and removes Java Scanner/JavaCompat helpers. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] IPA32
 - [ ] IPA33
 - [ ] IPA34
