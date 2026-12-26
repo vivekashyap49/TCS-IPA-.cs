@@ -1311,7 +1311,7 @@ Action
 INPUT
 
 # IPA14 - Movie
-run_input_sample "IPA14 case-insensitive genre" "IPA14/IPA14.cs" $'High Budget Movie\\nHigh Budget Movie' <<'INPUT'
+run_input_sample "IPA14 case-insensitive genre" "IPA14/IPA14.cs" $'High Budget Movie\nHigh Budget Movie' <<'INPUT'
 aaa
 Marvel
 Action
@@ -1331,7 +1331,7 @@ Action
 aCtIoN
 INPUT
 
-run_input_sample "IPA14 exact threshold and below threshold are low budget" "IPA14/IPA14.cs" $'Low Budget Movie\\nLow Budget Movie' <<'INPUT'
+run_input_sample "IPA14 exact threshold and below threshold are low budget" "IPA14/IPA14.cs" $'Low Budget Movie\nLow Budget Movie' <<'INPUT'
 aaa
 Marvel
 Action
@@ -1391,7 +1391,7 @@ Drama
 Horror
 INPUT
 
-run_input_sample "IPA14 returns every match in input order and skips other genres" "IPA14/IPA14.cs" $'High Budget Movie\\nLow Budget Movie' <<'INPUT'
+run_input_sample "IPA14 returns every match in input order and skips other genres" "IPA14/IPA14.cs" $'High Budget Movie\nLow Budget Movie' <<'INPUT'
 aaa
 Studio A
 Sci-Fi
