@@ -59,7 +59,8 @@ The existing Java-to-C# translations are being reviewed and rewritten incrementa
 - **IPA06:** rewritten in idiomatic C#; detailed guide added at `IPA06/SOLUTION.md`. The method finds the matching project's ticket with the smallest priority value in one pass; project matching is case-insensitive.
 - **IPA07:** rewritten in idiomatic C#; detailed guide added at `IPA07/SOLUTION.md`. Implements the requested `Solution.transferCustomerCircle` method, updates matching SIM objects, and returns them sorted by rate per second in descending order. It also retains a compatibility wrapper for the source Java method name.
 - **IPA08:** rewritten in idiomatic C#; detailed guide added at `IPA08/SOLUTION.md`. Fixes the monthly aggregation early return, compares the exact month token case-insensitively, and selects the second-highest matching Hotel by `totalBill` in one pass.
-- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 96 regression scenarios passed with 0 failures in GitHub Actions run [#51969605047](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51969605047).
+- **IPA09:** rewritten in idiomatic C#; detailed guide added at `IPA09/SOLUTION.md`. Enforces case-sensitive title search, returns every book tied at the maximum price to preserve the supplied sample, and prints the required no-match message.
+- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 98 regression scenarios passed with 0 failures in GitHub Actions run [#51970196060](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51970196060).
 - **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 

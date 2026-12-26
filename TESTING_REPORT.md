@@ -2,12 +2,12 @@
 
 ## Result
 
-- GitHub Actions run: [#51969605047 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51969605047)
+- GitHub Actions run: [#51970196060 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51970196060)
 - Runtime: .NET 8
 - Full project build: **Passed**
 - Build warnings: **0**
 - Build errors: **0**
-- Regression scenarios: **96 passed, 0 failed**
+- Regression scenarios: **98 passed, 0 failed**
 
 ## Coverage
 
@@ -22,6 +22,7 @@
 - Two additional IPA06 regression cases verify case-insensitive project matching with minimum-priority selection, and first-in-input handling when matching tickets have equal priority.
 - Three additional IPA07 regression cases verify case-insensitive circle matching, transfer of only matching SIMs, descending rate order, no-match behaviour, and stable ordering when rates are equal.
 - Two additional IPA08 regression cases verify aggregation across all hotels booked in a month, case-insensitive month/Wi-Fi matching, selection by second-highest `totalBill` rather than hotel ID, and exact month-token matching.
+- Two additional IPA09 regression cases verify that title matching is case-sensitive, all tied maximum-price books are printed, and the required message appears when the requested title is absent.
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
 
