@@ -1,147 +1,149 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
+
 namespace Practice_PlayerIPA
 {
+    public class PlayerIPA
+    {
+        private const int PlayerCount = 4;
 
-public class PlayerIPA {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        Player[] pl = new Player[4];
-        for(int i =0; i<4; i++)
+        public static void Main(string[] args)
         {
-            int a = sc.nextInt(); sc.nextLine();
-            string b = sc.nextLine();
-            int c = sc.nextInt();sc.nextLine();
-            string d = sc.nextLine();
-            string e = sc.nextLine();
+            Player[] players = new Player[PlayerCount];
 
-            pl[i] = new Player(a,b,c,d,e);
-        }
-        string playerType = sc.nextLine();
-        string matchType = sc.nextLine();
+            for (int i = 0; i < players.Length; i++)
+            {
+                int id = ReadIntLine();
+                string name = ReadRequiredLine();
+                int runs = ReadIntLine();
+                string playerType = ReadRequiredLine();
+                string matchType = ReadRequiredLine();
 
-        int run = LowestRuns(pl,playerType);
-        if(run!=0)
-        {
-            Console.WriteLine(run);
-        }
-        else
-        {
-            Console.WriteLine("No such player");
-        }
+                players[i] = new Player(id, name, runs, playerType, matchType);
+            }
 
-        int[] ids = AssId(pl, matchType);
-        if(ids==null)
-        {
-            Console.WriteLine("No Player with given match Type");
-        }
-        else{
-            for (int i = ids.Length-1; i >=0; i--) {
+            string requestedPlayerType = ReadRequiredLine();
+            string requestedMatchType = ReadRequiredLine();
+
+            int? lowestRuns = LowestRuns(players, requestedPlayerType);
+
+            if (lowestRuns.HasValue)
+            {
+                Console.WriteLine(lowestRuns.Value);
+            }
+            else
+            {
+                Console.WriteLine("No such player");
+            }
+
+            int[] ids = AssId(players, requestedMatchType);
+
+            if (ids == null)
+            {
+                Console.WriteLine("No player found");
+                return;
+            }
+
+            for (int i = ids.Length - 1; i >= 0; i--)
+            {
                 Console.WriteLine(ids[i]);
             }
         }
-    }
-    public static int LowestRuns(Player[] pl, string t)
-    {
-        int[] runs = new int[0];
-        for(int i =0; i<pl.Length; i++)
+
+        public static int? LowestRuns(Player[] players, string playerType)
         {
-            if(string.Equals(pl[i].getPType(), t, StringComparison.OrdinalIgnoreCase))
+            if (players == null || playerType == null)
             {
-                runs = JavaCompat.CopyOf(runs, runs.Length+1);
-                runs[runs.Length-1]=pl[i].getRuns();
+                return null;
             }
+
+            int[] matchingRuns = players
+                .Where(player =>
+                    player != null &&
+                    string.Equals(
+                        player.getPlayerType(),
+                        playerType,
+                        StringComparison.OrdinalIgnoreCase))
+                .Select(player => player.getRuns())
+                .ToArray();
+
+            return matchingRuns.Length == 0
+                ? (int?)null
+                : matchingRuns.Min();
         }
-        if(runs.Length>0)
+
+        public static int[] AssId(Player[] players, string matchType)
         {
-            Array.Sort(runs);
-            return runs[0];
-        }
-        else{
-            return 0;
-        }
-    }
-    public static int[] AssId(Player[] pl, string m)
-    {
-        int[] id = new int[0];
-        for (int i = 0; i < pl.Length; i++) {
-            if(string.Equals(pl[i].getMType(), m, StringComparison.OrdinalIgnoreCase))
+            if (players == null || matchType == null)
             {
-                id = JavaCompat.CopyOf(id,id.Length+1);
-                id[id.Length-1]=pl[i].getId();
-                Array.Sort(id);
+                return null;
             }
+
+            int[] ids = players
+                .Where(player =>
+                    player != null &&
+                    string.Equals(
+                        player.getMatchType(),
+                        matchType,
+                        StringComparison.OrdinalIgnoreCase))
+                .Select(player => player.getId())
+                .OrderBy(id => id)
+                .ToArray();
+
+            return ids.Length == 0 ? null : ids;
         }
-        if(id.Length>0)
+
+        private static string ReadRequiredLine()
         {
-            return id;
+            string value = Console.ReadLine();
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value.Trim();
         }
-        else{
-            return null;
+
+        private static int ReadIntLine()
+        {
+            return int.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
         }
     }
-}
-public class Player
-{
-    private int id, runs;
-    private string name, pType, mType;
 
-    public Player(int id, string name, int runs, string pType, string mType)
+    public class Player
     {
-        this.id = id;
-        this.name = name;
-        this.runs = runs;
-        this.pType = pType;
-        this.mType = mType;
-    }
+        private int id;
+        private string name;
+        private int runs;
+        private string playerType;
+        private string matchType;
 
-    public int getId()
-    {
-        return id;
-    }
-    public void setId(int id)
-    {
-        this.id = id;
-    }
-    public string getName()
-    {
-        return name;
-    }
-    public void setName(string name)
-    {
-        this.name = name;
-    }
-    public int getRuns()
-    {
-        return runs;
-    }
-    public  void setRuns(int runs)
-    {
-        this.runs = runs;
-    }
-    public string getPType()
-    {
-        return pType;
-    }
-    public void setPType(string pType)
-    {
-        this.pType = pType;
-    }
-    public string getMType()
-    {
-        return mType;
-    }
-    public void setMType(string mType)
-    {
-        this.mType = mType;
-    }
-}
+        public Player(int id, string name, int runs, string playerType, string matchType)
+        {
+            this.id = id;
+            this.name = name;
+            this.runs = runs;
+            this.playerType = playerType;
+            this.matchType = matchType;
+        }
 
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
+        public int getId() { return id; }
+        public void setId(int value) { id = value; }
 
+        public string getName() { return name; }
+        public void setName(string value) { name = value; }
+
+        public int getRuns() { return runs; }
+        public void setRuns(int value) { runs = value; }
+
+        public string getPlayerType() { return playerType; }
+        public void setPlayerType(string value) { playerType = value; }
+
+        public string getMatchType() { return matchType; }
+        public void setMatchType(string value) { matchType = value; }
+    }
 }

@@ -174,6 +174,99 @@ F
 25
 INPUT
 
+
+run_case "Missing numbers are found even when input is unsorted" "Practice/Missing.cs" "3 5 6 7 10 13" <<'INPUT'
+14 1 4 2 8 9 11 12
+INPUT
+
+repeat_input="Hello@123World456"
+repeat_expected="The array conversion: [Hello, @, 123, World, 456]"
+repeat_expected+=$'\n'
+for ((i = 0; i < 8; i++)); do
+    repeat_expected+="$repeat_input"
+done
+run_case "Repeat count uses one-based numeric-token positions" "Practice/RepeatString.cs" "$repeat_expected" <<'INPUT'
+Hello@123World456
+INPUT
+
+run_case "Vehicle wheel calculation valid case" "Practice/practice1.cs" $'Value of V :Value of W :FW = 5\nTW = 5' <<'INPUT'
+10
+30
+INPUT
+
+run_case "Vehicle wheel calculation rejects impossible wheel count" "Practice/practice1.cs" "Value of V :Value of W :Invalid input" <<'INPUT'
+1
+100
+INPUT
+
+run_case "Cruise guest count calculates maximum occupancy" "Practice/practice3.cs" $'Enter number of time : Entry 1:Entry 2:Entry 3:Leave 1:Leave 2:Leave 3:7 4 9 \nMaximum number of guests on cruise at an instance : 9' <<'INPUT'
+3
+10
+5
+7
+3
+8
+2
+INPUT
+
+run_case "Cruise guest count rejects zero time points" "Practice/practice3.cs" "Enter number of time : Invalid input" <<'INPUT'
+0
+INPUT
+
+run_case "Company handles zero employees without indexing an empty array" "Practice/Company_Employee/Answer.cs" $'Enter company name: Enter number of employees: Enter employee details: \nAverage Salary : 0\nMax Salary : 0\nEnployee with Designation: ' <<'INPUT'
+Acme
+0
+Manager
+INPUT
+
+run_case "Uppercase word search handles repeated spaces" "Practice/Find_UpperCase.cs" $'The words starts with capital letter: \nThe\nBrown\nFox' <<'INPUT'
+The  quick Brown   Fox jumps over the lazy dog
+INPUT
+
+run_case "First and last letter check handles repeated spaces" "Practice/Same_1st_2nd_Letter.cs" "2" <<'INPUT'
+Anna  asked about  Ginseng recipe
+INPUT
+
+run_case "Last character extraction handles leading and trailing spaces" "Practice/LastChar.cs" "itge" <<'INPUT'
+  Kalyani Government Engineering College  
+INPUT
+
+run_case "Palindrome word search ignores repeated whitespace" "Practice/Palindrome_in_String.cs" $'Enter a string: \nThe palindroms are :\nnitin\nI\nmalayalam\nThe number of palindrom words: 3' <<'INPUT'
+My  name is nitin and I can speak malayalam
+INPUT
+
+run_case "Player with zero runs is still a valid match" "Practice/PlayerIPA.cs" $'0\n4\n2' <<'INPUT'
+1
+A
+0
+Batsman
+Test
+2
+B
+10
+Batsman
+ODI
+3
+C
+5
+Bowler
+Test
+4
+D
+20
+Batsman
+ODI
+Batsman
+ODI
+INPUT
+
+run_case "Maximum prime in diagonals excludes one and finds 13" "Practice/MaximumPrimeInDiagMatrix.cs" $'Enter number of row/column :[8, 7, 4]\n[12, 7, 13, 8, 7, 4]\n[7, 13, 7]\nThe maximum prime : 13' <<'INPUT'
+3
+12 4 8
+5 7 6
+4 8 13
+INPUT
+
 echo "========================================"
 echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then

@@ -1,70 +1,36 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
+using Practice_Common;
+
 namespace Practice_Missing
 {
-/*
- *Input : 1 2 4 8 9 11 12 14
- *Output : 3 5 6 7 10 13
-*/
-public class Missing {
-    public static void Main(string[] args) 
+    public class Missing
     {
-        Scanner sc = new Scanner();
-        int[] arr = new int[8];
-        int j;
-        int[] ans = new int[0];
-        for (int i = 0; i < arr.Length; i++) {
-            arr[i] = sc.nextInt();
-        }
-        for (int i = 0; i < arr.Length-1; i++) {
-            j=i;
-            int k = arr[j];
-            while(k+1!=arr[i+1])
-            {
-                ans = JavaCompat.CopyOf(ans, ans.Length+1);
-                ans[ans.Length-1]=(k+1);
-                k++;
-            }
-        }
-        for (int i = 0; i < ans.Length; i++) {
-            Console.Write(ans[i]+" ");
-        }
-        Console.WriteLine();
-    }
-}
-
-
-/*
-ANOTHER PROCESS
----------------------
-public class test {
-    public static void Main(string[] args)
-    {
-        Scanner sc= new Scanner();
-        int[] arr = new int[8];
-        for (int i = 0; i < arr.Length; i++) 
+        public static void Main(string[] args)
         {
-            arr[i] = sc.nextInt();
-        }
-        int num;
-        for (int i = 0; i < arr.Length-1; i++) {
-            num = arr[i];
-            while(num+1 != arr[i+1])
+            TokenReader reader = new TokenReader();
+            int[] numbers = new int[8];
+
+            for (int i = 0; i < numbers.Length; i++)
             {
-                Console.Write(num+1+" ");
-                num++;
+                numbers[i] = reader.ReadInt();
             }
+
+            Array.Sort(numbers);
+            List<int> missing = new List<int>();
+
+            for (int i = 0; i < numbers.Length - 1; i++)
+            {
+                long candidate = (long)numbers[i] + 1;
+
+                while (candidate < numbers[i + 1])
+                {
+                    missing.Add((int)candidate);
+                    candidate++;
+                }
+            }
+
+            Console.WriteLine(string.Join(" ", missing));
         }
     }
-} 
-*/
-
-
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
-
 }

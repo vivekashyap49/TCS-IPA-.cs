@@ -14,6 +14,7 @@ public class Answer {
         string cn = sc.nextLine();
         Console.Write("Enter number of employees: ");
         int num = sc.nextInt();sc.nextLine();
+        if (num < 0) { Console.WriteLine("Invalid employee count"); return; }
         Employee[] emp = new Employee[num];
         Console.WriteLine("Enter employee details: ");
         for (int i = 0; i < emp.Length; i++) {
@@ -105,30 +106,51 @@ class Company
     }
     public double getAverageSalary(Employee[] e)
     {
+        if (e == null || e.Length == 0)
+        {
+            return 0;
+        }
+
         double sum = 0;
-        for(int i=0; i<e.Length; i++)
+        int count = 0;
+
+        foreach (Employee employee in e)
         {
-            sum+=e[i].getSalary();
+            if (employee != null)
+            {
+                sum += employee.getSalary();
+                count++;
+            }
         }
-        if(sum>0)
-        {
-            double avg = sum/e.Length;
-            return avg;
-        }
-        return 0;
+
+        return count == 0 ? 0 : sum / count;
     }
 
     public double getMaxSalary(Employee[] e)
     {
-        double maxSal=e[0].getSalary();
-        for(int i=0; i<e.Length; i++)
+        if (e == null || e.Length == 0)
         {
-            if(maxSal<e[i].getSalary())
+            return 0;
+        }
+
+        bool found = false;
+        double maximum = double.NegativeInfinity;
+
+        foreach (Employee employee in e)
+        {
+            if (employee == null)
             {
-                maxSal = e[i].getSalary();
+                continue;
+            }
+
+            if (!found || employee.getSalary() > maximum)
+            {
+                maximum = employee.getSalary();
+                found = true;
             }
         }
-        return maxSal;
+
+        return found ? maximum : 0;
     }
 
     public Employee[] getEmployeesByDesignation(Employee[]e,string d)
