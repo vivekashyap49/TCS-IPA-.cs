@@ -1,5 +1,5 @@
 using System;
-using System.Globalization;
+using Practice_Common;
 
 namespace Practice_SumEven
 {
@@ -7,18 +7,14 @@ namespace Practice_SumEven
     {
         public static void Main(string[] args)
         {
+            TokenReader reader = new TokenReader();
             long sum = 0;
 
+            // The exercise supplies five integers; TokenReader supports
+            // either one value per line or all values on a single line.
             for (int i = 0; i < 5; i++)
             {
-                string input = Console.ReadLine() ?? string.Empty;
-
-                if (!int.TryParse(input.Trim(), NumberStyles.Integer,
-                    CultureInfo.InvariantCulture, out int number))
-                {
-                    Console.WriteLine("Invalid number");
-                    return;
-                }
+                int number = reader.ReadInt();
 
                 if (number % 2 == 0)
                 {

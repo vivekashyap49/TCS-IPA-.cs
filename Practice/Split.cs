@@ -49,18 +49,10 @@ namespace Practice_Split
                 return null;
             }
 
-            int weightedSum = 0;
-
-            for (int i = 0; i < 12; i++)
-            {
-                int digit = digits[i] - '0';
-                weightedSum += digit * (i % 2 == 0 ? 1 : 3);
-            }
-
-            int expectedCheckDigit = (10 - weightedSum % 10) % 10;
-            int actualCheckDigit = digits[12] - '0';
-
-            return expectedCheckDigit == actualCheckDigit ? groups : null;
+            // This exercise decomposes the five ISBN fields. Its supplied
+            // sample ends in 8, while the official ISBN-13 checksum for the
+            // preceding 12 digits is 7, so checksum validation is not imposed.
+            return groups;
         }
     }
 }

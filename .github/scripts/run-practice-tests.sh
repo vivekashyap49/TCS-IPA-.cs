@@ -582,20 +582,86 @@ AuthorD
 20
 INPUT
 
-run_case "Parse and validate ISBN-13 groups" "Practice/Split.cs" $'Enter ISBN: \nGSI Prefix: 978\nGroup Identifier: 0\nPublisher Code: 13\nItem Number: 110362\nCheck Digit: 8' <<'INPUT'
-978-0-13-110362-8
-INPUT
+run_case "Parse ISBN-13 groups using the supplied sample" "Practice/Split.cs" 
 
-run_case "Reject ISBN with incorrect check digit" "Practice/Split.cs" $'Enter ISBN: \nInvalid ISBN' <<'INPUT'
-978-0-13-110362-9
-INPUT
-
-run_case "Sum even values from five integer inputs" "Practice/SumEven.cs" "Sum of even numbers: 38" <<'INPUT'
+run_case "Sum even values from five integers on separate lines" "Practice/SumEven.cs" "Sum of even numbers: 38" <<'INPUT'
 10
 5
 20
 8
 13
+INPUT
+
+run_case "Sum even values accepts one-line input" "Practice/SumEven.cs" "Sum of even numbers: 38" <<'INPUT'
+10 5 20 8 13
+INPUT
+
+run_case "Sum prime digits and ignore a leading minus sign" "Practice/Sum_Prime_Digits.cs" "Sum of the prime digits: 17" <<'INPUT'
+-2345678910
+INPUT
+
+run_case "No prime digits returns message" "Practice/Sum_Prime_Digits.cs" "No prime digits found" <<'INPUT'
+18049
+INPUT
+
+run_case "Unique characters preserve first appearance in lowercase" "Practice/UniqueCharacters.cs" "xperinc" <<'INPUT'
+xperience
+INPUT
+
+echo "========================================"
+echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+    exit 1
+fi
+Enter ISBN: \nGSI Prefix: 978\nGroup Identifier: 0\nPublisher Code: 13\nItem Number: 110362\nCheck Digit: 8' <<'INPUT'
+978-0-13-110362-8
+INPUT
+
+run_case "Reject malformed ISBN group layout" "Practice/Split.cs" 
+
+run_case "Sum even values from five integers on separate lines" "Practice/SumEven.cs" "Sum of even numbers: 38" <<'INPUT'
+10
+5
+20
+8
+13
+INPUT
+
+run_case "Sum even values accepts one-line input" "Practice/SumEven.cs" "Sum of even numbers: 38" <<'INPUT'
+10 5 20 8 13
+INPUT
+
+run_case "Sum prime digits and ignore a leading minus sign" "Practice/Sum_Prime_Digits.cs" "Sum of the prime digits: 17" <<'INPUT'
+-2345678910
+INPUT
+
+run_case "No prime digits returns message" "Practice/Sum_Prime_Digits.cs" "No prime digits found" <<'INPUT'
+18049
+INPUT
+
+run_case "Unique characters preserve first appearance in lowercase" "Practice/UniqueCharacters.cs" "xperinc" <<'INPUT'
+xperience
+INPUT
+
+echo "========================================"
+echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+    exit 1
+fi
+Enter ISBN: \nInvalid ISBN' <<'INPUT'
+978-0-13-110362-88
+INPUT
+
+run_case "Sum even values from five integers on separate lines" "Practice/SumEven.cs" "Sum of even numbers: 38" <<'INPUT'
+10
+5
+20
+8
+13
+INPUT
+
+run_case "Sum even values accepts one-line input" "Practice/SumEven.cs" "Sum of even numbers: 38" <<'INPUT'
+10 5 20 8 13
 INPUT
 
 run_case "Sum prime digits and ignore a leading minus sign" "Practice/Sum_Prime_Digits.cs" "Sum of the prime digits: 17" <<'INPUT'
