@@ -3283,7 +3283,7 @@ Unknown Paper
 INPUT
 
 # IPA34 - Player details
-run_input_sample "IPA34 sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+run_input_sample "IPA34 original sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
 5
 1
 Arnab
@@ -3313,7 +3313,8 @@ India
 India
 80
 INPUT
-run_input_sample "IPA34 no-match" "IPA34/PlayerDetails.cs" $'No player found' <<'INPUT'
+
+run_input_sample "IPA34 original sample 2 has no qualifying UK player" "IPA34/PlayerDetails.cs" 'No player found' <<'INPUT'
 5
 1
 Arnab
@@ -3342,6 +3343,121 @@ India
 86
 UK
 80
+INPUT
+
+run_input_sample "IPA34 country matching is case-insensitive" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+iNdIa
+80
+INPUT
+
+run_input_sample "IPA34 runs must be strictly greater than threshold" "IPA34/PlayerDetails.cs" '2:Above' <<'INPUT'
+4
+1
+Exact
+India
+10
+80
+2
+Above
+India
+10
+81
+3
+Below
+India
+10
+79
+4
+Other
+UK
+10
+99
+INDIA
+80
+INPUT
+
+run_input_sample "IPA34 qualifying players are sorted alphabetically with stable case-insensitive ties" "IPA34/PlayerDetails.cs" $'1:amit\n2:Amit\n5:amy\n4:Bina\n3:zara' <<'INPUT'
+5
+1
+amit
+India
+1
+91
+2
+Amit
+India
+2
+92
+4
+Bina
+India
+4
+94
+3
+zara
+India
+3
+93
+5
+amy
+India
+5
+95
+India
+80
+INPUT
+
+run_input_sample "IPA34 matching country but no player above run threshold" "IPA34/PlayerDetails.cs" 'No player found' <<'INPUT'
+3
+1
+Alpha
+India
+10
+50
+2
+Beta
+India
+11
+80
+3
+Gamma
+India
+12
+79
+India
+80
+INPUT
+
+run_input_sample "IPA34 empty player array returns no match" "IPA34/PlayerDetails.cs" 'No player found' <<'INPUT'
+0
+India
+50
 INPUT
 
 # IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
