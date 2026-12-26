@@ -1,154 +1,158 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA31_Music_IPA
+
+namespace IPA31
 {
+    public class Music_IPA
+    {
+        private const int MusicCount = 4;
 
-public class Music_IPA{
+        public static void Main(string[] args)
+        {
+            Music[] music = new Music[MusicCount];
 
-     public static void Main(string[] args){
-        Scanner sc = new Scanner();
-        Music[] m = new Music[4];
-        for(int i=0; i<4; i++)
-        {
-            int a = sc.nextInt();sc.nextLine();
-            string b = sc.nextLine();
-            int c = sc.nextInt();sc.nextLine();
-            double d = sc.nextDouble();sc.nextLine();
-            m[i] = new Music(a,b,c,d);
-        }
-        int num = sc.nextInt();sc.nextLine();
-        double dur = sc.nextDouble(); sc.nextLine();
-        int ans1 = findAvg(m,num);
-        if(ans1!=0)
-        {
-            Console.WriteLine(ans1);
-        }
-        else
-        {
-            Console.WriteLine("No playlist found.");
-        }
-        string[] ans2 = SortDur(m, dur);
-        if(ans2!=null)
-        {
-            for(int i=0; i<ans2.Length; i++)
+            for (int i = 0; i < music.Length; i++)
             {
-                Console.WriteLine(ans2[i]);
+                int playlistNo = ReadInt();
+                string type = ReadRequiredLine();
+                int count = ReadInt();
+                double duration = ReadDouble();
+
+                music[i] = new Music(playlistNo, type, count, duration);
+            }
+
+            int minimumCount = ReadInt();
+            double minimumDuration = ReadDouble();
+
+            int averageCount = findAvgOfCount(music, minimumCount);
+
+            if (averageCount != 0)
+            {
+                Console.WriteLine(averageCount);
+            }
+            else
+            {
+                Console.WriteLine("No playlist found.");
+            }
+
+            Music[] sortedMusic = sortTypeByDuration(music, minimumDuration);
+
+            if (sortedMusic == null)
+            {
+                Console.WriteLine("No playlist found with mentioned attribute.");
+                return;
+            }
+
+            foreach (Music item in sortedMusic)
+            {
+                Console.WriteLine(item.getType());
             }
         }
-        else
+
+        // Returns the integer average of count values strictly above minimumCount.
+        // Returns 0 when no playlist satisfies the condition.
+        public static int findAvgOfCount(Music[] music, int minimumCount)
         {
-            Console.WriteLine("No playlist found with mentioned attribute.");
-        }
-     }
-     public static int findAvg(Music[] m, int num)
-     {
-         int k =0, sum=0;
-         for(int i=0; i<m.Length; i++)
-         {
-             if(m[i].getCount()>num)
-             {
-                 sum = sum+m[i].getCount();
-                 k++;
-             }
-         }
-         if(k>0)
-         {
-             int avg = sum/k;
-             return avg;
-         }
-         else
-         {
-             return 0;
-         }
-     }
-     public static string[] SortDur(Music[] m, double d)
-     {
-         string[] t = new string[0];
-         double[] du = new double[0]; 
-         for(int i=0; i<m.Length; i++)
-         {
-             if(m[i].getDuration()>d)
-             {
-                 du = JavaCompat.CopyOf(du, du.Length+1);
-                 du[du.Length-1] = m[i].getDuration();
-                 Array.Sort(du);
-             }
-         }
-         for(int i=0; i<du.Length; i++)
-         {
-            for (int j = 0; j < m.Length; j++)
+            if (music == null)
             {
-                if(m[j].getDuration()==du[i])
+                return 0;
+            }
+
+            long totalCount = 0;
+            int matchingPlaylists = 0;
+
+            foreach (Music item in music)
+            {
+                if (item != null && item.getCount() > minimumCount)
                 {
-                    t = JavaCompat.CopyOf(t, t.Length+1);
-                    t[t.Length-1]=m[j].getType();
+                    totalCount += item.getCount();
+                    matchingPlaylists++;
                 }
             }
-         }
-         if(t.Length>0)
-         {
-             return t;
-         }
-         else
-         {
-             return null;
-         }
-     }
-}
-public class Music
-{
-    public int pNo, count;
-    public string type;
-    public double duration;
-    
-    public Music(int pNo, string type, int count, double duration)
-    {
-        this.pNo = pNo;
-        this.type = type;
-        this.count = count;
-        this.duration = duration;
-    }
-    
-    public int getPNo()
-    {
-        return pNo;
-    }
-    public void setPNo(int pNo)
-    {
-        this.pNo = pNo;
-    }
-    public string getType()
-    {
-        return type;
-    }
-    public void setType(string type)
-    {
-        this.type = type;
-    }
-    public int getCount()
-    {
-        return count;
-    }
-    public void setCount(int count)
-    {
-        this.count = count;
-    }
-    public double getDuration()
-    {
-        return duration;
-    }
-    public void setDuration(double duration)
-    {
-        this.duration = duration;
-    }
-}
 
+            if (matchingPlaylists == 0)
+            {
+                return 0;
+            }
 
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
+            // Integer division is intentional: the question asks for an int average.
+            return (int)(totalCount / matchingPlaylists);
+        }
 
+        // Returns Music objects with duration strictly above minimumDuration,
+        // sorted in ascending duration order. Returns null when none qualify.
+        public static Music[] sortTypeByDuration(
+            Music[] music, double minimumDuration)
+        {
+            if (music == null)
+            {
+                return null;
+            }
+
+            Music[] result = music
+                .Where(item => item != null &&
+                               item.getDuration() > minimumDuration)
+                .OrderBy(item => item.getDuration())
+                .ToArray();
+
+            return result.Length == 0 ? null : result;
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value.Trim();
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static double ReadDouble()
+        {
+            return double.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture);
+        }
+    }
+
+    public class Music
+    {
+        private int playListNo;
+        private string type;
+        private int count;
+        private double duration;
+
+        public Music(int playListNo, string type, int count, double duration)
+        {
+            this.playListNo = playListNo;
+            this.type = type;
+            this.count = count;
+            this.duration = duration;
+        }
+
+        public int getPNo() { return playListNo; }
+        public void setPNo(int value) { playListNo = value; }
+
+        public string getType() { return type; }
+        public void setType(string value) { type = value; }
+
+        public int getCount() { return count; }
+        public void setCount(int value) { count = value; }
+
+        public double getDuration() { return duration; }
+        public void setDuration(double value) { duration = value; }
+    }
 }
