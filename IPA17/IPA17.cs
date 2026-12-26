@@ -1,173 +1,113 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA17_IPA17
+
+namespace IPA17
 {
+    public class Solution
+    {
+        private const int StudentCount = 4;
+        private const string DateFormat = "dd/MM/yyyy";
 
-public class IPA17 
-{
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        Stu[] s = new Stu[4];
-        for (int i = 0; i < s.Length; i++) 
+        public static void Main(string[] args)
         {
-            int a = sc.nextInt();sc.nextLine();
-            string b = sc.nextLine();
-            string c = sc.nextLine();
-            char d = sc.nextLine()[0];
-            string e = sc.nextLine();
-            string t="",m="",y="";
-            for(int j=0; j<e.Length; j++)
+            Student[] students = new Student[StudentCount];
+
+            for (int i = 0; i < students.Length; i++)
             {
-                if(j<2)
-                {
-                    t = t+e[j];
-                }
-                else if(j>2 && j<5)
-                {
-                    m = m+e[j];
-                }
-                else if(j>5)
-                {
-                    y = y+e[j];
-                }
+                int rollNo = ReadInt();
+                string name = ReadRequiredLine();
+                string subject = ReadRequiredLine();
+                char grade = ReadRequiredLine().Trim()[0];
+                string dateText = ReadRequiredLine();
+
+                DateTime date = DateTime.ParseExact(
+                    dateText,
+                    DateFormat,
+                    CultureInfo.InvariantCulture);
+
+                students[i] = new Student(rollNo, name, subject, grade, dateText);
             }
 
-            s[i] = new Stu(a,b,c,d,t,m,y);
-        }
-        char g = sc.nextLine()[0];
-        int monthInput = sc.nextInt();sc.nextLine();
-        Stu[] ans1 = findStudentByGradeAndMonth(s,g,monthInput);
-        if(ans1!=null)
-        {
-            for (int i = 0; i < ans1.Length; i++) 
+            char requiredGrade = ReadRequiredLine().Trim()[0];
+            int requiredMonth = ReadInt();
+
+            Student[] matchingStudents =
+                findStudentByGradeAndMonth(students, requiredGrade, requiredMonth);
+
+            if (matchingStudents == null)
             {
-                Console.WriteLine(ans1[i].getName());
-                Console.WriteLine(ans1[i].getSub());
+                Console.WriteLine("No student found");
+                return;
             }
-            Console.WriteLine(ans1.Length);
-        }
-        else
-        {
-            Console.WriteLine("No student found");
-        }
-    }
-    public static Stu[] findStudentByGradeAndMonth(Stu[]s, char g, int m)
-    {
-        Stu[] arr = new Stu[0];
-        for (int i = 0; i < s.Length; i++) {
-            int mon = int.Parse(s[i].getMonth());
-            if(s[i].getGrade()==g && mon == m)
+
+            foreach (Student student in matchingStudents)
             {
-                arr = JavaCompat.CopyOf(arr,arr.Length+1);
-                arr[arr.Length-1] = s[i];
+                Console.WriteLine(student.Name);
+                Console.WriteLine(student.Subject);
             }
+
+            Console.WriteLine(matchingStudents.Length);
         }
-        Stu data;
-        for (int i = 0; i < arr.Length-1; i++) 
+
+        public static Student[] findStudentByGradeAndMonth(
+            Student[] students, char grade, int month)
         {
-            for (int j = i+1; j < arr.Length; j++) 
+            if (students == null || month < 1 || month > 12)
             {
-                if(arr[i].getRoll()>arr[j].getRoll())
-                {
-                    data = arr[i];
-                    arr[i]=arr[j];
-                    arr[j]=data;
-                }
+                return null;
             }
+
+            Student[] result = students
+                .Where(student =>
+                    student != null &&
+                    student.Grade == grade &&
+                    DateTime.ParseExact(
+                        student.Date,
+                        DateFormat,
+                        CultureInfo.InvariantCulture).Month == month)
+                .OrderBy(student => student.RollNo)
+                .ToArray();
+
+            return result.Length == 0 ? null : result;
         }
-        if(arr.Length>0)
+
+        private static string ReadRequiredLine()
         {
-            return arr;
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value;
         }
-        else
+
+        private static int ReadInt()
         {
-            return null;
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
         }
     }
-}
-public class Stu
-{
-    private int roll;
-    private string name;
-    private string sub;
-    private string day;
-    private string month;
-    private string year;
-    private char grade;
 
-    public Stu(int roll, string name, string sub, char grade, string day, string month, string year)
+    public class Student
     {
-        this.roll = roll;
-        this.name = name;
-        this.sub = sub;
-        this.grade = grade;
-        this.day = day;
-        this.month = month;
-        this.year =year;
-    }
+        public int RollNo { get; private set; }
+        public string Name { get; private set; }
+        public string Subject { get; private set; }
+        public char Grade { get; private set; }
+        public string Date { get; private set; }
 
-    public int getRoll() {
-        return roll;
+        public Student(int rollNo, string name, string subject, char grade, string date)
+        {
+            RollNo = rollNo;
+            Name = name;
+            Subject = subject;
+            Grade = grade;
+            Date = date;
+        }
     }
-
-    public void setRoll(int roll) {
-        this.roll = roll;
-    }
-
-    public string getName() {
-        return name;
-    }
-
-    public void setName(string name) {
-        this.name = name;
-    }
-
-    public string getSub() {
-        return sub;
-    }
-
-    public void setSub(string sub) {
-        this.sub = sub;
-    }
-
-    public string getDay() {
-        return day;
-    }
-
-    public void setDay(string day) {
-        this.day = day;
-    }
-
-    public string getMonth()
-    {
-        return month;
-    }
-    public void setMonth(string month)
-    {
-        this.month = month;
-    }
-    public string getYear() {
-        return year;
-    }
-
-    public void setYear(string year) {
-        this.year = year;
-    }
-
-    public char getGrade() {
-        return grade;
-    }
-
-    public void setGrade(char grade) {
-        this.grade = grade;
-    }
-}
-
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
-
 }
