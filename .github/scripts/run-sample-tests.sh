@@ -4877,11 +4877,11 @@ Bowling
 1000000
 5
 Srilanka
-Batting
+Bowling
 1700000
 2
 England
-Bowling
+Batting
 2000000
 Bowling
 INPUT
