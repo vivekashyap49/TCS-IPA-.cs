@@ -2,17 +2,17 @@
 
 ## Result
 
-- Latest completed full regression run: [#51996926964](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996926964)
+- Latest completed full regression run: [#51997095989](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51997095989)
 - Runtime: .NET 8
 - Full project build: **Passed**
-- Full regression suite: **249 passed, 7 failed**
+- Full regression suite: **253 passed, 7 failed**
 - Dedicated scenarios passed:
   - IPA41: 7/7; IPA42: 5/5.
   - IPA43: 5/5; IPA44: 5/5; IPA45: 6/6; IPA46: 6/6; IPA48: 7/7 in [run #310](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996459685).
   - IPA49: 7/7 in [run #311](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996690943).
   - IPA50: 5/5 in [run #312](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996926964).
+  - IPA51: 5/5 in [run #313](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51997095989).
 - The seven remaining full-suite failures are existing scenarios in IPA18 (one), IPA20 (one), IPA23 (one), IPA27 (three), and IPA28 (one). These still need separate investigation and correction.
-- IPA51: .NET 8 build passed in [run #313](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51997095989); five dedicated execution scenarios are still running.
 - Do not describe the full repository suite as green until the seven outstanding failures are reconciled.
 
 ## Coverage
@@ -50,7 +50,7 @@
 - **IPA48:** Seven dedicated score-validation scenarios passed in [run #310](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996459685).
 - **IPA49:** Seven dedicated Bill scenarios passed in [run #311](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996690943).
 - **IPA50:** Five dedicated bank-transfer scenarios passed in [run #312](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996926964).
-- **IPA51:** Five dedicated Beach scenarios are included in run #313; build passed and execution result is pending.
+- **IPA51:** Five dedicated Beach scenarios passed in [run #313](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51997095989).
 
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
