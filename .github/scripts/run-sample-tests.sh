@@ -5897,6 +5897,207 @@ public static class IPA54RegressionHarness
 }
 CSHARP
 
+# IPA55 - Average resort price by category
+run_input_sample "IPA55 original sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+run_input_sample "IPA55 no matching category or qualifying rating" "IPA55/Solution.cs" $'No such Resort found' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+7 star
+INPUT
+
+run_input_sample "IPA55 case-insensitive category match" "IPA55/Solution.cs" $'The average price of 3 STAR:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 STAR
+INPUT
+
+run_harness_sample "IPA55 strict rating, category matching and average calculation" "IPA55/Solution.cs" $'PASS: average includes only matching category and rating above four\nPASS: category matching ignores letter case\nPASS: rating exactly four is excluded\nPASS: rating just above four is included\nPASS: all qualifying resorts contribute to average\nPASS: no matching category returns zero\nPASS: null and empty arrays return zero\nPASS: null resort entries are skipped\nPASS: null requested category returns zero\nPASS: average retains fractional precision\nPASS: Resort properties support get and set' <<'CSHARP'
+using System;
+using IPA55;
+
+public static class IPA55RegressionHarness
+{
+    private static void AssertEqual(string label, double expected, double actual)
+    {
+        if (Math.Abs(expected - actual) > 0.000001)
+        {
+            throw new Exception(
+                label + ": expected " + expected + ", got " + actual);
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    private static void AssertTrue(string label, bool condition)
+    {
+        if (!condition)
+        {
+            throw new Exception(label + ": expected true");
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    public static void Main()
+    {
+        Resort[] resorts =
+        {
+            new Resort(1, "A", "3 star", 5400.00, 4.5),
+            new Resort(2, "B", "5 star", 4781.45, 4.0),
+            new Resort(3, "C", "3 star", 6235.72, 4.2),
+            new Resort(4, "D", "2 star", 7454.00, 4.2),
+            new Resort(5, "E", "3 star", 9000.00, 4.0)
+        };
+
+        AssertEqual(
+            "average includes only matching category and rating above four",
+            5817.86,
+            Solution.findAvgPrice(resorts, "3 star"));
+
+        AssertEqual(
+            "category matching ignores letter case",
+            5817.86,
+            Solution.findAvgPrice(resorts, "3 STAR"));
+
+        AssertEqual(
+            "rating exactly four is excluded",
+            0,
+            Solution.findAvgPrice(
+                new[] { new Resort(6, "F", "3 star", 1000, 4.0) },
+                "3 star"));
+
+        AssertEqual(
+            "rating just above four is included",
+            1000,
+            Solution.findAvgPrice(
+                new[] { new Resort(7, "G", "3 star", 1000, 4.0001) },
+                "3 star"));
+
+        AssertEqual(
+            "all qualifying resorts contribute to average",
+            3000,
+            Solution.findAvgPrice(
+                new[]
+                {
+                    new Resort(8, "H", "3 star", 2000, 4.1),
+                    new Resort(9, "I", "3 star", 4000, 4.9)
+                },
+                "3 star"));
+
+        AssertEqual(
+            "no matching category returns zero",
+            0,
+            Solution.findAvgPrice(resorts, "7 star"));
+
+        AssertTrue(
+            "null and empty arrays return zero",
+            Solution.findAvgPrice(null, "3 star") == 0 &&
+            Solution.findAvgPrice(Array.Empty<Resort>(), "3 star") == 0);
+
+        Resort[] withNull =
+        {
+            null,
+            new Resort(10, "J", "3 star", 2500, 4.5)
+        };
+
+        AssertEqual(
+            "null resort entries are skipped",
+            2500,
+            Solution.findAvgPrice(withNull, "3 star"));
+
+        AssertEqual(
+            "null requested category returns zero",
+            0,
+            Solution.findAvgPrice(resorts, null));
+
+        AssertEqual(
+            "average retains fractional precision",
+            10.125,
+            Solution.findAvgPrice(
+                new[]
+                {
+                    new Resort(11, "K", "Premium", 10.0, 4.5),
+                    new Resort(12, "L", "Premium", 10.25, 4.5)
+                },
+                "Premium"));
+
+        Resort mutable = new Resort(13, "M", "Basic", 500, 3.5);
+        mutable.ResortId = 14;
+        mutable.ResortName = "Updated";
+        mutable.Category = "Premium";
+        mutable.ResortPrice = 750;
+        mutable.ResortRating = 4.8;
+
+        AssertTrue(
+            "Resort properties support get and set",
+            mutable.ResortId == 14 &&
+            mutable.ResortName == "Updated" &&
+            mutable.Category == "Premium" &&
+            mutable.ResortPrice == 750 &&
+            mutable.ResortRating == 4.8);
+    }
+}
+CSHARP
+
 # IPA55 - Resort average price
 run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
 1004
