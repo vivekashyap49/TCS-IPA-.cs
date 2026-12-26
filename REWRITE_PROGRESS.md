@@ -37,7 +37,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA19 — Flower**: rewritten to return the required Flower object (rather than the Java source's integer ID), with one-pass minimum selection, strict rating > 3, case-insensitive type matching, detailed guide, and four regression scenarios. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA20 — Engine**: rewritten with a double-precision average and sorted case-insensitive name search; corrected the missing no-name output in the Java main; detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA21 — Fruits**: rewritten to return the required Fruits object (rather than the Java source's integer ID), using one-pass maximum selection with strict rating > threshold; detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
-- [ ] IPA22
+- [ ] **IPA22 — Associates**: rewritten using a one-pass List-based filter; case-insensitive technology matching, experience divisible by five, original order preserved, null on no matches; detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] IPA23
 - [ ] IPA24
 - [ ] IPA25
