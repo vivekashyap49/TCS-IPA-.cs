@@ -25,7 +25,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [x] **IPA07 — SIM Circle Transfer**: rewritten and documented. Implements the question's `Solution.transferCustomerCircle` method, performs case-insensitive matching, updates only matching SIMs, and returns them in descending rate order. Original sample plus three edge-case tests passed in run [#51968999642](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968999642).
 - [x] **IPA08 — Hotel Management**: rewritten and documented. Fixed the early return in monthly room aggregation and selected the second-highest matching Hotel by `totalBill` (not hotel ID). Uses one-pass (O(n)) selection, exact month-token matching and case-insensitive comparisons. Original samples plus two added edge cases passed in run [#51969605047](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51969605047).
 - [x] **IPA09 — Book Management**: rewritten and documented. Uses case-sensitive exact title matching, prints the required no-match message, and returns all books tied at the maximum price to match the supplied sample. Original sample plus two added edge-case tests passed in run [#51970196060](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51970196060).
-- [ ] IPA10
+- [x] **IPA10 — Employee Transport Management**: rewritten and documented. Counts company-transport employees with exact case-sensitive branch matching and finds the second-highest rating only among employees who do not use company transport, using a one-pass algorithm. Original sample plus three added edge cases passed in run [#51970846739](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51970846739).
 - [ ] IPA11
 - [ ] IPA12
 - [ ] IPA13
@@ -78,4 +78,4 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## Verification baseline
 
-The existing repository-wide suite currently has 98 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
+The existing repository-wide suite currently has 102 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
