@@ -3974,7 +3974,7 @@ Unknown Brand
 INPUT
 
 # IPA39 - Vegetables
-run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+run_input_sample "IPA39 original sample 1" "IPA39/IPA39.cs" '1002' <<'INPUT'
 1001
 Carrot
 90
@@ -3993,7 +3993,8 @@ Onion
 3
 2
 INPUT
-run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+
+run_input_sample "IPA39 original sample 2 has no qualifying vegetable" "IPA39/IPA39.cs" 'No such Vegetables' <<'INPUT'
 1001
 Carrot
 90
@@ -4011,6 +4012,86 @@ Onion
 78
 3
 7
+INPUT
+
+run_input_sample "IPA39 strict rating threshold excludes equal ratings" "IPA39/IPA39.cs" '1002' <<'INPUT'
+1001
+Carrot
+10
+4
+1002
+Tomato
+50
+5
+1003
+Bectroot
+70
+6
+1004
+Onion
+5
+4
+4
+INPUT
+
+run_input_sample "IPA39 cheapest non-qualifying vegetable is ignored" "IPA39/IPA39.cs" '1004' <<'INPUT'
+1001
+Carrot
+5
+1
+1002
+Tomato
+30
+5
+1003
+Bectroot
+10
+3
+1004
+Onion
+20
+6
+4
+INPUT
+
+run_input_sample "IPA39 minimum qualifying price is selected regardless of input order" "IPA39/IPA39.cs" '1003' <<'INPUT'
+1001
+Carrot
+80
+5
+1002
+Tomato
+60
+3
+1003
+Bectroot
+20
+6
+1004
+Onion
+40
+4
+3
+INPUT
+
+run_input_sample "IPA39 qualifying minimum appears last" "IPA39/IPA39.cs" '1004' <<'INPUT'
+1001
+Carrot
+20
+5
+1002
+Tomato
+30
+6
+1003
+Bectroot
+40
+7
+1004
+Onion
+10
+8
+4
 INPUT
 
 # IPA40 - Cars
