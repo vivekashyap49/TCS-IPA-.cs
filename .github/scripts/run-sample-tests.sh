@@ -2090,7 +2090,7 @@ Avocado
 INPUT
 
 # IPA22 - Associates
-run_input_sample "IPA22 sample" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
+run_input_sample "IPA22 original sample matching Java associates with 5-year multiple experience" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
 101
 Alex
 Java
@@ -2112,6 +2112,78 @@ Almas
 Java
 29
 Java
+INPUT
+
+run_input_sample "IPA22 no associates match both conditions" "IPA22/IPA22.cs" '' <<'INPUT'
+101
+Alex
+Java
+15
+102
+Albert
+Unix
+20
+103
+Alferd
+Testing
+13
+104
+Alfa
+Java
+15
+105
+Almas
+Java
+29
+Python
+INPUT
+
+run_input_sample "IPA22 case-insensitive technology and preserve input order" "IPA22/IPA22.cs" $'105\n101\n103' <<'INPUT'
+105
+Alex
+JAVA
+10
+101
+Albert
+Java
+20
+103
+Alferd
+jAvA
+25
+104
+Alfa
+Python
+30
+102
+Almas
+Java
+29
+java
+INPUT
+
+run_input_sample "IPA22 experience must be divisible by five" "IPA22/IPA22.cs" $'104' <<'INPUT'
+101
+A
+Java
+14
+102
+B
+Java
+16
+103
+C
+Java
+19
+104
+D
+Java
+20
+105
+E
+Java
+21
+JAVA
 INPUT
 
 # IPA23 - Institution
