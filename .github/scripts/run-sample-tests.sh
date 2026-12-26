@@ -2817,12 +2817,33 @@ India
 China
 INPUT
 
-# IPA29 - Interest calculation (no source sample; deterministic regression case)
-run_input_sample "IPA29 calculated interest" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
+# IPA29 - Interest calculation (source Java behaviour; balance is not used)
+run_input_sample "IPA29 original Java formula and three-decimal output" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
 1
 10000
 5
 2
+INPUT
+
+run_input_sample "IPA29 zero years leaves the rate unchanged" "IPA29/Calculate_Interest.cs" $'5.000' <<'INPUT'
+2
+5000
+5
+0
+INPUT
+
+run_input_sample "IPA29 fractional rate uses floating-point arithmetic" "IPA29/Calculate_Interest.cs" $'7.035' <<'INPUT'
+3
+25000
+6.7
+5
+INPUT
+
+run_input_sample "IPA29 large year count and invariant three-decimal formatting" "IPA29/Calculate_Interest.cs" $'15.000' <<'INPUT'
+4
+100000
+10
+50
 INPUT
 
 # IPA30 - Documents with odd pages
