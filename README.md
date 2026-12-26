@@ -49,7 +49,7 @@ This repository contains C# conversions of the Java source files from [Arijit-SE
 | 32 | [C# solution](IPA32/MyClass.cs) · [Detailed explanation](IPA32/SOLUTION.md) | [Question reference](IPA32/MyClass.txt) |
 | 33 | [C# solution](IPA33/NewspaperIPA.cs) · [Detailed explanation](IPA33/SOLUTION.md) | [Question reference](IPA33/NewspaperIPA.txt) |
 | 34 | [C# solution](IPA34/PlayerDetails.cs) · [Detailed explanation](IPA34/SOLUTION.md) | [Question reference](IPA34/PlayerDetails.txt) |
-| 35 | [C# solution](IPA35/RemoveCar.cs) | [Question reference](IPA35/RemoveCar.txt) |
+| 35 | [C# solution](IPA35/RemoveCar.cs) · [Detailed explanation](IPA35/SOLUTION.md) | [Question reference](IPA35/RemoveCar.txt) |
 | 36 | [C# solution](IPA36/Mobile.cs) | [Question reference](IPA36/Mobile.txt) |
 | 37 | [C# solution](IPA37/IPA37.cs) | [Question reference](IPA37/IPA37.txt) |
 | 38 | [C# solution](IPA38/IPA38.cs) | [Question reference](IPA38/IPA38.txt) |
