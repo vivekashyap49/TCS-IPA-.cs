@@ -1691,7 +1691,7 @@ A
 7
 INPUT
 
-run_input_sample "IPA17 ascending roll order and exact month match" "IPA17/IPA17.cs"  <<'INPUT'
+run_input_sample "IPA17 ascending roll order and exact month match" "IPA17/IPA17.cs" $'Ravi\nPhysics\nNeha\nMaths\nAsha\nChemistry\n3' <<'INPUT'
 120
 Asha
 Chemistry
