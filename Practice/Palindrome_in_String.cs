@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Practice_Palindrome_in_String
 {
@@ -42,12 +41,9 @@ namespace Practice_Palindrome_in_String
 
             foreach (string word in words)
             {
-                string normalized = new string(
-                    word.Where(char.IsLetterOrDigit).ToArray());
-
-                if (isPalindrome(normalized))
+                if (isPalindrome(word))
                 {
-                    result.Add(normalized);
+                    result.Add(word);
                 }
             }
 
@@ -61,13 +57,14 @@ namespace Practice_Palindrome_in_String
                 return false;
             }
 
+            // Match the source solution: compare the original token exactly.
+            // Case and punctuation therefore remain significant.
             int left = 0;
             int right = value.Length - 1;
 
             while (left < right)
             {
-                if (char.ToUpperInvariant(value[left]) !=
-                    char.ToUpperInvariant(value[right]))
+                if (value[left] != value[right])
                 {
                     return false;
                 }

@@ -189,8 +189,8 @@ run_case "Repeat count uses one-based numeric-token positions" "Practice/RepeatS
 Hello@123World456
 INPUT
 
-run_case "RepeatString preserves whitespace as a punctuation token" "Practice/RepeatString.cs" $'The array conversion: [A,   , 12,  , B]\nA 12 BA 12 BA 12 B' <<'INPUT'
-A 12 B
+run_case "RepeatString preserves whitespace as a punctuation token" "Practice/RepeatString.cs" $'The array conversion: [A,   , 12,  , B]\nA  12 BA  12 BA  12 B' <<'INPUT'
+A  12 B
 INPUT
 
 run_case "Vehicle wheel calculation valid case" "Practice/practice1.cs" $'Value of V :Value of W :FW = 5\nTW = 5' <<'INPUT'
@@ -259,6 +259,10 @@ INPUT
 
 run_case "Palindrome word search reports no-match message" "Practice/Palindrome_in_String.cs" $'Enter a string: \nNo such palindrom words' <<'INPUT'
 This is not one
+INPUT
+
+run_case "Palindrome word search preserves case and punctuation" "Practice/Palindrome_in_String.cs" $'Enter a string: \nThe palindroms are :\nlevel\nThe number of palindrom words: 1' <<'INPUT'
+Madam madam, level
 INPUT
 
 run_case "Player with zero runs is still a valid match" "Practice/PlayerIPA.cs" $'0\n4\n2' <<'INPUT'
@@ -519,7 +523,12 @@ run_case "Fibonacci includes zero limit" "Practice/Fibonacci.cs" "0" <<'INPUT'
 0
 INPUT
 
-run_case "Find word count while ignoring punctuation and case" "Practice/Find_CountWord.cs" "Number of that word present in the Sentence : 3" <<'INPUT'
+run_case "Find word count ignores punctuation but remains case sensitive" "Practice/Find_CountWord.cs" "Number of that word present in the Sentence : 2" <<'INPUT'
+Home, Sweet Home! home.
+Home
+INPUT
+
+run_case "Find word count does not match different casing" "Practice/Find_CountWord.cs" "Number of that word present in the Sentence : 0" <<'INPUT'
 Home, Sweet Home! home.
 HOME
 INPUT
@@ -558,7 +567,7 @@ run_case "Palindrome check is case sensitive" "Practice/Palindrome.cs" "None" <<
 Papa
 INPUT
 
-run_case "Empty string is not treated as a palindrome" "Practice/Palindrome.cs" "None" <<'INPUT'
+run_case "Empty string is a palindrome" "Practice/Palindrome.cs" "Palindrome" <<'INPUT'
 INPUT
 
 run_case "Positive perfect square" "Practice/PerfectSquareOrNot.cs" "Perfect Square" <<'INPUT'

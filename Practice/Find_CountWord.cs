@@ -9,8 +9,7 @@ namespace Practice_Find_CountWord
             string sentence = Console.ReadLine() ?? string.Empty;
             string target = Console.ReadLine() ?? string.Empty;
 
-            string normalizedTarget = NormalizeWord(target);
-            if (normalizedTarget.Length == 0)
+            if (target.Length == 0)
             {
                 Console.WriteLine("Number of that word present in the Sentence : 0");
                 return;
@@ -24,10 +23,12 @@ namespace Practice_Find_CountWord
 
             foreach (string word in words)
             {
+                // The source question removes non-letters from each sentence
+                // token, then compares the requested word exactly.
                 if (string.Equals(
-                    NormalizeWord(word),
-                    normalizedTarget,
-                    StringComparison.OrdinalIgnoreCase))
+                    ExtractLetters(word),
+                    target,
+                    StringComparison.Ordinal))
                 {
                     count++;
                 }
@@ -37,25 +38,25 @@ namespace Practice_Find_CountWord
                 "Number of that word present in the Sentence : " + count);
         }
 
-        private static string NormalizeWord(string word)
+        private static string ExtractLetters(string word)
         {
             if (string.IsNullOrEmpty(word))
             {
                 return string.Empty;
             }
 
-            char[] characters = new char[word.Length];
+            char[] letters = new char[word.Length];
             int length = 0;
 
             foreach (char character in word)
             {
-                if (char.IsLetterOrDigit(character))
+                if (char.IsLetter(character))
                 {
-                    characters[length++] = character;
+                    letters[length++] = character;
                 }
             }
 
-            return new string(characters, 0, length);
+            return new string(letters, 0, length);
         }
     }
 }

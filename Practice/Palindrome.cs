@@ -12,11 +12,12 @@ namespace Practice_Palindrome
 
         public static bool IsPalindrome(string input)
         {
-            if (string.IsNullOrEmpty(input))
+            if (input == null)
             {
                 return false;
             }
 
+            // An empty string is a palindrome: there is no mismatched pair.
             int left = 0;
             int right = input.Length - 1;
 
