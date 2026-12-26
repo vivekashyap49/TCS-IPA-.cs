@@ -1,169 +1,157 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
 
-namespace IPA2_footwearProgram
+namespace IPA02
 {
+    /// <summary>
+    /// Represents one footwear record.
+    /// Auto-properties provide private backing fields with public getters/setters.
+    /// </summary>
+    internal sealed class Footwear
+    {
+        public int FootwearId { get; set; }
+        public string FootwearName { get; set; }
+        public string FootwearType { get; set; }
+        public int Price { get; set; }
 
-public class footwearProgram
-{
-	public static void Main(string[] args)
-	{
-		Scanner sc = new Scanner();
-		Footwear[] ft = new Footwear[5];
-		for(int i=0; i<5; i++)
-		{
-			int a = sc.nextInt();sc.nextLine();
-			string b = sc.nextLine();
-			string c = sc.nextLine();
-			int d = sc.nextInt();sc.nextLine();
-
-			ft[i]=new Footwear(a,b,c,d);
-		}
-	
-		string ftType = sc.nextLine();
-		string ftName = sc.nextLine();
-		int count = getCountByType(ft,ftType);
-		if(count>0)
-		{
-			Console.WriteLine(count);
-		}
-		else
-		{
-			Console.WriteLine("Footwear not available");
-		}
-
-		Footwear obj = getSecondHighestPriceByBrand(ft, ftName);
-		if(obj!=null)
-		{
-			Console.WriteLine(obj.getId());
-			Console.WriteLine(obj.getName());
-			Console.WriteLine(obj.getPrice());
-		}
-		else
-		{
-			Console.WriteLine("Brand not available");
-		}
-	
-	}
-
-	public static int getCountByType(Footwear[] ft, string t)
-	{
-		int count = 0;
-		for(int i=0; i<ft.Length; i++)
-		{
-			if(string.Equals(ft[i].getType(), t, StringComparison.OrdinalIgnoreCase))
-			{
-				count++;
-			}
-		}
-		if (count>0)
-		{
-			return count;
-		}
-		else
-		{
-			return 0;
-		}
-	}
-	
-	public static Footwear getSecondHighestPriceByBrand(Footwear[] ft, string name)
-	{
-		Footwear[] matching = ft
-			.Where(x => string.Equals(x.getName(), name, StringComparison.OrdinalIgnoreCase))
-			.OrderByDescending(x => x.getPrice())
-			.ToArray();
-
-		return matching.Length >= 2 ? matching[1] : null;
-	}
-}
-
-public class Footwear
-{
-	private int id;
-	private string name;
-	private string type;
-	private int price;
-
-	public Footwear(int id, string name, string type, int price)
-	{
-		this.id=id;
-		this.name = name;
-		this.type = type;
-		this.price = price;
-	}	
-
-	public int getId()
-	{
-		return id;
-	}
-	public void setId(int id)
-	{
-		this.id = id;
-	}
-	public string getName()
-	{
-		return name;
-	}
-	public void setName(string name)
-	{
-		this.name=name;
-	}
-	public string getType()
-	{
-		return type;
-	}
-	public void setType(string type)
-	{
-		this.type = type;
-	}
-	public int getPrice()
-	{
-		return price;
-	}
-	public void setPrice(int price)
-	{
-		this.price = price;
-	}
-}
-
-
-internal class Scanner
-{
-    private readonly string input = Console.In.ReadToEnd();
-    private int position = 0;
-    private void SkipWhiteSpace() { while (position < input.Length && char.IsWhiteSpace(input[position])) position++; }
-    public string next() { SkipWhiteSpace(); int start = position; while (position < input.Length && !char.IsWhiteSpace(input[position])) position++; return input.Substring(start, position - start); }
-    public string nextLine() { if (position >= input.Length) return ""; if (input[position] == '\r' || input[position] == '\n') { if (input[position++] == '\r' && position < input.Length && input[position] == '\n') position++; else if (position < input.Length && input[position] == '\n') position++; return ""; } int start = position; while (position < input.Length && input[position] != '\r' && input[position] != '\n') position++; string value = input.Substring(start, position - start); if (position < input.Length && input[position] == '\r') position++; if (position < input.Length && input[position] == '\n') position++; return value; }
-    public int nextInt() => int.Parse(next(), CultureInfo.InvariantCulture);
-    public long nextLong() => long.Parse(next(), CultureInfo.InvariantCulture);
-    public double nextDouble() => double.Parse(next(), CultureInfo.InvariantCulture);
-    public bool nextBoolean() => bool.Parse(next());
-    public string nextToken() => next();
-    public void close() { }
-}
-internal static class JavaCompat
-{
-    public static T[] CopyOf<T>(T[] source, int length) { Array.Resize(ref source, length); return source; }
-    public static string JoinArray<T>(T[] source) => "[" + string.Join(", ", source) + "]";
-    public static string Format(string format, params object[] args) { return PrintFormat(format, args); }
-    public static void Printf(string format, params object[] args) { Console.Write(PrintFormat(format, args)); }
-    private static string PrintFormat(string format, object[] args) {
-        int index = 0;
-        return Regex.Replace(format, @"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])", m => {
-            string spec = m.Value; if (spec == "%%") return "%"; if (spec == "%n") return Environment.NewLine;
-            if (index >= args.Length) return spec;
-            object value = args[index++]; char conv = spec[spec.Length - 1];
-            if (conv == 'd' || conv == 'i') return Convert.ToInt64(value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
-            if (conv == 'f' || conv == 'F') { Match p = Regex.Match(spec, @"\.(\d+)"); int digits = p.Success ? int.Parse(p.Groups[1].Value) : 6; return Convert.ToDouble(value, CultureInfo.InvariantCulture).ToString("F" + digits, CultureInfo.InvariantCulture); }
-            if (conv == 's') return Convert.ToString(value, CultureInfo.InvariantCulture);
-            if (conv == 'c') return Convert.ToChar(value, CultureInfo.InvariantCulture).ToString();
-            return Convert.ToString(value, CultureInfo.InvariantCulture);
-        });
+        public Footwear(int footwearId, string footwearName, string footwearType, int price)
+        {
+            FootwearId = footwearId;
+            FootwearName = footwearName;
+            FootwearType = footwearType;
+            Price = price;
+        }
     }
-}
 
+    internal static class FootwearProgram
+    {
+        private const int FootwearCount = 5;
+
+        public static void Main()
+        {
+            Footwear[] footwearItems = new Footwear[FootwearCount];
+
+            // Read five footwear records in the order specified by the question.
+            for (int i = 0; i < FootwearCount; i++)
+            {
+                int footwearId = ReadInt();
+                string footwearName = ReadRequiredLine();
+                string footwearType = ReadRequiredLine();
+                int price = ReadInt();
+
+                footwearItems[i] = new Footwear(
+                    footwearId,
+                    footwearName,
+                    footwearType,
+                    price);
+            }
+
+            string requestedType = ReadRequiredLine();
+            string requestedBrand = ReadRequiredLine();
+
+            int typeCount = GetCountByType(footwearItems, requestedType);
+
+            if (typeCount > 0)
+            {
+                Console.WriteLine(typeCount);
+            }
+            else
+            {
+                Console.WriteLine("Footwear not available");
+            }
+
+            Footwear secondHighest = GetSecondHighestPriceByBrand(
+                footwearItems,
+                requestedBrand);
+
+            if (secondHighest == null)
+            {
+                Console.WriteLine("Brand not available");
+            }
+            else
+            {
+                Console.WriteLine(secondHighest.FootwearId);
+                Console.WriteLine(secondHighest.FootwearName);
+                Console.WriteLine(secondHighest.Price);
+            }
+        }
+
+        /// <summary>
+        /// Counts footwear records whose type matches the requested type.
+        /// The comparison is case-insensitive.
+        /// Returns zero when there is no match.
+        /// </summary>
+        public static int GetCountByType(Footwear[] footwearItems, string requestedType)
+        {
+            int count = 0;
+
+            foreach (Footwear item in footwearItems)
+            {
+                if (string.Equals(
+                    item.FootwearType,
+                    requestedType,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// Returns the second footwear object when matching-brand records are
+        /// ranked by descending price. Equal prices retain their input order.
+        /// Returns null when fewer than two records match the brand.
+        /// </summary>
+        public static Footwear GetSecondHighestPriceByBrand(
+            Footwear[] footwearItems,
+            string requestedBrand)
+        {
+            Footwear highestPriced = null;
+            Footwear secondHighestPriced = null;
+
+            foreach (Footwear item in footwearItems)
+            {
+                if (!string.Equals(
+                    item.FootwearName,
+                    requestedBrand,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (highestPriced == null || item.Price > highestPriced.Price)
+                {
+                    // The previous highest becomes the second highest.
+                    secondHighestPriced = highestPriced;
+                    highestPriced = item;
+                }
+                else if (secondHighestPriced == null ||
+                         item.Price > secondHighestPriced.Price)
+                {
+                    secondHighestPriced = item;
+                }
+            }
+
+            return secondHighestPriced;
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string line = Console.ReadLine();
+
+            if (line == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return line.Trim();
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(ReadRequiredLine(), CultureInfo.InvariantCulture);
+        }
+    }
 }
