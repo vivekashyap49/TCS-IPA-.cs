@@ -5400,7 +5400,7 @@ Computer
 mEcHaNiCaL
 INPUT
 
-run_harness_sample "IPA52 both salary interpretations and edge cases" "IPA52/Solution.cs" $'PASS: second-highest distinct salary ignores duplicate maximum\nPASS: duplicate salaries count as separate employee rankings\nPASS: a single matching employee has no second salary\nPASS: one employee has no second salary under either interpretation\nPASS: two equal salaries have no second distinct salary\nPASS: two equal salaries count as two employee rankings\nPASS: all-distinct salaries give the same second-highest result\nPASS: department matching is case-insensitive\nPASS: findDept returns qualifying departments in input order\nPASS: findDept returns null when no employee qualifies' <<'CSHARP'
+run_harness_sample "IPA52 both salary interpretations and edge cases" "IPA52/Solution.cs" $'PASS: second-highest distinct salary ignores duplicate maximum\nPASS: duplicate salaries count as separate employee rankings\nPASS: a single matching employee has no second salary\nPASS: one employee has no second salary under either interpretation\nPASS: two equal salaries have no second distinct salary\nPASS: two equal salaries count as two employee rankings\nPASS: all-distinct salaries give the same second-highest result\nPASS: all-distinct salaries give the same employee-rank result\nPASS: department matching is case-insensitive\nPASS: findDept returns qualifying departments in input order\nPASS: findDept returns null when no employee qualifies' <<'CSHARP'
 using System;
 using IPA52;
 
