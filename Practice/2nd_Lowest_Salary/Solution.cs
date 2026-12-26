@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 
 namespace Practice_2nd_Lowest_Salary_Solution
@@ -30,18 +31,20 @@ namespace Practice_2nd_Lowest_Salary_Solution
 
             int requestedAge = ReadIntLine();
 
-            Employee secondLowestEmployee =
+            Employee[] secondLowestEmployees =
                 getEmployeeWithSecondLowestSalary(employees);
 
-            if (secondLowestEmployee == null)
+            if (secondLowestEmployees == null)
             {
                 Console.WriteLine("Null");
             }
             else
             {
-                Console.WriteLine(
-                    secondLowestEmployee.getId() + "#" +
-                    secondLowestEmployee.getName());
+                foreach (Employee employee in secondLowestEmployees)
+                {
+                    Console.WriteLine(
+                        employee.getId() + "#" + employee.getName());
+                }
             }
 
             int ageCount = countEmployeesBasedOnAge(employees, requestedAge);
@@ -51,20 +54,20 @@ namespace Practice_2nd_Lowest_Salary_Solution
                     : "No employee found for the given age");
         }
 
-        public static Employee getEmployeeWithSecondLowestSalary(Employee[] employees)
+        public static Employee[] getEmployeeWithSecondLowestSalary(Employee[] employees)
         {
             if (employees == null || employees.Length < 2)
             {
                 return null;
             }
 
-            bool hasLowest = false;
-            bool hasSecondLowest = false;
+            bool hasLowestSalary = false;
+            bool hasSecondLowestSalary = false;
             double lowestSalary = 0;
             double secondLowestSalary = 0;
-            Employee lowestEmployee = null;
-            Employee secondLowestEmployee = null;
 
+            // Find the two lowest DISTINCT salary values in one pass.
+            // The input array is never sorted or otherwise modified.
             foreach (Employee employee in employees)
             {
                 if (employee == null || double.IsNaN(employee.getSalary()))
@@ -74,33 +77,43 @@ namespace Practice_2nd_Lowest_Salary_Solution
 
                 double salary = employee.getSalary();
 
-                if (!hasLowest || salary < lowestSalary)
+                if (!hasLowestSalary || salary < lowestSalary)
                 {
-                    // The previous lowest becomes the new second-lowest.
-                    // Keep its first occurrence to satisfy the singular
-                    // Employee return contract when salaries are tied.
-                    if (hasLowest)
-                    {
-                        secondLowestSalary = lowestSalary;
-                        secondLowestEmployee = lowestEmployee;
-                        hasSecondLowest = true;
-                    }
+                    secondLowestSalary = lowestSalary;
+                    hasSecondLowestSalary = hasLowestSalary;
 
                     lowestSalary = salary;
-                    lowestEmployee = employee;
-                    hasLowest = true;
+                    hasLowestSalary = true;
                 }
                 else if (salary > lowestSalary &&
-                         (!hasSecondLowest || salary < secondLowestSalary))
+                         (!hasSecondLowestSalary || salary < secondLowestSalary))
                 {
                     secondLowestSalary = salary;
-                    secondLowestEmployee = employee;
-                    hasSecondLowest = true;
+                    hasSecondLowestSalary = true;
                 }
-                // Equal salaries do not replace the first employee at a rank.
             }
 
-            return hasSecondLowest ? secondLowestEmployee : null;
+            // There is no second-lowest DISTINCT salary if every valid
+            // employee has the same salary (or fewer than two are valid).
+            if (!hasSecondLowestSalary)
+            {
+                return null;
+            }
+
+            // Return every employee at the second-lowest distinct salary.
+            // Iterating over the original array preserves input order.
+            List<Employee> result = new List<Employee>();
+
+            foreach (Employee employee in employees)
+            {
+                if (employee != null &&
+                    employee.getSalary() == secondLowestSalary)
+                {
+                    result.Add(employee);
+                }
+            }
+
+            return result.Count > 0 ? result.ToArray() : null;
         }
 
         public static int countEmployeesBasedOnAge(Employee[] employees, int requestedAge)
