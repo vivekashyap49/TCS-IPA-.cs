@@ -1310,6 +1310,107 @@ Action
 Action
 INPUT
 
+# IPA14 - Movie
+run_input_sample "IPA14 case-insensitive genre" "IPA14/IPA14.cs" $'High Budget Movie\\nHigh Budget Movie' <<'INPUT'
+aaa
+Marvel
+Action
+250000000
+bbb
+Marvel
+Comedy
+25000000
+ccc
+Marvel
+Comedy
+2000000
+ddd
+Marvel
+Action
+300000000
+aCtIoN
+INPUT
+
+run_input_sample "IPA14 exact threshold and below threshold are low budget" "IPA14/IPA14.cs" $'Low Budget Movie\\nLow Budget Movie' <<'INPUT'
+aaa
+Marvel
+Action
+80000000
+bbb
+Marvel
+Action
+79999999
+ccc
+Marvel
+Comedy
+90000000
+ddd
+Marvel
+Drama
+100000000
+ACTION
+INPUT
+
+run_input_sample "IPA14 one unit above threshold is high budget" "IPA14/IPA14.cs" $'High Budget Movie' <<'INPUT'
+aaa
+Marvel
+Action
+80000001
+bbb
+Marvel
+Comedy
+25000000
+ccc
+Marvel
+Comedy
+2000000
+ddd
+Marvel
+Drama
+300000000
+action
+INPUT
+
+run_input_sample "IPA14 no matching genre prints nothing" "IPA14/IPA14.cs" '' <<'INPUT'
+aaa
+Marvel
+Action
+250000000
+bbb
+Marvel
+Comedy
+25000000
+ccc
+Marvel
+Comedy
+2000000
+ddd
+Marvel
+Drama
+300000000
+Horror
+INPUT
+
+run_input_sample "IPA14 returns every match in input order and skips other genres" "IPA14/IPA14.cs" $'High Budget Movie\\nLow Budget Movie' <<'INPUT'
+aaa
+Studio A
+Sci-Fi
+80000001
+bbb
+Studio B
+Action
+250000000
+ccc
+Studio C
+sci-fi
+80000000
+ddd
+Studio D
+Comedy
+10000000
+SCI-FI
+INPUT
+
 # IPA15 - Phone
 run_input_sample "IPA15 sample" "IPA15/IPA15.cs" $'The given Brand is not available\n222' <<'INPUT'
 111
