@@ -15,7 +15,7 @@ This repository contains C# conversions of the Java source files from [Arijit-SE
 
 | IPA | C# solution | Original question |
 |---:|---|---|
-| 01 | [C# solution](IPA01/courseProgram.cs) | [Question reference](IPA01/courseProgram.txt) |
+| 01 | [C# solution](IPA01/courseProgram.cs) · [Detailed explanation](IPA01/SOLUTION.md) | [Question reference](IPA01/courseProgram.txt) |
 | 02 | [C# solution](IPA02/footwearProgram.cs) | [Question reference](IPA02/Footwear.txt) |
 | 03 | [C# solution](IPA03/IPA3.cs) | [Question reference](IPA03/IPA3.txt) |
 | 04 | [C# solution](IPA04/IPA4.cs) | [Question reference](IPA04/IPA4.txt) |
@@ -100,7 +100,7 @@ Run one solution at a time because each file has its own entry point and model c
 
 ## Conversion and validation notes
 
-See [CONVERSION_STATUS.md](CONVERSION_STATUS.md). The converted IPA solutions have been checked against the original sample cases and selected edge cases. GitHub Actions run [#66](https://github.com/vivekashyap49/.cs/actions/runs/50595421358) passed: .NET 8 build with 0 warnings and 0 errors, plus **76 passing regression scenarios covering all 54 available IPA folders and the alternate IPA17 solution**. This is broad sample/edge-case validation, not a proof for every possible input. See [TESTING_REPORT.md](TESTING_REPORT.md) for scope and known source-question inconsistencies.
+See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01 is the first rewritten and verified solution**; its [detailed explanation](IPA01/SOLUTION.md) includes the approach, dry run, complexity, C# concepts and edge cases. The existing repository-wide regression suite passed on .NET 8 in [GitHub Actions run #51964721423](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51964721423): 0 warnings, 0 errors, and **78 passing regression scenarios** across the 54 available IPA folders and the alternate IPA17 solution. This confirms the current regression suite; it does not mean every remaining solution has already been rewritten in this quality pass. See [TESTING_REPORT.md](TESTING_REPORT.md) for test scope and known source-question inconsistencies.
 
 ## Source attribution
 
