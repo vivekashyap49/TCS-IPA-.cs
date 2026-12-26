@@ -189,6 +189,10 @@ run_case "Repeat count uses one-based numeric-token positions" "Practice/RepeatS
 Hello@123World456
 INPUT
 
+run_case "RepeatString preserves whitespace as a punctuation token" "Practice/RepeatString.cs" $'The array conversion: [A,   , 12,  , B]\nA 12 BA 12 BA 12 B' <<'INPUT'
+A 12 B
+INPUT
+
 run_case "Vehicle wheel calculation valid case" "Practice/practice1.cs" $'Value of V :Value of W :FW = 5\nTW = 5' <<'INPUT'
 10
 30

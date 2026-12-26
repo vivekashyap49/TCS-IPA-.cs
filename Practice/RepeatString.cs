@@ -44,13 +44,8 @@ namespace Practice_RepeatString
 
             foreach (char character in input)
             {
-                if (char.IsWhiteSpace(character))
-                {
-                    AddCurrentRun(result, current);
-                    currentType = -1;
-                    continue;
-                }
-
+                // Match the Java source: punctuation and whitespace are
+                // grouped together as non-letter, non-digit tokens.
                 int type = char.IsLetter(character)
                     ? 0
                     : char.IsDigit(character) ? 1 : 2;
