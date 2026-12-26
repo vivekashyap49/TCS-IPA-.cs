@@ -1,55 +1,138 @@
 using System;
+using System.Globalization;
 
 namespace IPA11
 {
     public class Solution
     {
+        private const int PlayerCount = 4;
+        private const int MinimumEligiblePoints = 20;
+
         public static void Main(string[] args)
         {
-            Player[] players = new Player[4];
+            Player[] players = new Player[PlayerCount];
+
             for (int i = 0; i < players.Length; i++)
             {
-                int id = int.Parse(Console.ReadLine());
-                string skill = Console.ReadLine();
-                string level = Console.ReadLine();
-                int points = int.Parse(Console.ReadLine());
-                players[i] = new Player(id, skill, level, points);
+                int playerId = ReadInt();
+                string skill = ReadRequiredLine();
+                string level = ReadRequiredLine();
+                int points = ReadInt();
+
+                players[i] = new Player(playerId, skill, level, points);
             }
 
-            string skillInput = Console.ReadLine();
-            string levelInput = Console.ReadLine();
+            string skillInput = ReadRequiredLine();
+            string levelInput = ReadRequiredLine();
 
-            int total = findPointsForGivenSkill(players, skillInput);
-            Console.WriteLine(total > 0 ? total.ToString() : "The given Skill is not available");
+            int totalPoints = findPointsForGivenSkill(players, skillInput);
 
-            Player result = getPlayerBasedOnLevel(players, levelInput, skillInput);
-            if (result != null)
-                Console.WriteLine(result.PlayerId);
+            if (totalPoints > 0)
+            {
+                Console.WriteLine(totalPoints);
+            }
             else
-                Console.WriteLine("No player is available with specified level, skill and eligibility points");
+            {
+                Console.WriteLine("The given Skill is not available");
+            }
+
+            Player matchingPlayer =
+                getPlayerBasedOnLevel(players, skillInput, levelInput);
+
+            if (matchingPlayer != null)
+            {
+                Console.WriteLine(matchingPlayer.PlayerId);
+            }
+            else
+            {
+                Console.WriteLine(
+                    "No player is available with specified level, skill and eligibility points");
+            }
         }
 
+        /// <summary>
+        /// Returns the sum of points for every player having the requested skill.
+        /// Skill matching is case-insensitive, as required by the question.
+        /// </summary>
         public static int findPointsForGivenSkill(Player[] players, string skill)
         {
-            int sum = 0;
+            if (players == null || string.IsNullOrEmpty(skill))
+            {
+                return 0;
+            }
+
+            int totalPoints = 0;
+
             foreach (Player player in players)
             {
-                if (string.Equals(player.Skill, skill, StringComparison.OrdinalIgnoreCase))
-                    sum += player.Points;
+                if (player != null &&
+                    string.Equals(
+                        player.Skill,
+                        skill,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    totalPoints += player.Points;
+                }
             }
-            return sum;
+
+            return totalPoints;
         }
 
-        public static Player getPlayerBasedOnLevel(Player[] players, string level, string skill)
+        /// <summary>
+        /// Returns the player matching both skill and level whose points are
+        /// at least 20. The parameter order (skill, level) matches the source
+        /// Java method and the order in which the values are read in Main.
+        /// </summary>
+        public static Player getPlayerBasedOnLevel(
+            Player[] players,
+            string skill,
+            string level)
         {
+            if (players == null ||
+                string.IsNullOrEmpty(skill) ||
+                string.IsNullOrEmpty(level))
+            {
+                return null;
+            }
+
             foreach (Player player in players)
             {
-                if (string.Equals(player.Level, level, StringComparison.OrdinalIgnoreCase) &&
-                    string.Equals(player.Skill, skill, StringComparison.OrdinalIgnoreCase) &&
-                    player.Points >= 20)
+                if (player != null &&
+                    string.Equals(
+                        player.Skill,
+                        skill,
+                        StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(
+                        player.Level,
+                        level,
+                        StringComparison.OrdinalIgnoreCase) &&
+                    player.Points >= MinimumEligiblePoints)
+                {
                     return player;
+                }
             }
+
             return null;
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
         }
     }
 
@@ -68,9 +151,28 @@ namespace IPA11
             this.points = points;
         }
 
-        public int PlayerId { get { return playerId; } set { playerId = value; } }
-        public string Skill { get { return skill; } set { skill = value; } }
-        public string Level { get { return level; } set { level = value; } }
-        public int Points { get { return points; } set { points = value; } }
+        public int PlayerId
+        {
+            get { return playerId; }
+            set { playerId = value; }
+        }
+
+        public string Skill
+        {
+            get { return skill; }
+            set { skill = value; }
+        }
+
+        public string Level
+        {
+            get { return level; }
+            set { level = value; }
+        }
+
+        public int Points
+        {
+            get { return points; }
+            set { points = value; }
+        }
     }
 }
