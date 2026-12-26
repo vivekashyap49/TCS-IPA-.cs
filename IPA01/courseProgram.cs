@@ -1,200 +1,167 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
 
-namespace IPA1_courseProgram
+namespace IPA01
 {
+    /// <summary>
+    /// Represents one course and its quiz and hands-on details.
+    /// Auto-properties provide the private backing fields with public
+    /// getter/setter access required by the question.
+    /// </summary>
+    internal sealed class Course
+    {
+        public int CourseId { get; set; }
+        public string CourseName { get; set; }
+        public string CourseAdmin { get; set; }
+        public int Quiz { get; set; }
+        public int HandsOn { get; set; }
 
-public class courseProgram
-{
-	public static void Main(string[] args)
-	{
-		Scanner sc = new Scanner();
-		Course[] course = new Course[4];
-		for(int i=0; i<4; i++)
-		{
-			int a = sc.nextInt();sc.nextLine();
-			string b = sc.nextLine();
-			string c = sc.nextLine();
-			int d = sc.nextInt();sc.nextLine();
-			int e = sc.nextInt();sc.nextLine();
-
-			course[i] = new Course(a,b,c,d,e);	
-		}
-		string admin = sc.nextLine();
-		int hand = sc.nextInt();
-		
-		int ans1 = findAvgOfQuizByAdmin(course, admin);
-		if(ans1!=0)
-		{
-			Console.WriteLine(ans1);
-		}
-		else
-		{
-			Console.WriteLine("No Course found");
-		}
-		
-		Course[] ans2 = sortCourseByHandsOn(course, hand);
-		if(ans2!=null)
-		{
-			for(int i=0; i<ans2.Length; i++)
-			{
-				Console.WriteLine(ans2[i].getCname());
-			}
-		}
-		else
-		{
-			Console.WriteLine("No Course found with mentioned attributes.");
-		}
-	}
-	public static int findAvgOfQuizByAdmin(Course[]course, string ad)
-	{
-		int sum=0, count=0;
-		for(int i=0; i<course.Length; i++)
-		{
-			if(string.Equals(course[i].getCadmin(), ad, StringComparison.OrdinalIgnoreCase))
-			{
-				sum = sum+course[i].getQuiz();
-				count++;
-			}
-		}
-		if(count>0)
-		{
-			int avg = sum/count;
-			return avg;
-		}
-		else
-		{
-			return 0;
-		}
-	}
-	
-	public static Course[] sortCourseByHandsOn(Course[] course, int h)
-	{
-		Course[] obj = new Course[0];
-		for(int i=0; i<course.Length; i++)
-		{
-			if(course[i].getHandson()<h)
-			{
-				obj = JavaCompat.CopyOf(obj, obj.Length+1);
-				obj[obj.Length-1] = course[i];
-			}		
-		}
-		Course val;
-		for(int i=0;i<obj.Length;i++)
-		{
-			for(int j=i+1; j<obj.Length; j++)
-			{
-				if(obj[i].getHandson()>obj[j].getHandson())
-				{
-					val = obj[i];
-					obj[i] = obj[j];
-					obj[j] = val;
-				}
-			}	
-		}
-		if(obj.Length>0)
-		{
-			return obj;
-		}
-		else
-		{
-			return null;
-		}
-	}
-}
-public class Course
-{
-	private int cid, quiz, handson;
-	private string cname, cadmin;
-	
-	public Course(int cid, string cname, string cadmin, int quiz, int handson)
-	{
-		this.cid = cid;
-		this.cname = cname;
-		this.cadmin = cadmin;
-		this.quiz = quiz;
-		this.handson = handson;
-	}
-	
-	public int getCid()
-	{
-		return cid;
-	}
-	public void setCid(int cid)
-	{
-		this.cid = cid;
-	}
-	public string getCname()
-	{
-		return cname;
-	}
-	public void setCname(string cname)
-	{
-		this.cname = cname;
-	}
-	public string getCadmin()
-	{
-		return cadmin;
-	}
-	public void setCadmin(string cadmin)
-	{
-		this.cadmin = cadmin;
-	}
-	public int getQuiz()
-	{
-		return quiz;
-	}
-	public void setQuiz(int quiz)
-	{
-		this.quiz = quiz;
-	}
-	public int getHandson()
-	{
-		return handson;
-	}
-	public void setHandson(int handson)
-	{
-		this.handson = handson;
-	}
-}
-
-internal class Scanner
-{
-    private readonly string input = Console.In.ReadToEnd();
-    private int position = 0;
-    private void SkipWhiteSpace() { while (position < input.Length && char.IsWhiteSpace(input[position])) position++; }
-    public string next() { SkipWhiteSpace(); int start = position; while (position < input.Length && !char.IsWhiteSpace(input[position])) position++; return input.Substring(start, position - start); }
-    public string nextLine() { if (position >= input.Length) return ""; if (input[position] == '\r' || input[position] == '\n') { if (input[position++] == '\r' && position < input.Length && input[position] == '\n') position++; else if (position < input.Length && input[position] == '\n') position++; return ""; } int start = position; while (position < input.Length && input[position] != '\r' && input[position] != '\n') position++; string value = input.Substring(start, position - start); if (position < input.Length && input[position] == '\r') position++; if (position < input.Length && input[position] == '\n') position++; return value; }
-    public int nextInt() => int.Parse(next(), CultureInfo.InvariantCulture);
-    public long nextLong() => long.Parse(next(), CultureInfo.InvariantCulture);
-    public double nextDouble() => double.Parse(next(), CultureInfo.InvariantCulture);
-    public bool nextBoolean() => bool.Parse(next());
-    public string nextToken() => next();
-    public void close() { }
-}
-internal static class JavaCompat
-{
-    public static T[] CopyOf<T>(T[] source, int length) { Array.Resize(ref source, length); return source; }
-    public static string JoinArray<T>(T[] source) => "[" + string.Join(", ", source) + "]";
-    public static string Format(string format, params object[] args) { return PrintFormat(format, args); }
-    public static void Printf(string format, params object[] args) { Console.Write(PrintFormat(format, args)); }
-    private static string PrintFormat(string format, object[] args) {
-        int index = 0;
-        return Regex.Replace(format, @"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])", m => {
-            string spec = m.Value; if (spec == "%%") return "%"; if (spec == "%n") return Environment.NewLine;
-            if (index >= args.Length) return spec;
-            object value = args[index++]; char conv = spec[spec.Length - 1];
-            if (conv == 'd' || conv == 'i') return Convert.ToInt64(value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
-            if (conv == 'f' || conv == 'F') { Match p = Regex.Match(spec, @"\.(\d+)"); int digits = p.Success ? int.Parse(p.Groups[1].Value) : 6; return Convert.ToDouble(value, CultureInfo.InvariantCulture).ToString("F" + digits, CultureInfo.InvariantCulture); }
-            if (conv == 's') return Convert.ToString(value, CultureInfo.InvariantCulture);
-            if (conv == 'c') return Convert.ToChar(value, CultureInfo.InvariantCulture).ToString();
-            return Convert.ToString(value, CultureInfo.InvariantCulture);
-        });
+        public Course(int courseId, string courseName, string courseAdmin, int quiz, int handsOn)
+        {
+            CourseId = courseId;
+            CourseName = courseName;
+            CourseAdmin = courseAdmin;
+            Quiz = quiz;
+            HandsOn = handsOn;
+        }
     }
-}
 
+    internal static class CourseProgram
+    {
+        private const int CourseCount = 4;
+
+        public static void Main()
+        {
+            Course[] courses = new Course[CourseCount];
+
+            // Read each course in the same field order as the IPA question.
+            for (int i = 0; i < CourseCount; i++)
+            {
+                int courseId = ReadInt();
+                string courseName = ReadRequiredLine();
+                string courseAdmin = ReadRequiredLine();
+                int quiz = ReadInt();
+                int handsOn = ReadInt();
+
+                courses[i] = new Course(courseId, courseName, courseAdmin, quiz, handsOn);
+            }
+
+            string requestedAdmin = ReadRequiredLine();
+            int handsOnLimit = ReadInt();
+
+            int averageQuiz = FindAvgOfQuizByAdmin(courses, requestedAdmin);
+
+            if (averageQuiz != 0)
+            {
+                Console.WriteLine(averageQuiz);
+            }
+            else
+            {
+                Console.WriteLine("No Course found");
+            }
+
+            Course[] sortedCourses = SortCourseByHandsOn(courses, handsOnLimit);
+
+            if (sortedCourses == null)
+            {
+                Console.WriteLine("No Course found with mentioned attributes.");
+            }
+            else
+            {
+                foreach (Course course in sortedCourses)
+                {
+                    Console.WriteLine(course.CourseName);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns the integer average of quiz values for the requested admin.
+        /// The comparison is case-insensitive, as in the original question.
+        /// Returns 0 when no course belongs to that admin.
+        /// </summary>
+        public static int FindAvgOfQuizByAdmin(Course[] courses, string adminName)
+        {
+            long totalQuiz = 0;
+            int matchingCourseCount = 0;
+
+            foreach (Course course in courses)
+            {
+                if (string.Equals(
+                    course.CourseAdmin,
+                    adminName,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    totalQuiz += course.Quiz;
+                    matchingCourseCount++;
+                }
+            }
+
+            if (matchingCourseCount == 0)
+            {
+                return 0;
+            }
+
+            // Integer division is intentional because the question asks for an int.
+            return (int)(totalQuiz / matchingCourseCount);
+        }
+
+        /// <summary>
+        /// Returns courses whose HandsOn value is strictly less than the limit,
+        /// sorted in ascending order. Returns null when no course qualifies.
+        /// Bubble sort is stable, so courses with equal HandsOn values retain
+        /// their original input order.
+        /// </summary>
+        public static Course[] SortCourseByHandsOn(Course[] courses, int handsOnLimit)
+        {
+            List<Course> matchingCourses = new List<Course>();
+
+            foreach (Course course in courses)
+            {
+                if (course.HandsOn < handsOnLimit)
+                {
+                    matchingCourses.Add(course);
+                }
+            }
+
+            if (matchingCourses.Count == 0)
+            {
+                return null;
+            }
+
+            // Stable bubble sort in ascending HandsOn order.
+            for (int i = 0; i < matchingCourses.Count - 1; i++)
+            {
+                for (int j = 0; j < matchingCourses.Count - i - 1; j++)
+                {
+                    if (matchingCourses[j].HandsOn > matchingCourses[j + 1].HandsOn)
+                    {
+                        Course temporary = matchingCourses[j];
+                        matchingCourses[j] = matchingCourses[j + 1];
+                        matchingCourses[j + 1] = temporary;
+                    }
+                }
+            }
+
+            return matchingCourses.ToArray();
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string line = Console.ReadLine();
+
+            if (line == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return line.Trim();
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(ReadRequiredLine(), CultureInfo.InvariantCulture);
+        }
+    }
 }
