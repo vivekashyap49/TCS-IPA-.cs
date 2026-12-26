@@ -2923,8 +2923,8 @@ w
 7
 INPUT
 
-# IPA31 - Music
-run_input_sample "IPA31 sample 1" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
+# IPA31 - Music playlists
+run_input_sample "IPA31 original sample average and ascending duration order" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
 111
 WorkOut
 10
@@ -2944,7 +2944,8 @@ Chill
 15
 20
 INPUT
-run_input_sample "IPA31 no-match" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
+
+run_input_sample "IPA31 original no-match sample with exact question punctuation" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
 111
 Oldies but Goodies
 17
@@ -2963,6 +2964,69 @@ Rainy day
 21
 50
 5000
+INPUT
+
+run_input_sample "IPA31 integer average truncates fractional part" "IPA31/Music_IPA.cs" $'16\nNo playlist found with mentioned attribute.' <<'INPUT'
+1
+First
+16
+10
+2
+Second
+17
+11
+3
+Third
+15
+12
+4
+Fourth
+14
+13
+15
+1000
+INPUT
+
+run_input_sample "IPA31 strict duration threshold and stable ordering for equal durations" "IPA31/Music_IPA.cs" $'No playlist found.\nTypeB\nTypeD\nTypeA' <<'INPUT'
+1
+TypeA
+1
+30
+2
+TypeB
+2
+25
+3
+TypeC
+3
+20
+4
+TypeD
+4
+25
+10
+20
+INPUT
+
+run_input_sample "IPA31 no count matches but qualifying durations are sorted" "IPA31/Music_IPA.cs" $'No playlist found.\nShorter\nLonger' <<'INPUT'
+1
+Longer
+1
+30
+2
+Shorter
+2
+25
+3
+EqualToLimit
+3
+20
+4
+BelowLimit
+4
+10
+10
+20
 INPUT
 
 # IPA32 - Travel agencies
