@@ -48,7 +48,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA30 — Documents with Odd Pages**: rewritten using LINQ filtering and ascending ID sort, returns null when no odd-page documents exist, preserves exact no-result output, and removes Java Scanner/JavaCompat helpers. Detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA31 — Music Playlists**: rewritten to match the stated `findAvgOfCount` and `sortTypeByDuration` contracts. Uses integer average, returns sorted `Music[]`, fixes duplicate records for equal durations, preserves sample punctuation, and removes Java Scanner/JavaCompat helpers. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA32 — Travel Agencies**: rewritten against the question text and four-record sample. Corrected Java's three-record input bug, uses private fields, case-insensitive package comparison, checks flight facility and registration number, and avoids inventing a no-match message. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
-- [ ] IPA33
+- [ ] **IPA33 — Newspaper**: rewritten against the original question and sample output. Sums every matching publication-year price, performs case-insensitive name search, returns the Newspaper object/null, uses private fields and line-based input, removes Scanner/JavaCompat, and corrects the sample output labels. Detailed guide and six regression scenarios added; awaiting .NET 8 build and execution verification.
 - [ ] IPA34
 - [ ] IPA35
 - [ ] IPA36
