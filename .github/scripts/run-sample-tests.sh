@@ -1827,7 +1827,7 @@ reconfigurable
 INPUT
 
 # IPA19 - Flower
-run_input_sample "IPA19 sample 1" "IPA19/IPA19.cs" $'213' <<'INPUT'
+run_input_sample "IPA19 original sample 1 minimum price among qualifying type" "IPA19/IPA19.cs" $'213' <<'INPUT'
 123
 Yellow trout lilly
 3000
@@ -1850,7 +1850,8 @@ red trillium
 ephemerals
 ephemerals
 INPUT
-run_input_sample "IPA19 no-match" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
+
+run_input_sample "IPA19 original sample 2 no matching type" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
 123
 Yellow trout lilly
 3000
@@ -1871,7 +1872,55 @@ red trillium
 2250
 4
 ephemerals
-unknown
+Biennial
+INPUT
+
+run_input_sample "IPA19 rating must be strictly greater than three" "IPA19/IPA19.cs" $'102' <<'INPUT'
+101
+Low-rated cheapest
+10
+3
+roses
+102
+Qualifying
+20
+4
+roses
+103
+Wrong type
+5
+5
+tulips
+104
+Rating below
+1
+2
+roses
+roses
+INPUT
+
+run_input_sample "IPA19 case-insensitive type and first minimum on price tie" "IPA19/IPA19.cs" $'201' <<'INPUT'
+201
+First tie
+500
+5
+ORCHIDS
+202
+Second tie
+500
+4
+orchids
+203
+Cheaper but wrong type
+100
+5
+roses
+204
+More expensive
+700
+5
+Orchids
+orchids
 INPUT
 
 # IPA20 - Engine
