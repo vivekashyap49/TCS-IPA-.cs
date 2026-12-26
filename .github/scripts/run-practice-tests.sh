@@ -337,7 +337,7 @@ run_case "Repeated digit sum" "Practice/RepeatedSum_Digit.cs" "2" <<'INPUT'
 9875
 INPUT
 
-run_case "Repeated digit sum supports long minimum value" "Practice/RepeatedSum_Digit.cs" "9" <<'INPUT'
+run_case "Repeated digit sum supports long minimum value" "Practice/RepeatedSum_Digit.cs" "8" <<'INPUT'
 -9223372036854775808
 INPUT
 
