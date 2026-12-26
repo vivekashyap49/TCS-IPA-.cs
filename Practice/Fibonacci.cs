@@ -27,17 +27,17 @@ namespace Practice_Fibonacci
             }
 
             StringBuilder result = new StringBuilder();
-            long previous = 0;
-            long current = 1;
 
-            while (previous <= limit)
+            // The question explicitly requires a for loop. Use long values
+            // so the next Fibonacci term cannot overflow before the limit check.
+            for (long previous = 0, current = 1; previous <= limit;)
             {
                 if (result.Length > 0)
                 {
                     result.Append(' ');
                 }
 
-                result.Append(previous);
+                result.Append(previous.ToString(CultureInfo.InvariantCulture));
 
                 long next = previous + current;
                 previous = current;

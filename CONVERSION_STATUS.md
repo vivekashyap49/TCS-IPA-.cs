@@ -40,7 +40,7 @@ Targeted fixes were also made for identified issues, including:
 - A GitHub Actions build workflow is included: .github/workflows/build.yml.
 - GitHub Actions run [#66](https://github.com/vivekashyap49/.cs/actions/runs/50595421358) completed successfully on 20 December 2026 using .NET 8: **0 warnings and 0 errors**.
 - The CI workflow executed **76 regression scenarios with 76 passes and 0 failures**, covering all 54 available IPA folders, including the alternate IPA17 solution, plus targeted no-match and boundary cases.
-- The 71 standalone Practice programs are included in the full-project compilation, but have not all been independently run through functional sample tests.
+- All 71 standalone Practice programs are covered by functional regression tests; the current test count and latest CI verification are tracked in REWRITE_PROGRESS.md.
 - IPA35's original question has an inconsistent sample: its sample input requests removal of car ID 1003, but the printed sample output still includes that car. The C# solution and regression test follow the stated requirement (remove the requested ID and renumber the remaining cars).
 - IPA50's timestamp is generated at runtime, so the regression test checks transaction details and balance changes rather than expecting the fixed historical timestamp printed in the question.
 - The temporary CI-validation pull request #1 was closed after the workflow was moved to and verified on `main`.
@@ -67,7 +67,7 @@ The existing Java-to-C# translations are being reviewed and rewritten incrementa
 - **IPA14:** rewritten in idiomatic C#; detailed guide added at `IPA14/SOLUTION.md`. Returns all movies matching the requested genre case-insensitively, preserves input order, and classifies each movie using the strict greater-than-80,000,000 budget threshold. The guide documents the discrepancy between the question's `Movie[]` return type and the Java source's `String[]` return type.
 - **IPA15:** rewritten in idiomatic C#; detailed guide added at `IPA15/SOLUTION.md`. Sums every case-insensitive brand match and returns a `Phone` object only when the requested OS matches case-insensitively and price is at least 50,000. The guide documents both discrepancies in the Java implementation: returning an integer instead of the required object, and the differing no-brand message.
 - **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 126 regression scenarios passed with 0 failures in GitHub Actions run [#51975919596](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975919596).
-- **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
+- **Standalone Practice programs:** all 71 have been individually reviewed against the source Java files and are covered by automated regression tests. See REWRITE_PROGRESS.md for the current test baseline. Remaining IPA solutions are still pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 
 The source Java repository is used only as the question and behaviour reference. Its files are not modified.

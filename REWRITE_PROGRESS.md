@@ -75,16 +75,15 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 ## Standalone practice programs
 
 - [x] Source-by-source quality review of all 71 standalone practice programs under `Practice/` completed. Each C# program was compared with its matching Java source and, where available, the written question. The review led to stricter sign validation in `evencheck.cs`, restoring the required `for` loop in `Sum_Upto_n.cs`, and restoring the Java helper API in `PlayerIPA.cs`.
-- All 71 programs have automated regression coverage. Run [#354](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52011696783) passed all 136 Practice scenarios. The follow-up PlayerIPA compatibility commit `eb24c953` is awaiting run [#355](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52012532137).
-- **Interpretation note — second-lowest salary:** the question text says “Employee object,” but the Java reference returns an array and explicitly notes that two employees may share a salary. The C# implementation follows the reference's tie-aware behaviour: it returns every employee tied at the second-lowest distinct salary, in original input order, without mutating the input array.
+- All 71 programs have automated regression coverage. The expanded Practice regression runner now contains 165 scenarios. The earlier PlayerIPA compatibility change passed in run [#355](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52012532137); the current salary-contract and Fibonacci-loop corrections are awaiting the next full CI run.
+- **Interpretation note — second-lowest salary:** the written question requires one Employee object. Although the Java reference returns an array, the C# solution follows the written contract and returns the first employee in input order at the second-lowest DISTINCT salary. Duplicate minimum salaries are skipped; tied second-lowest salaries do not produce multiple output records.
 
 ## Verification baseline
 
-- Latest fully completed .NET 8 build and regression run: [#354](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52011696783), code commit `d8cc81688bc1e7a56ff32ac5f11e02b20570c5a0`.
+- Latest completed .NET 8 verification before the expanded Practice runner: [run #355](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52012532137), commit `eb24c9539ce8c9014df559e473f1a5fd6ee53988`.
 - The full project build succeeded with **0 warnings and 0 errors**.
 - **271 IPA regression scenarios passed; 0 failed.**
-- **136 standalone Practice regression scenarios passed; 0 failed.**
-- **407 total regression scenarios passed; 0 failed.**
+- **136 standalone Practice regression scenarios passed; 0 failed** in run #355. The expanded runner now contains 165 Practice scenarios.
+- **407 total regression scenarios passed; 0 failed** in run #355.
 - All 54 IPA folders available in the source repository are covered by the IPA regression script; IPA47 does not exist.
-- All 71 standalone Practice programs are included in automated test coverage (136 scenarios), and the source-by-source review is complete.
-- The later PlayerIPA API-compatibility commit `eb24c9539ce8c9014df559e473f1a5fd6ee53988` is undergoing full CI verification in run [#355](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52012532137).
+- All 71 standalone Practice programs are covered by the expanded regression script (165 scenarios). Verification of the current salary-contract and Fibonacci-loop corrections is pending the next CI run.
