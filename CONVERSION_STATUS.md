@@ -51,7 +51,9 @@ Targeted fixes were also made for identified issues, including:
 The existing Java-to-C# translations are being reviewed and rewritten incrementally rather than accepted as line-by-line ports.
 
 - **IPA01:** rewritten in idiomatic C#; detailed guide added at `IPA01/SOLUTION.md`.
-- **IPA01 verification:** complete .NET 8 repository build passed with 0 warnings and 0 errors; 78 regression scenarios passed with 0 failures in GitHub Actions run [#51964721423](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51964721423).
+- **IPA01 verification:** complete .NET 8 repository build passed with 0 warnings and 0 errors; its sample and edge-case checks passed.
+- **IPA02:** rewritten in idiomatic C#; detailed guide added at `IPA02/SOLUTION.md`. The original Java method returned the first brand match; the C# implementation follows the question and finds the second-highest matching object in one pass.
+- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 80 regression scenarios passed with 0 failures in GitHub Actions run [#51965143528](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965143528).
 - **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 
