@@ -7,51 +7,57 @@ namespace Practice_evencheck
         public static void Main(string[] args)
         {
             string input = Console.ReadLine() ?? string.Empty;
-            int evenDigitCount = 0;
 
-            foreach (char character in input.Trim())
+            if (!TryCountEvenDigits(input, out int evenDigitCount))
             {
-                if (character == '-' || character == '+')
-                {
-                    continue;
-                }
-
-                if (character < '0' || character > '9')
-                {
-                    Console.WriteLine("Invalid number");
-                    return;
-                }
-
-                int digit = character - '0';
-
-                if (digit % 2 == 0)
-                {
-                    evenDigitCount++;
-                }
+                Console.WriteLine("Invalid number");
+                return;
             }
 
             Console.WriteLine(evenDigitCount >= 3 ? "True" : "False");
         }
 
-        public static int CountEvenDigits(string input)
+        public static bool TryCountEvenDigits(string input, out int count)
         {
-            if (string.IsNullOrEmpty(input))
+            count = 0;
+
+            if (input == null)
             {
-                return 0;
+                return false;
             }
 
-            int count = 0;
-
-            foreach (char character in input)
+            string value = input.Trim();
+            if (value.Length == 0)
             {
-                if (character >= '0' && character <= '9' &&
-                    (character - '0') % 2 == 0)
+                return false;
+            }
+
+            int firstDigitIndex =
+                value[0] == '-' || value[0] == '+' ? 1 : 0;
+
+            // A sign is valid only once, at the beginning, and must be
+            // followed by at least one digit.
+            if (firstDigitIndex == value.Length)
+            {
+                return false;
+            }
+
+            for (int i = firstDigitIndex; i < value.Length; i++)
+            {
+                char character = value[i];
+
+                if (character < '0' || character > '9')
+                {
+                    return false;
+                }
+
+                if ((character - '0') % 2 == 0)
                 {
                     count++;
                 }
             }
 
-            return count;
+            return true;
         }
     }
 }

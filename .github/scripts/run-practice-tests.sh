@@ -781,6 +781,14 @@ run_case "Even digit count rejects non-numeric characters" "Practice/evencheck.c
 24a6
 INPUT
 
+run_case "Even digit count rejects a misplaced sign" "Practice/evencheck.cs" "Invalid number" <<'INPUT'
+1-2
+INPUT
+
+run_case "Even digit count rejects a sign without digits" "Practice/evencheck.cs" "Invalid number" <<'INPUT'
++
+INPUT
+
 run_case "Count star and hash difference" "Practice/practice2.cs" "1" <<'INPUT'
 ***##
 INPUT
