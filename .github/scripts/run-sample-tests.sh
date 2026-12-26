@@ -2036,6 +2036,62 @@ EEE
 true
 INPUT
 
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
 echo "========================================"
 echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then
