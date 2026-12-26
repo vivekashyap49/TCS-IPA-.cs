@@ -2,19 +2,17 @@
 
 ## Result
 
-- Latest completed full regression run: [#51997095989](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51997095989)
-- Runtime: .NET 8
-- Full project build: **Passed**
-- Full regression suite: **253 passed, 7 failed**
-- Dedicated scenarios passed:
-  - IPA41: 7/7; IPA42: 5/5.
-  - IPA43: 5/5; IPA44: 5/5; IPA45: 6/6; IPA46: 6/6; IPA48: 7/7 in [run #310](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996459685).
-  - IPA49: 7/7 in [run #311](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996690943).
-  - IPA50: 5/5 in [run #312](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51996926964).
-  - IPA51: 5/5 in [run #313](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51997095989).
-- The seven remaining full-suite failures are existing scenarios in IPA18 (one), IPA20 (one), IPA23 (one), IPA27 (three), and IPA28 (one). These still need separate investigation and correction.
-- Do not describe the full repository suite as green until the seven outstanding failures are reconciled.
-
+- Latest completed full regression run: [#329](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52001901083).
+- Runtime: .NET 8.
+- Full project build: **Passed** with 0 warnings and 0 errors.
+- Full regression suite: **271 passed, 0 failed**.
+- The seven failures reported by earlier runs were incorrect expected outputs in the regression script, not defects in the five C# implementations. The expectations were checked against the question logic and source Java behaviour:
+  - **IPA18:** expected output now follows ascending VSWR order; equal VSWR values retain input order.
+  - **IPA20:** the Diesel average for prices 100 and 102 is 101.
+  - **IPA23:** Chennai clearance total includes both matching institutions, giving 22,000.
+  - **IPA27:** tests now reflect the strict rate comparison, descending balance order, and stable equal-balance order.
+  - **IPA28:** the method returns the first qualifying team in input order.
+- The five affected C# implementations were retained; no unnecessary code changes were made.
 ## Coverage
 
 - All **54 IPA folders available in the original Java repository** were executed through sample or edge-case inputs.
