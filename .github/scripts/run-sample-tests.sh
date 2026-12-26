@@ -1214,7 +1214,7 @@ Mountain
 FORD
 INPUT
 
-run_input_sample "IPA13 no matching brand" "IPA13/IPA13.cs"  <<'INPUT'
+run_input_sample "IPA13 no matching brand" "IPA13/IPA13.cs" $'45\nNo Car is available with the specified brand' <<'INPUT'
 1
 Ford
 100
