@@ -63,7 +63,7 @@ This repository contains C# conversions of the Java source files from [Arijit-SE
 | 46 | [C# solution](IPA46/Answer.cs) · [Detailed explanation](IPA46/SOLUTION.md) | [Question reference](IPA46/Question.txt) |
 | 48 | [C# solution](IPA48/IPA48.cs) · [Detailed explanation](IPA48/SOLUTION.md) | [Question reference](IPA48/IPA48.txt) |
 | 49 | [C# solution](IPA49/Answer.cs) · [Detailed explanation](IPA49/SOLUTION.md) | [Question reference](IPA49/Question.txt) |
-| 50 | [C# solution](IPA50/Answer.cs) | [Question reference](IPA50/Question.txt) |
+| 50 | [C# solution](IPA50/Answer.cs) · [Detailed explanation](IPA50/SOLUTION.md) | [Question reference](IPA50/Question.txt) |
 | 51 | [C# solution](IPA51/Answer.cs) | [Question reference](IPA51/Question.txt) |
 | 52 | [C# solution](IPA52/Solution.cs) | [Question reference](IPA52/Question.txt) |
 | 53 | [C# solution](IPA53/Solution.cs) | [Question reference](IPA53/IPA53.txt) |

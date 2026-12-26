@@ -5098,7 +5098,7 @@ Jane
 2000.0
 T0001
 INPUT
-run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+run_contains "IPA50 original transfer sample" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
   "Before Transfer:" \
   "Account 1: John - 12345 - 5000.0" \
   "Account 2: Jane - 67890 - 10000.0" \
@@ -5108,6 +5108,7 @@ run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
   "Transaction Code: T0001" \
   "Amount Transferred: 2000.0" \
   "Timestamp: "
+
 cat > /tmp/ipa50-insufficient.txt <<'INPUT'
 12345
 John
@@ -5118,8 +5119,54 @@ Jane
 6000.0
 T0002
 INPUT
-run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+run_contains "IPA50 insufficient balance throws custom exception" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Before Transfer:" \
   "Insufficient Balance in Account 1"
+
+cat > /tmp/ipa50-exact-balance.txt <<'INPUT'
+12345
+John
+2000.0
+67890
+Jane
+1000.0
+2000.0
+T0003
+INPUT
+run_contains "IPA50 exact-balance transfer is allowed" "IPA50/Answer.cs" "/tmp/ipa50-exact-balance.txt" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 0.0" \
+  "Account 2: Jane - 67890 - 3000.0" \
+  "Transaction Code: T0003" \
+  "Amount Transferred: 2000.0"
+
+cat > /tmp/ipa50-decimal.txt <<'INPUT'
+12345
+John
+100.75
+67890
+Jane
+1.0
+0.25
+T0004
+INPUT
+run_contains "IPA50 decimal transfer preserves fractional balances" "IPA50/Answer.cs" "/tmp/ipa50-decimal.txt" \
+  "Account 1: John - 12345 - 100.5" \
+  "Account 2: Jane - 67890 - 1.25" \
+  "Amount Transferred: 0.25"
+
+cat > /tmp/ipa50-negative.txt <<'INPUT'
+12345
+John
+100.0
+67890
+Jane
+200.0
+-10.0
+T0005
+INPUT
+run_contains "IPA50 negative transfer amount is rejected" "IPA50/Answer.cs" "/tmp/ipa50-negative.txt" \
+  "Transfer amount must be positive."
 
 # IPA51 - Beach
 run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
