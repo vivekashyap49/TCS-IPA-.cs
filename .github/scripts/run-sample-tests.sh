@@ -3030,7 +3030,7 @@ BelowLimit
 INPUT
 
 # IPA32 - Travel agencies
-run_input_sample "IPA32 sample" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+run_input_sample "IPA32 original sample reads all four agencies and finds case-exact match" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
 123
 A2Z Agency
 Platinum
@@ -3053,6 +3053,106 @@ Silver
 false
 987
 Diamond
+INPUT
+
+run_input_sample "IPA32 package type matching is case-insensitive" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+dIaMoNd
+INPUT
+
+run_input_sample "IPA32 flight facility false prevents a match" "IPA32/MyClass.cs" $'50000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+false
+888
+Global Tours
+Silver
+20000
+false
+987
+Diamond
+INPUT
+
+run_input_sample "IPA32 wrong registration number returns no agency details" "IPA32/MyClass.cs" $'50000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+999
+Diamond
+INPUT
+
+run_input_sample "IPA32 wrong package type returns no agency details" "IPA32/MyClass.cs" $'50000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+Gold
 INPUT
 
 # IPA33 - Newspaper
