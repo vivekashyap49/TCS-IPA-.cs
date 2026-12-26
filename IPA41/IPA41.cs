@@ -8,6 +8,7 @@ namespace IPA41
         private const int AccountCount = 3;
         private const double InsufficientBalance = -1;
         private const double AccountNotFound = -2;
+        private const double DepositAccountNotFound = -1;
 
         public static void Main(string[] args)
         {
@@ -49,7 +50,7 @@ namespace IPA41
                 Console.WriteLine(FormatAmount(withdrawalResult));
             }
 
-            if (depositResult == AccountNotFound)
+            if (depositResult == DepositAccountNotFound)
             {
                 Console.WriteLine("Sorry - Account not found");
             }
@@ -107,7 +108,7 @@ namespace IPA41
 
             if (accounts == null)
             {
-                return AccountNotFound;
+                return DepositAccountNotFound;
             }
 
             foreach (BankAccount account in accounts)
@@ -124,7 +125,7 @@ namespace IPA41
                 return updatedBalance;
             }
 
-            return AccountNotFound;
+            return DepositAccountNotFound;
         }
 
         private static string ReadRequiredLine()
