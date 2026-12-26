@@ -2,12 +2,12 @@
 
 ## Result
 
-- GitHub Actions run: [#51965523344 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965523344)
+- GitHub Actions run: [#51965890420 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965890420)
 - Runtime: .NET 8
 - Full project build: **Passed**
 - Build warnings: **0**
 - Build errors: **0**
-- Regression scenarios: **83 passed, 0 failed**
+- Regression scenarios: **86 passed, 0 failed**
 
 ## Coverage
 
@@ -17,6 +17,7 @@
 - Two additional IPA01 regression cases verify case-insensitive administrator matching, integer-average behaviour, stable ordering for equal hands-on scores, the strict less-than filter, and the case where an administrator matches but no course passes the hands-on filter.
 - Two additional IPA02 regression cases verify independent no-match handling for type versus brand, second-highest selection among multiple brand matches, case-insensitive searches, and stable input-order tie handling for equal prices.
 - Three additional IPA03 regression cases verify the second-highest non-day-scholar when no day scholars exist, the strict score-greater-than-80 threshold, and the no-eligible-non-day-scholar case.
+- Three additional IPA04 regression cases verify first-in-input tie handling for maximum pincode, case-insensitive address matching, empty-array behaviour, and independence of the two searches.
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
 
