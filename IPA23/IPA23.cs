@@ -45,7 +45,7 @@ namespace IPA23
             if (matchingInstitution != null)
             {
                 Console.WriteLine(
-                    matchingInstitution.getName() + "::" +
+                    matchingInstitution.getInstitutionName() + "::" +
                     matchingInstitution.getGrade());
             }
             else
