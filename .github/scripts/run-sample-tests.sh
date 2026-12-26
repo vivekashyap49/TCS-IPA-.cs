@@ -3460,7 +3460,7 @@ India
 50
 INPUT
 
-# IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
+# IPA35 - Remove and renumber cars
 run_input_sample "IPA35 remove-middle-and-renumber" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Taxi\n1004 : Truck' <<'INPUT'
 1001
 Maruti
@@ -3478,6 +3478,82 @@ Petrol
 Truck
 Diesel
 1003
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" 'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+run_input_sample "IPA35 remove first car and renumber from original first ID" "IPA35/RemoveCar.cs" $'1001 : Kia\n1002 : Hyundai\n1003 : Taxi\n1004 : Truck' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1001
+INPUT
+
+run_input_sample "IPA35 remove last car" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Hyundai\n1004 : Taxi' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1005
+INPUT
+
+run_input_sample "IPA35 non-consecutive original IDs become continuous" "IPA35/RemoveCar.cs" $'2001 : Maruti\n2002 : Hyundai\n2003 : Taxi\n2004 : Truck' <<'INPUT'
+2001
+Maruti
+Diesel
+2005
+Kia
+Petro
+2010
+Hyundai
+Diesel
+2020
+Taxi
+Petrol
+2030
+Truck
+Diesel
+2005
 INPUT
 
 # IPA36 - Mobile
