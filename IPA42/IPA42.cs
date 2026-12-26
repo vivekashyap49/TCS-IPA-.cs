@@ -1,206 +1,378 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA42_IPA42
+
+namespace IPA42
 {
-
-public class IPA42 {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        Student[] st = new Student[2];
-        Faculty[] fa = new Faculty[2];
-        for (int i = 0; i < st.Length; i++) {
-            string a = sc.nextLine();
-            string b = sc.nextLine();
-            int c = sc.nextInt();sc.nextLine();
-            char d = sc.nextLine()[0];
-            string e = sc.nextLine();
-            string f = sc.nextLine();
-            int g = sc.nextInt();sc.nextLine();
-            double h = sc.nextDouble();sc.nextLine();
-
-            st[i] = new Student(a,b,c,d,e,f,g,h);
-        }
-        for (int j = 0; j < fa.Length; j++) {
-            string a = sc.nextLine();
-            string b = sc.nextLine();
-            int c = sc.nextInt();sc.nextLine();
-            char d = sc.nextLine()[0];
-            string e = sc.nextLine();
-            string f = sc.nextLine();
-            string g = sc.nextLine();
-            double h = sc.nextDouble();sc.nextLine();
-
-            fa[j] = new Faculty(a,b,c,d,e,f,g,h);
-        }
-        Student ans1 = findHighestGPAStudent(st);
-        if(ans1!=null)
-        {
-            Console.WriteLine(ans1.getRoll());
-            Console.WriteLine(ans1.getCourse());
-            Console.WriteLine(ans1.getGpa());
-        }
-        else
-        {
-            Console.WriteLine("Sorry - No student is available");
-        }
-
-        Faculty ans2 = findHighestPaidFaculty(fa);
-        if(ans2!=null)
-        {
-            Console.WriteLine(ans2.getId());
-            Console.WriteLine(ans2.getDept());
-            Console.WriteLine(ans2.getSal().ToString("0.0################", CultureInfo.InvariantCulture));
-        }
-        else
-        {
-            Console.WriteLine("Sorry - No faculty is available");
-        }
-    }
-    public static Student findHighestGPAStudent(Student[] s)
+    public class IPA42
     {
-        Student h = s[0];
-        for (int i = 0; i < s.Length; i++) {
-            if(s[i].getGpa()>h.getGpa())
+        private const int StudentCount = 2;
+        private const int FacultyCount = 2;
+
+        public static void Main(string[] args)
+        {
+            Student[] students = new Student[StudentCount];
+
+            for (int i = 0; i < students.Length; i++)
             {
-                h = s[i];
+                string firstName = ReadRequiredLine();
+                string lastName = ReadRequiredLine();
+                int age = ReadInt();
+                char gender = ReadChar();
+                string rollNumber = ReadRequiredLine();
+                string course = ReadRequiredLine();
+                int semester = ReadInt();
+                double gpa = ReadDouble();
+
+                students[i] = new Student(
+                    firstName,
+                    lastName,
+                    age,
+                    gender,
+                    rollNumber,
+                    course,
+                    semester,
+                    gpa);
+            }
+
+            Faculty[] facultyMembers = new Faculty[FacultyCount];
+
+            for (int i = 0; i < facultyMembers.Length; i++)
+            {
+                string firstName = ReadRequiredLine();
+                string lastName = ReadRequiredLine();
+                int age = ReadInt();
+                char gender = ReadChar();
+                string employeeId = ReadRequiredLine();
+                string department = ReadRequiredLine();
+                string designation = ReadRequiredLine();
+                double salary = ReadDouble();
+
+                facultyMembers[i] = new Faculty(
+                    firstName,
+                    lastName,
+                    age,
+                    gender,
+                    employeeId,
+                    department,
+                    designation,
+                    salary);
+            }
+
+            Student highestGpaStudent = findHighestGPAStudent(students);
+
+            if (highestGpaStudent != null)
+            {
+                Console.WriteLine(highestGpaStudent.getRoll());
+                Console.WriteLine(highestGpaStudent.getCourse());
+                Console.WriteLine(FormatDouble(highestGpaStudent.getGpa()));
+            }
+            else
+            {
+                Console.WriteLine("Sorry - No student is available");
+            }
+
+            Faculty highestPaidFaculty = findHighestPaidFaculty(facultyMembers);
+
+            if (highestPaidFaculty != null)
+            {
+                Console.WriteLine(highestPaidFaculty.getId());
+                Console.WriteLine(highestPaidFaculty.getDept());
+                Console.WriteLine(FormatDouble(highestPaidFaculty.getSal()));
+            }
+            else
+            {
+                Console.WriteLine("Sorry - No faculty is available");
             }
         }
-        if(h!=null)
+
+        // Returns the first student with the highest GPA.
+        // Returns null for a null/empty array or when there is no non-null student.
+        public static Student findHighestGPAStudent(Student[] students)
         {
-            return h;
-        }
-        return null;
-    }
-    public static Faculty findHighestPaidFaculty(Faculty[] f)
-    {
-        Faculty h = f[0];
-        for (int i = 0; i < f.Length; i++) {
-            if(f[i].getSal()>h.getSal())
+            if (students == null || students.Length == 0)
             {
-                h = f[i];
+                return null;
             }
+
+            Student highest = null;
+
+            foreach (Student student in students)
+            {
+                if (student == null)
+                {
+                    continue;
+                }
+
+                if (highest == null || student.getGpa() > highest.getGpa())
+                {
+                    highest = student;
+                }
+            }
+
+            return highest;
         }
-        if(h !=null)
+
+        // Returns the first faculty member with the highest salary.
+        // Returns null for a null/empty array or when there is no non-null faculty member.
+        public static Faculty findHighestPaidFaculty(Faculty[] facultyMembers)
         {
-            return h;
+            if (facultyMembers == null || facultyMembers.Length == 0)
+            {
+                return null;
+            }
+
+            Faculty highest = null;
+
+            foreach (Faculty faculty in facultyMembers)
+            {
+                if (faculty == null)
+                {
+                    continue;
+                }
+
+                if (highest == null || faculty.getSal() > highest.getSal())
+                {
+                    highest = faculty;
+                }
+            }
+
+            return highest;
         }
-        return null;
-    }
-}
-public class Person
-{
-    public string fn, ln;
-    public int age;
-    public char gen;
-    public Person(string fn, string ln, int age, char gen) {
-        this.fn = fn;
-        this.ln = ln;
-        this.age = age;
-        this.gen = gen;
-    }
-    public string getFn() {
-        return fn;
-    }
-    public void setFn(string fn) {
-        this.fn = fn;
-    }
-    public string getLn() {
-        return ln;
-    }
-    public void setLn(string ln) {
-        this.ln = ln;
-    }
-    public int getAge() {
-        return age;
-    }
-    public void setAge(int age) {
-        this.age = age;
-    }
-    public char getGen() {
-        return gen;
-    }
-    public void setGen(char gen) {
-        this.gen = gen;
-    }   
-}
-public class Student : Person
-{
-    public string roll, course;
-    public int sem;
-    public double gpa;
-    public Student(string fn, string ln, int age, char gen, string roll, string course, int sem, double gpa) : base(fn, ln, age, gen) {
-        this.roll = roll;
-        this.course = course;
-        this.sem = sem;
-        this.gpa = gpa;
-    }
-    public string getRoll() {
-        return roll;
-    }
-    public void setRoll(string roll) {
-        this.roll = roll;
-    }
-    public string getCourse() {
-        return course;
-    }
-    public void setCourse(string course) {
-        this.course = course;
-    }
-    public int getSem() {
-        return sem;
-    }
-    public void setSem(int sem) {
-        this.sem = sem;
-    }
-    public double getGpa() {
-        return gpa;
-    }
-    public void setGpa(double gpa) {
-        this.gpa = gpa;
-    }
-}
-public class Faculty : Person
-{
-    public string id, dept, des;
-    public double sal;
-    public Faculty(string fn, string ln, int age, char gen, string id, string dept, string des, double sal) : base(fn, ln, age, gen) {
-        this.id = id;
-        this.dept = dept;
-        this.des = des;
-        this.sal = sal;
-    }
-    public string getId() {
-        return id;
-    }
-    public void setId(string id) {
-        this.id = id;
-    }
-    public string getDept() {
-        return dept;
-    }
-    public void setDept(string dept) {
-        this.dept = dept;
-    }
-    public string getDes() {
-        return des;
-    }
-    public void setDes(string des) {
-        this.des = des;
-    }
-    public double getSal() {
-        return sal;
-    }
-    public void setSal(double sal) {
-        this.sal = sal;
-    }  
-}
 
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
 
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
+            if (value == null)
+            {
+                throw new InvalidOperationException(
+                    "Unexpected end of input.");
+            }
 
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static double ReadDouble()
+        {
+            return double.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static char ReadChar()
+        {
+            string value = ReadRequiredLine().Trim();
+
+            if (value.Length == 0)
+            {
+                throw new FormatException("Gender cannot be empty.");
+            }
+
+            // The Java source uses charAt(0), so use the first character.
+            return value[0];
+        }
+
+        private static string FormatDouble(double value)
+        {
+            // Preserve the decimal place used by Java's double output (e.g. 3.9, 100000.0).
+            return value.ToString(
+                "0.0################",
+                CultureInfo.InvariantCulture);
+        }
+    }
+
+    public class Person
+    {
+        private string firstName;
+        private string lastName;
+        private int age;
+        private char gender;
+
+        public Person(string firstName, string lastName, int age, char gender)
+        {
+            this.firstName = firstName;
+            this.lastName = lastName;
+            this.age = age;
+            this.gender = gender;
+        }
+
+        public string getFn()
+        {
+            return firstName;
+        }
+
+        public void setFn(string firstName)
+        {
+            this.firstName = firstName;
+        }
+
+        public string getLn()
+        {
+            return lastName;
+        }
+
+        public void setLn(string lastName)
+        {
+            this.lastName = lastName;
+        }
+
+        public int getAge()
+        {
+            return age;
+        }
+
+        public void setAge(int age)
+        {
+            this.age = age;
+        }
+
+        public char getGen()
+        {
+            return gender;
+        }
+
+        public void setGen(char gender)
+        {
+            this.gender = gender;
+        }
+    }
+
+    public class Student : Person
+    {
+        private string roll;
+        private string course;
+        private int semester;
+        private double gpa;
+
+        public Student(
+            string firstName,
+            string lastName,
+            int age,
+            char gender,
+            string roll,
+            string course,
+            int semester,
+            double gpa)
+            : base(firstName, lastName, age, gender)
+        {
+            this.roll = roll;
+            this.course = course;
+            this.semester = semester;
+            this.gpa = gpa;
+        }
+
+        public string getRoll()
+        {
+            return roll;
+        }
+
+        public void setRoll(string roll)
+        {
+            this.roll = roll;
+        }
+
+        public string getCourse()
+        {
+            return course;
+        }
+
+        public void setCourse(string course)
+        {
+            this.course = course;
+        }
+
+        public int getSem()
+        {
+            return semester;
+        }
+
+        public void setSem(int semester)
+        {
+            this.semester = semester;
+        }
+
+        public double getGpa()
+        {
+            return gpa;
+        }
+
+        public void setGpa(double gpa)
+        {
+            this.gpa = gpa;
+        }
+    }
+
+    public class Faculty : Person
+    {
+        private string id;
+        private string department;
+        private string designation;
+        private double salary;
+
+        public Faculty(
+            string firstName,
+            string lastName,
+            int age,
+            char gender,
+            string id,
+            string department,
+            string designation,
+            double salary)
+            : base(firstName, lastName, age, gender)
+        {
+            this.id = id;
+            this.department = department;
+            this.designation = designation;
+            this.salary = salary;
+        }
+
+        public string getId()
+        {
+            return id;
+        }
+
+        public void setId(string id)
+        {
+            this.id = id;
+        }
+
+        public string getDept()
+        {
+            return department;
+        }
+
+        public void setDept(string department)
+        {
+            this.department = department;
+        }
+
+        public string getDes()
+        {
+            return designation;
+        }
+
+        public void setDes(string designation)
+        {
+            this.designation = designation;
+        }
+
+        public double getSal()
+        {
+            return salary;
+        }
+
+        public void setSal(double salary)
+        {
+            this.salary = salary;
+        }
+    }
 }
