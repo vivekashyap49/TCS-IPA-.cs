@@ -5,69 +5,163 @@ namespace IPA41
 {
     public class Solution
     {
-        private static readonly Scanner sc = new Scanner();
+        private const int AccountCount = 3;
+        private const double InsufficientBalance = -1;
+        private const double AccountNotFound = -2;
 
         public static void Main(string[] args)
         {
-            BankAccount[] accounts = new BankAccount[3];
+            BankAccount[] accounts = new BankAccount[AccountCount];
+
             for (int i = 0; i < accounts.Length; i++)
             {
-                int number = sc.nextInt(); sc.nextLine();
-                string name = sc.nextLine();
-                double balance = sc.nextDouble();
-                accounts[i] = new BankAccount(number, name, balance);
+                int accountNumber = ReadInt();
+                string accountHolderName = ReadRequiredLine();
+                double balance = ReadDouble();
+
+                accounts[i] = new BankAccount(
+                    accountNumber,
+                    accountHolderName,
+                    balance);
             }
 
-            int withdrawAccount = sc.nextInt(); sc.nextLine();
-            double withdrawResult = Withdraw(accounts, withdrawAccount);
+            int withdrawalAccountNumber = ReadInt();
+            double withdrawalResult = Withdraw(
+                accounts,
+                withdrawalAccountNumber);
 
-            if (withdrawResult == -2)
+            int depositAccountNumber = ReadInt();
+            double depositResult = Deposit(
+                accounts,
+                depositAccountNumber);
+
+            if (withdrawalResult == AccountNotFound)
+            {
                 Console.WriteLine("Sorry - Account not found");
-
-            int depositAccount = sc.nextInt(); sc.nextLine();
-            double depositResult = Deposit(accounts, depositAccount);
-
-            if (withdrawResult >= 0)
-                Console.WriteLine(withdrawResult.ToString("0.0################", CultureInfo.InvariantCulture));
-            else if (withdrawResult == -1)
+            }
+            else if (withdrawalResult == InsufficientBalance)
+            {
                 Console.WriteLine("Sorry - Insufficient balance");
+            }
+            else if (withdrawalResult >= 0)
+            {
+                // A zero balance is a valid successful withdrawal result.
+                Console.WriteLine(FormatAmount(withdrawalResult));
+            }
 
-            if (depositResult == -1)
+            if (depositResult == AccountNotFound)
+            {
                 Console.WriteLine("Sorry - Account not found");
+            }
             else
-                Console.WriteLine(depositResult.ToString("0.0################", CultureInfo.InvariantCulture));
+            {
+                Console.WriteLine(FormatAmount(depositResult));
+            }
         }
 
-        public static double Withdraw(BankAccount[] accounts, int accountNumber)
+        // The withdrawal amount is read from the next input line.
+        // Returns -2 when the account is missing and -1 when funds are insufficient.
+        public static double Withdraw(
+            BankAccount[] accounts,
+            int accountNumber)
         {
-            for (int i = 0; i < accounts.Length; i++)
+            // Read the amount before searching so the input stream remains aligned
+            // even when the requested account does not exist.
+            double amount = ReadDouble();
+
+            if (accounts == null)
             {
-                if (accounts[i].AccountNumber == accountNumber)
-                {
-                    double amount = sc.nextDouble(); sc.nextLine();
-                    if (accounts[i].Balance >= amount)
-                    {
-                        accounts[i].Balance -= amount;
-                        return accounts[i].Balance;
-                    }
-                    return -1;
-                }
+                return AccountNotFound;
             }
-            return -2;
+
+            foreach (BankAccount account in accounts)
+            {
+                if (account == null ||
+                    account.getAccountNumber() != accountNumber)
+                {
+                    continue;
+                }
+
+                if (account.getBalance() < amount)
+                {
+                    return InsufficientBalance;
+                }
+
+                double updatedBalance = account.getBalance() - amount;
+                account.setBalance(updatedBalance);
+
+                return updatedBalance;
+            }
+
+            return AccountNotFound;
         }
 
-        public static double Deposit(BankAccount[] accounts, int accountNumber)
+        // The deposit amount is read from the next input line.
+        // Returns -1 when the requested account does not exist.
+        public static double Deposit(
+            BankAccount[] accounts,
+            int accountNumber)
         {
-            for (int i = 0; i < accounts.Length; i++)
+            // Consume the amount even when no matching account exists.
+            double amount = ReadDouble();
+
+            if (accounts == null)
             {
-                if (accounts[i].AccountNumber == accountNumber)
-                {
-                    double amount = sc.nextDouble();
-                    accounts[i].Balance += amount;
-                    return accounts[i].Balance;
-                }
+                return AccountNotFound;
             }
-            return -1;
+
+            foreach (BankAccount account in accounts)
+            {
+                if (account == null ||
+                    account.getAccountNumber() != accountNumber)
+                {
+                    continue;
+                }
+
+                double updatedBalance = account.getBalance() + amount;
+                account.setBalance(updatedBalance);
+
+                return updatedBalance;
+            }
+
+            return AccountNotFound;
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException(
+                    "Unexpected end of input.");
+            }
+
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static double ReadDouble()
+        {
+            return double.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static string FormatAmount(double amount)
+        {
+            // Keep at least one decimal place, matching the Java sample output.
+            return amount.ToString(
+                "0.0################",
+                CultureInfo.InvariantCulture);
         }
     }
 
@@ -77,54 +171,44 @@ namespace IPA41
         private string accountHolderName;
         private double balance;
 
-        public BankAccount(int accountNumber, string accountHolderName, double balance)
+        public BankAccount(
+            int accountNumber,
+            string accountHolderName,
+            double balance)
         {
             this.accountNumber = accountNumber;
             this.accountHolderName = accountHolderName;
             this.balance = balance;
         }
 
-        public int AccountNumber { get { return accountNumber; } set { accountNumber = value; } }
-        public string AccountHolderName { get { return accountHolderName; } set { accountHolderName = value; } }
-        public double Balance { get { return balance; } set { balance = value; } }
-    }
-
-    internal class Scanner
-    {
-        private static readonly string input = Console.In.ReadToEnd();
-        private static int position = 0;
-
-        private void SkipWhiteSpace()
+        public int getAccountNumber()
         {
-            while (position < input.Length && char.IsWhiteSpace(input[position])) position++;
+            return accountNumber;
         }
 
-        public string next()
+        public void setAccountNumber(int accountNumber)
         {
-            SkipWhiteSpace();
-            int start = position;
-            while (position < input.Length && !char.IsWhiteSpace(input[position])) position++;
-            return input.Substring(start, position - start);
+            this.accountNumber = accountNumber;
         }
 
-        public string nextLine()
+        public string getAccountHolderName()
         {
-            if (position >= input.Length) return "";
-            if (input[position] == '\r' || input[position] == '\n')
-            {
-                if (input[position++] == '\r' && position < input.Length && input[position] == '\n') position++;
-                else if (position < input.Length && input[position] == '\n') position++;
-                return "";
-            }
-            int start = position;
-            while (position < input.Length && input[position] != '\r' && input[position] != '\n') position++;
-            string value = input.Substring(start, position - start);
-            if (position < input.Length && input[position] == '\r') position++;
-            if (position < input.Length && input[position] == '\n') position++;
-            return value;
+            return accountHolderName;
         }
 
-        public int nextInt() => int.Parse(next(), CultureInfo.InvariantCulture);
-        public double nextDouble() => double.Parse(next(), CultureInfo.InvariantCulture);
+        public void setAccountHolderName(string accountHolderName)
+        {
+            this.accountHolderName = accountHolderName;
+        }
+
+        public double getBalance()
+        {
+            return balance;
+        }
+
+        public void setBalance(double balance)
+        {
+            this.balance = balance;
+        }
     }
 }

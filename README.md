@@ -55,7 +55,7 @@ This repository contains C# conversions of the Java source files from [Arijit-SE
 | 38 | [C# solution](IPA38/IPA38.cs) · [Detailed explanation](IPA38/SOLUTION.md) | [Question reference](IPA38/IPA38.txt) |
 | 39 | [C# solution](IPA39/IPA39.cs) · [Detailed explanation](IPA39/SOLUTION.md) | [Question reference](IPA39/IPA39.txt) |
 | 40 | [C# solution](IPA40/IPA40.cs) · [Detailed explanation](IPA40/SOLUTION.md) | [Question reference](IPA40/IPA40.txt) |
-| 41 | [C# solution](IPA41/IPA41.cs) | [Question reference](IPA41/IPA41.txt) |
+| 41 | [C# solution](IPA41/IPA41.cs) · [Detailed explanation](IPA41/SOLUTION.md) | [Question reference](IPA41/IPA41.txt) |
 | 42 | [C# solution](IPA42/IPA42.cs) | [Question reference](IPA42/IPA42.txt) |
 | 43 | [C# solution](IPA43/IPA43.cs) | [Question reference](IPA43/IPA43.txt) |
 | 44 | [C# solution](IPA44/IPA44.cs) | [Question reference](IPA44/IPA44.txt) |
@@ -100,9 +100,9 @@ Run one solution at a time because each file has its own entry point and model c
 
 ## Conversion and validation notes
 
-See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01–IPA15 and IPA33–IPA39 have been rewritten, documented and individually verified with their dedicated regression scenarios.** IPA16–IPA32 and IPA40 onward remain in progress or require verification as detailed in the tracker.
+See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01–IPA15 and IPA33–IPA40 have been rewritten, documented and individually verified with their dedicated regression scenarios.** IPA16–IPA32 and IPA41 onward remain in progress or require verification as detailed in the tracker.
 
-The latest completed full regression run is [GitHub Actions run #51991458469](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51991458469): the .NET 8 project build passed and the suite reported **201 passed, 7 failed**. The remaining failures are in existing regression scenarios for IPA18, IPA20, IPA23, IPA27 (three scenarios), and IPA28. The full repository suite is therefore not yet green. See [TESTING_REPORT.md](TESTING_REPORT.md) for coverage, source-question inconsistencies and the current failure list.
+The latest completed full regression run is [GitHub Actions run #51993152749](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51993152749): the .NET 8 project build passed and the suite reported **207 passed, 7 failed**. All seven dedicated IPA40 scenarios passed. The remaining full-suite failures are in existing regression scenarios for IPA18, IPA20, IPA23, IPA27 (three scenarios), and IPA28. The full repository suite is therefore not yet green. See [TESTING_REPORT.md](TESTING_REPORT.md) for coverage, source-question inconsistencies and the current failure list.
 ## Source attribution
 
 Original source: [Arijit-SE/Java-Solutions-TCS-IPA-Questions](https://github.com/Arijit-SE/Java-Solutions-TCS-IPA-Questions).

@@ -4243,7 +4243,7 @@ modelD
 INPUT
 
 # IPA41 - Bank accounts
-run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+run_input_sample "IPA41 original sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
 1001
 Alice
 5000.0
@@ -4257,6 +4257,102 @@ Charlie
 5000.0
 1001
 10000.0
+INPUT
+
+run_input_sample "IPA41 insufficient withdrawal still allows deposit" "IPA41/IPA41.cs" $'Sorry - Insufficient balance\n3000.0' <<'INPUT'
+1001
+Alice
+1000.0
+1002
+Bob
+2500.0
+1003
+Charlie
+3000.0
+1001
+1500.0
+1002
+500.0
+INPUT
+
+run_input_sample "IPA41 full withdrawal prints zero and deposit updates account" "IPA41/IPA41.cs" $'0.0\n250.0' <<'INPUT'
+1001
+Alice
+1000.0
+1002
+Bob
+2000.0
+1003
+Charlie
+3000.0
+1001
+1000.0
+1001
+250.0
+INPUT
+
+run_input_sample "IPA41 missing withdrawal account consumes amount before deposit" "IPA41/IPA41.cs" $'Sorry - Account not found\n2500.0' <<'INPUT'
+1001
+Alice
+1000.0
+1002
+Bob
+2000.0
+1003
+Charlie
+3000.0
+9999
+100.0
+1002
+500.0
+INPUT
+
+run_input_sample "IPA41 missing deposit account" "IPA41/IPA41.cs" $'900.0\nSorry - Account not found' <<'INPUT'
+1001
+Alice
+1000.0
+1002
+Bob
+2000.0
+1003
+Charlie
+3000.0
+1001
+100.0
+9999
+500.0
+INPUT
+
+run_input_sample "IPA41 withdrawal then deposit updates the same account" "IPA41/IPA41.cs" $'800.0\n1100.0' <<'INPUT'
+1001
+Alice
+1000.0
+1002
+Bob
+2000.0
+1003
+Charlie
+3000.0
+1001
+200.0
+1001
+300.0
+INPUT
+
+run_input_sample "IPA41 decimal withdrawal and deposit amounts" "IPA41/IPA41.cs" $'900.5\n900.625' <<'INPUT'
+1001
+Alice
+1000.75
+1002
+Bob
+2000.0
+1003
+Charlie
+3000.0
+1001
+100.25
+1001
+0.125
 INPUT
 
 # IPA42 - Inheritance
