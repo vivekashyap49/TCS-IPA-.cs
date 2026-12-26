@@ -16,7 +16,7 @@ This repository contains C# conversions of the Java source files from [Arijit-SE
 | IPA | C# solution | Original question |
 |---:|---|---|
 | 01 | [C# solution](IPA01/courseProgram.cs) · [Detailed explanation](IPA01/SOLUTION.md) | [Question reference](IPA01/courseProgram.txt) |
-| 02 | [C# solution](IPA02/footwearProgram.cs) | [Question reference](IPA02/Footwear.txt) |
+| 02 | [C# solution](IPA02/footwearProgram.cs) · [Detailed explanation](IPA02/SOLUTION.md) | [Question reference](IPA02/Footwear.txt) |
 | 03 | [C# solution](IPA03/IPA3.cs) | [Question reference](IPA03/IPA3.txt) |
 | 04 | [C# solution](IPA04/IPA4.cs) | [Question reference](IPA04/IPA4.txt) |
 | 05 | [C# solution](IPA05/IPA5.cs) | [Question reference](IPA05/IPA5.txt) |
@@ -100,7 +100,7 @@ Run one solution at a time because each file has its own entry point and model c
 
 ## Conversion and validation notes
 
-See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01 is the first rewritten and verified solution**; its [detailed explanation](IPA01/SOLUTION.md) includes the approach, dry run, complexity, C# concepts and edge cases. The existing repository-wide regression suite passed on .NET 8 in [GitHub Actions run #51964721423](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51964721423): 0 warnings, 0 errors, and **78 passing regression scenarios** across the 54 available IPA folders and the alternate IPA17 solution. This confirms the current regression suite; it does not mean every remaining solution has already been rewritten in this quality pass. See [TESTING_REPORT.md](TESTING_REPORT.md) for test scope and known source-question inconsistencies.
+See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01 and IPA02 have been rewritten and documented**; each has a detailed `SOLUTION.md` with its approach, dry run, complexity, C# concepts and edge cases. The repository-wide regression suite passed on .NET 8 in [GitHub Actions run #51965143528](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965143528): 0 warnings, 0 errors, and **80 passing regression scenarios** across the 54 available IPA folders and the alternate IPA17 solution. This confirms the current regression suite; it does not mean every remaining solution has already been rewritten in this quality pass. See [TESTING_REPORT.md](TESTING_REPORT.md) for test scope and known source-question inconsistencies.
 
 ## Source attribution
 
