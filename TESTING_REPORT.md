@@ -2,10 +2,11 @@
 
 ## Result
 
-- Latest GitHub Actions run: [#51990591193](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51990591193)
+- Latest GitHub Actions run: [#51991458469](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51991458469)
 - Runtime: .NET 8
 - Full project build: **Passed**
-- Regression scenarios: **193 passed, 7 failed**
+- Regression scenarios: **201 passed, 7 failed**
+- IPA39: all six dedicated Vegetable-selection scenarios passed.
 - The remaining failures are in existing scenarios for IPA18 (strict VSWR threshold/stable tie ordering), IPA20 (search-result ID ordering), IPA23 (exact 80% grade boundary), IPA27 (three circle/rate filtering and ordering cases), and IPA28 (first qualifying team in input order).
 - The complete repository regression suite is **not yet green**. These seven failures must be reconciled before claiming a clean full-suite verification.
 
@@ -34,6 +35,8 @@
 - **IPA35:** Five added car-removal and renumbering scenarios passed in [run #51989965274](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51989965274).
 - **IPA36:** Six added Mobile Details scenarios passed in [run #51990216923](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51990216923).
 - **IPA37:** Six added Songs by Artist scenarios passed in [run #51990591193](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51990591193).
+- **IPA38:** Six dedicated Headsets scenarios passed in [run #51990758586](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51990758586).
+- **IPA39:** Six dedicated Vegetables scenarios passed in [run #51991458469](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51991458469).
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
 
