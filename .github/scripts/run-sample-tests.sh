@@ -2847,7 +2847,7 @@ run_input_sample "IPA29 large year count and invariant three-decimal formatting"
 INPUT
 
 # IPA30 - Documents with odd pages
-run_input_sample "IPA30 sample" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
+run_input_sample "IPA30 original sample filters odd pages and sorts by ID" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
 1
 resume
 personal
@@ -2864,6 +2864,63 @@ exams
 India
 misc
 40
+INPUT
+
+run_input_sample "IPA30 all pages even" "IPA30/DocsWithOddPagesByAssId.cs" 'All pages are even' <<'INPUT'
+1
+resume
+personal
+50
+2
+question1
+exams
+54
+3
+question2
+exams
+46
+4
+India
+misc
+40
+INPUT
+
+run_input_sample "IPA30 odd documents are sorted ascending by ID" "IPA30/DocsWithOddPagesByAssId.cs" $'1 Zeta misc 11\n2 Beta exams 7\n3 Alpha docs 9' <<'INPUT'
+3
+Alpha
+docs
+9
+1
+Zeta
+misc
+11
+4
+Even
+misc
+20
+2
+Beta
+exams
+7
+INPUT
+
+run_input_sample "IPA30 all documents have odd page counts" "IPA30/DocsWithOddPagesByAssId.cs" $'1 A x 1\n2 B y 3\n3 C z 5\n4 D w 7' <<'INPUT'
+1
+A
+x
+1
+2
+B
+y
+3
+3
+C
+z
+5
+4
+D
+w
+7
 INPUT
 
 # IPA31 - Music
