@@ -3853,7 +3853,7 @@ artist a
 INPUT
 
 # IPA38 - Headsets
-run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+run_input_sample "IPA38 original sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
 boAt BassHeads
 boAt
 1220
@@ -3872,7 +3872,8 @@ RealMe
 true
 boAt
 INPUT
-run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+
+run_input_sample "IPA38 original sample 2 has unavailable second-lowest headset" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
 boAt BassHeads
 boAt
 1220
@@ -3890,6 +3891,86 @@ RealMe
 500
 false
 boAt
+INPUT
+
+run_input_sample "IPA38 brand matching is case-insensitive" "IPA38/IPA38.cs" $'400\nHeadset B\n200' <<'INPUT'
+Headset A
+Sony
+100
+true
+Headset B
+Bose
+200
+true
+Headset C
+Sony
+300
+true
+Headset D
+JBL
+400
+true
+sOnY
+INPUT
+
+run_input_sample "IPA38 unavailable second-lowest is not skipped for third-lowest" "IPA38/IPA38.cs" $'100\nNo Headsets available' <<'INPUT'
+Headset A
+Brand A
+100
+true
+Headset B
+Brand B
+200
+false
+Headset C
+Brand C
+300
+true
+Headset D
+Brand D
+400
+true
+Brand A
+INPUT
+
+run_input_sample "IPA38 unavailable cheapest does not affect available second-lowest" "IPA38/IPA38.cs" $'200\nHeadset B\n200' <<'INPUT'
+Headset A
+Brand A
+100
+false
+Headset B
+Brand B
+200
+true
+Headset C
+Brand C
+300
+true
+Headset D
+Brand D
+400
+true
+Brand B
+INPUT
+
+run_input_sample "IPA38 missing brand still returns available second-lowest headset" "IPA38/IPA38.cs" $'No Headsets available with the given brand\nHeadset B\n200' <<'INPUT'
+Headset A
+Brand A
+100
+true
+Headset B
+Brand B
+200
+true
+Headset C
+Brand C
+300
+true
+Headset D
+Brand D
+400
+true
+Unknown Brand
 INPUT
 
 # IPA39 - Vegetables
