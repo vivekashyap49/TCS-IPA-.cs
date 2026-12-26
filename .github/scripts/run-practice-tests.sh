@@ -82,7 +82,7 @@ AZ[
 INPUT
 
 run_case "Vowel-starting words handle repeated whitespace" "Practice/Count_Word_Vowel.cs" "3" <<'INPUT'
-I  am    here
+I  am    egg
 INPUT
 
 run_case "Initials handle repeated spaces and tabs" "Practice/FirstLetterOfEachWord.cs" "KGEC" <<'INPUT'
