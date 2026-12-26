@@ -2,12 +2,12 @@
 
 ## Result
 
-- GitHub Actions run: [#51975919596 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975919596)
+- Latest GitHub Actions run: [#51990591193](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51990591193)
 - Runtime: .NET 8
 - Full project build: **Passed**
-- Build warnings: **0**
-- Build errors: **0**
-- Regression scenarios: **126 passed, 0 failed**
+- Regression scenarios: **193 passed, 7 failed**
+- The remaining failures are in existing scenarios for IPA18 (strict VSWR threshold/stable tie ordering), IPA20 (search-result ID ordering), IPA23 (exact 80% grade boundary), IPA27 (three circle/rate filtering and ordering cases), and IPA28 (first qualifying team in input order).
+- The complete repository regression suite is **not yet green**. These seven failures must be reconciled before claiming a clean full-suite verification.
 
 ## Coverage
 
@@ -29,6 +29,11 @@
 - Five additional IPA13 regression cases verify case-insensitive environment and brand matching, the exact 80% grade threshold, a below-threshold fractional percentage, missing environment and brand results, first-match behaviour for duplicate brands, and safe handling of zero tests conducted.
 - Five additional IPA14 regression cases verify case-insensitive genre matching, the strict 80,000,000 budget threshold (including the exact boundary and one unit above it), empty output when no genre matches, and preservation of matching movies' input order while excluding other genres.
 - Five additional IPA15 regression cases verify case-insensitive brand aggregation, the inclusive 50,000 OS-price threshold, rejection below the threshold, no matching brand, no matching OS, and successful object-to-phone-ID output.
+- **IPA33:** Original samples and six added Newspaper scenarios passed in [run #51989268444](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51989268444).
+- **IPA34:** Original samples and seven added Player Details scenarios passed in [run #51989641213](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51989641213).
+- **IPA35:** Five added car-removal and renumbering scenarios passed in [run #51989965274](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51989965274).
+- **IPA36:** Six added Mobile Details scenarios passed in [run #51990216923](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51990216923).
+- **IPA37:** Six added Songs by Artist scenarios passed in [run #51990591193](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51990591193).
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
 
