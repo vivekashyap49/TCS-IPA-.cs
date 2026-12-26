@@ -3752,7 +3752,16423 @@ Bryan Adams
 Michael Larkson
 INPUT
 
-run_input_sample "IPA37 artist matching is case-insensitive and songs sort by duration" $'7.0\n5\nShort Song\n4\nLong Song' <<'INPUT'
+run_input_sample "IPA37 artist matching is case-insensitive and songs sort by duration"  <<'INPUT'
+1
+Long Song
+Justin Timberlake
+4
+2
+Short Song
+JUSTIN TIMBERLAKE
+3
+3
+Other Song
+Other Artist
+5
+4
+Another Song
+Beyonce
+2
+5
+Final Song
+BEYONCE
+1
+justin timberlake
+bEyOnCe
+INPUT
+
+run_input_sample "IPA37 first artist missing but second artist has songs"  <<'INPUT'
+1
+Song A
+Artist A
+3
+2
+Song B
+Artist B
+2
+3
+Song C
+Artist B
+4
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+Missing Artist
+Artist B
+INPUT
+
+run_input_sample "IPA37 first artist exists but second artist is missing" $'7.5\nThere are no songs with given artist' <<'INPUT'
+1
+Song A
+Artist A
+3.25
+2
+Song B
+Artist A
+4.25
+3
+Song C
+Artist B
+2
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+artist a
+Missing Artist
+INPUT
+
+run_input_sample "IPA37 fractional durations are summed and sorted precisely"  <<'INPUT'
+1
+Song A
+Artist A
+2.25
+2
+Song B
+Artist A
+1.5
+3
+Song C
+Artist A
+3.125
+4
+Song D
+Other
+4
+5
+Song E
+Other
+5
+Artist A
+artist a
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+Ravi\nPhysics\nNeha\nMaths\nAsha\nChemistry\n3' <<'INPUT'
+120
+Asha
+Chemistry
+A
+09/03/2024
+105
+Ravi
+Physics
+A
+01/03/2023
+115
+Neha
+Maths
+A
+31/03/2022
+101
+Kiran
+Biology
+A
+01/04/2023
+A
+3
+INPUT
+
+run_input_sample "IPA17 alternate solution original sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+111
+Arijit
+Math
+B
+22/09/2023
+101
+Priyanka
+English
+A
+30/03/2022
+107
+Shreosi
+History
+C
+13/05/2022
+105
+Tatan
+Physics
+A
+27/03/2022
+A
+3
+INPUT
+
+# IPA18 - Antenna
+run_input_sample "IPA18 sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+0.5
+INPUT
+run_input_sample "IPA18 no-match" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.3
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.4
+444
+Dielectric
+Sai
+0.65
+Resonator
+0.25
+INPUT
+
+# IPA19 - Flower
+run_input_sample "IPA19 sample 1" "IPA19/IPA19.cs" $'213' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+ephemerals
+INPUT
+run_input_sample "IPA19 no-match" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+unknown
+INPUT
+
+# IPA20 - Engine
+run_input_sample "IPA20 sample" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
+1001
+Maruti
+Diesel
+20000
+1002
+Kia
+Pertro
+17000
+1003
+Hyundai
+Diesel
+24000
+1000
+Maruti
+Petrol
+27500
+Petrol
+Maruti
+INPUT
+
+# IPA21 - Fruits
+run_input_sample "IPA21 sample" "IPA21/IPA21.cs" $'888' <<'INPUT'
+555
+Apple
+200
+5
+777
+Orange
+150
+4
+333
+Banana
+100
+4
+888
+Avocado
+250
+4
+3
+INPUT
+
+# IPA22 - Associates
+run_input_sample "IPA22 sample" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
+101
+Alex
+Java
+15
+102
+Albert
+Unix
+20
+103
+Alferd
+Testing
+13
+104
+Alfa
+Java
+15
+105
+Almas
+Java
+29
+Java
+INPUT
+
+# IPA23 - Institution
+run_input_sample "IPA23 sample" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
+111
+Amrita
+5000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Chennai
+Karunya
+INPUT
+
+# IPA24 - Inventory
+run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
+1
+100
+50
+50
+2
+200
+60
+40
+3
+150
+35
+45
+4
+80
+45
+40
+45
+INPUT
+
+# IPA25 - Cinema
+run_input_sample "IPA25 sample" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+GVM
+5
+300
+INPUT
+
+# IPA26 - Player runs
+run_input_sample "IPA26 sample" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
+100
+Sachin
+5
+150
+13000
+101
+Sehwag
+4
+120
+10000
+103
+Dhoni
+7
+110
+7000
+104
+Kohli
+15
+57
+4400
+100
+INPUT
+
+# IPA27 - SIM match and sort
+run_input_sample "IPA27 sample" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
+1
+jio
+430
+1.32
+mumbai
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+mumbai
+4
+vodafone
+640
+3.21
+mumbai
+mumbai
+3.4
+INPUT
+
+# IPA28 - Team
+run_input_sample "IPA28 sample" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+35
+China
+INPUT
+
+# IPA29 - Interest calculation (no source sample; deterministic regression case)
+run_input_sample "IPA29 calculated interest" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
+1
+10000
+5
+2
+INPUT
+
+# IPA30 - Documents with odd pages
+run_input_sample "IPA30 sample" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
+1
+resume
+personal
+50
+2
+question1
+exams
+55
+3
+question2
+exams
+45
+4
+India
+misc
+40
+INPUT
+
+# IPA31 - Music
+run_input_sample "IPA31 sample 1" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
+111
+WorkOut
+10
+15.2
+321
+Dance Party
+20
+55.500
+721
+Childhood Jams
+6
+50.60
+521
+Chill
+30
+78.89
+15
+20
+INPUT
+run_input_sample "IPA31 no-match" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
+111
+Oldies but Goodies
+17
+55
+321
+Guilty Pleasures
+27
+27
+721
+night drive
+21
+345
+521
+Rainy day
+34
+21
+50
+5000
+INPUT
+
+# IPA32 - Travel agencies
+run_input_sample "IPA32 sample" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+Diamond
+INPUT
+
+# IPA33 - Newspaper
+run_input_sample "IPA33 sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+134
+Evening Mail
+2018
+79
+178
+Morning Mail
+2017
+65
+176
+Daily News
+2017
+98
+219
+Times of India
+1988
+15
+2017
+Times of India
+INPUT
+run_input_sample "IPA33 no-match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
+201
+Afternoon Mail
+2019
+79
+202
+Morning Mail
+2014
+65
+156
+Daily News
+2004
+98
+278
+Times of India
+1967
+15
+2017
+Times of America
+INPUT
+
+# IPA34 - Player details
+run_input_sample "IPA34 sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+India
+80
+INPUT
+run_input_sample "IPA34 no-match" "IPA34/PlayerDetails.cs" $'No player found' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+UK
+80
+INPUT
+
+# IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
+run_input_sample "IPA35 remove-middle-and-renumber" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Taxi\n1004 : Truck' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1003
+INPUT
+
+# IPA36 - Mobile
+run_input_sample "IPA36 sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
+101
+25000
+Samsung
+True
+102
+19000
+Redmi
+False
+103
+28000
+Nokia
+True
+104
+25000
+Realme
+False
+105
+40000
+Samsung
+True
+Samsung
+INPUT
+
+# IPA37 - Song
+run_input_sample "IPA37 sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+2150
+In time
+Justin Timberlake
+4
+250
+Cry Me
+Justin Timberlake
+3
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+celion dion
+5
+500
+Ashes
+celion dion
+3
+celion dion
+Justin Timberlake
+INPUT
+run_input_sample "IPA37 no-match" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+2150
+Cry Me
+Justin Timberlake
+3
+1000
+Why Not
+Enrique Iglesius
+5
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+Celion Dion
+5
+500
+Ashes
+Celion Dion
+3
+Bryan Adams
+Michael Larkson
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+7.0\n5\nFinal Song\n4\nAnother Song' <<'INPUT'
+1
+Long Song
+Justin Timberlake
+4
+2
+Short Song
+JUSTIN TIMBERLAKE
+3
+3
+Other Song
+Other Artist
+5
+4
+Another Song
+Beyonce
+2
+5
+Final Song
+BEYONCE
+1
+justin timberlake
+bEyOnCe
+INPUT
+
+run_input_sample "IPA37 first artist missing but second artist has songs" $'There are no songs with given artist\n4\nSong B\n2\nSong A' <<'INPUT'
+1
+Song A
+Artist A
+3
+2
+Song B
+Artist B
+2
+3
+Song C
+Artist B
+4
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+Missing Artist
+Artist B
+INPUT
+
+run_input_sample "IPA37 first artist exists but second artist is missing" $'7.5\nThere are no songs with given artist' <<'INPUT'
+1
+Song A
+Artist A
+3.25
+2
+Song B
+Artist A
+4.25
+3
+Song C
+Artist B
+2
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+artist a
+Missing Artist
+INPUT
+
+run_input_sample "IPA37 fractional durations are summed and sorted precisely" $'6.875\n3\nSong C\n1\nSong A\n2\nSong B' <<'INPUT'
+1
+Song A
+Artist A
+2.25
+2
+Song B
+Artist A
+1.5
+3
+Song C
+Artist A
+3.125
+4
+Song D
+Other
+4
+5
+Song E
+Other
+5
+Artist A
+artist a
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+Ravi\nPhysics\nNeha\nMaths\nAsha\nChemistry\n3' <<'INPUT'
+120
+Asha
+Chemistry
+A
+09/03/2024
+105
+Ravi
+Physics
+A
+01/03/2023
+115
+Neha
+Maths
+A
+31/03/2022
+101
+Kiran
+Biology
+A
+01/04/2023
+A
+3
+INPUT
+
+run_input_sample "IPA17 alternate solution original sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+111
+Arijit
+Math
+B
+22/09/2023
+101
+Priyanka
+English
+A
+30/03/2022
+107
+Shreosi
+History
+C
+13/05/2022
+105
+Tatan
+Physics
+A
+27/03/2022
+A
+3
+INPUT
+
+# IPA18 - Antenna
+run_input_sample "IPA18 sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+0.5
+INPUT
+run_input_sample "IPA18 no-match" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.3
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.4
+444
+Dielectric
+Sai
+0.65
+Resonator
+0.25
+INPUT
+
+# IPA19 - Flower
+run_input_sample "IPA19 sample 1" "IPA19/IPA19.cs" $'213' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+ephemerals
+INPUT
+run_input_sample "IPA19 no-match" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+unknown
+INPUT
+
+# IPA20 - Engine
+run_input_sample "IPA20 sample" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
+1001
+Maruti
+Diesel
+20000
+1002
+Kia
+Pertro
+17000
+1003
+Hyundai
+Diesel
+24000
+1000
+Maruti
+Petrol
+27500
+Petrol
+Maruti
+INPUT
+
+# IPA21 - Fruits
+run_input_sample "IPA21 sample" "IPA21/IPA21.cs" $'888' <<'INPUT'
+555
+Apple
+200
+5
+777
+Orange
+150
+4
+333
+Banana
+100
+4
+888
+Avocado
+250
+4
+3
+INPUT
+
+# IPA22 - Associates
+run_input_sample "IPA22 sample" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
+101
+Alex
+Java
+15
+102
+Albert
+Unix
+20
+103
+Alferd
+Testing
+13
+104
+Alfa
+Java
+15
+105
+Almas
+Java
+29
+Java
+INPUT
+
+# IPA23 - Institution
+run_input_sample "IPA23 sample" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
+111
+Amrita
+5000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Chennai
+Karunya
+INPUT
+
+# IPA24 - Inventory
+run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
+1
+100
+50
+50
+2
+200
+60
+40
+3
+150
+35
+45
+4
+80
+45
+40
+45
+INPUT
+
+# IPA25 - Cinema
+run_input_sample "IPA25 sample" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+GVM
+5
+300
+INPUT
+
+# IPA26 - Player runs
+run_input_sample "IPA26 sample" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
+100
+Sachin
+5
+150
+13000
+101
+Sehwag
+4
+120
+10000
+103
+Dhoni
+7
+110
+7000
+104
+Kohli
+15
+57
+4400
+100
+INPUT
+
+# IPA27 - SIM match and sort
+run_input_sample "IPA27 sample" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
+1
+jio
+430
+1.32
+mumbai
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+mumbai
+4
+vodafone
+640
+3.21
+mumbai
+mumbai
+3.4
+INPUT
+
+# IPA28 - Team
+run_input_sample "IPA28 sample" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+35
+China
+INPUT
+
+# IPA29 - Interest calculation (no source sample; deterministic regression case)
+run_input_sample "IPA29 calculated interest" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
+1
+10000
+5
+2
+INPUT
+
+# IPA30 - Documents with odd pages
+run_input_sample "IPA30 sample" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
+1
+resume
+personal
+50
+2
+question1
+exams
+55
+3
+question2
+exams
+45
+4
+India
+misc
+40
+INPUT
+
+# IPA31 - Music
+run_input_sample "IPA31 sample 1" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
+111
+WorkOut
+10
+15.2
+321
+Dance Party
+20
+55.500
+721
+Childhood Jams
+6
+50.60
+521
+Chill
+30
+78.89
+15
+20
+INPUT
+run_input_sample "IPA31 no-match" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
+111
+Oldies but Goodies
+17
+55
+321
+Guilty Pleasures
+27
+27
+721
+night drive
+21
+345
+521
+Rainy day
+34
+21
+50
+5000
+INPUT
+
+# IPA32 - Travel agencies
+run_input_sample "IPA32 sample" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+Diamond
+INPUT
+
+# IPA33 - Newspaper
+run_input_sample "IPA33 sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+134
+Evening Mail
+2018
+79
+178
+Morning Mail
+2017
+65
+176
+Daily News
+2017
+98
+219
+Times of India
+1988
+15
+2017
+Times of India
+INPUT
+run_input_sample "IPA33 no-match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
+201
+Afternoon Mail
+2019
+79
+202
+Morning Mail
+2014
+65
+156
+Daily News
+2004
+98
+278
+Times of India
+1967
+15
+2017
+Times of America
+INPUT
+
+# IPA34 - Player details
+run_input_sample "IPA34 sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+India
+80
+INPUT
+run_input_sample "IPA34 no-match" "IPA34/PlayerDetails.cs" $'No player found' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+UK
+80
+INPUT
+
+# IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
+run_input_sample "IPA35 remove-middle-and-renumber" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Taxi\n1004 : Truck' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1003
+INPUT
+
+# IPA36 - Mobile
+run_input_sample "IPA36 sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
+101
+25000
+Samsung
+True
+102
+19000
+Redmi
+False
+103
+28000
+Nokia
+True
+104
+25000
+Realme
+False
+105
+40000
+Samsung
+True
+Samsung
+INPUT
+
+# IPA37 - Song
+run_input_sample "IPA37 sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+2150
+In time
+Justin Timberlake
+4
+250
+Cry Me
+Justin Timberlake
+3
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+celion dion
+5
+500
+Ashes
+celion dion
+3
+celion dion
+Justin Timberlake
+INPUT
+run_input_sample "IPA37 no-match" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+2150
+Cry Me
+Justin Timberlake
+3
+1000
+Why Not
+Enrique Iglesius
+5
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+Celion Dion
+5
+500
+Ashes
+Celion Dion
+3
+Bryan Adams
+Michael Larkson
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+There are no songs with given artist\n2\nSong B\n3\nSong C' <<'INPUT'
+1
+Song A
+Artist A
+3
+2
+Song B
+Artist B
+2
+3
+Song C
+Artist B
+4
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+Missing Artist
+Artist B
+INPUT
+
+run_input_sample "IPA37 first artist exists but second artist is missing" $'7.5\nThere are no songs with given artist' <<'INPUT'
+1
+Song A
+Artist A
+3.25
+2
+Song B
+Artist A
+4.25
+3
+Song C
+Artist B
+2
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+artist a
+Missing Artist
+INPUT
+
+run_input_sample "IPA37 fractional durations are summed and sorted precisely" $'6.875\n3\nSong C\n1\nSong A\n2\nSong B' <<'INPUT'
+1
+Song A
+Artist A
+2.25
+2
+Song B
+Artist A
+1.5
+3
+Song C
+Artist A
+3.125
+4
+Song D
+Other
+4
+5
+Song E
+Other
+5
+Artist A
+artist a
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+Ravi\nPhysics\nNeha\nMaths\nAsha\nChemistry\n3' <<'INPUT'
+120
+Asha
+Chemistry
+A
+09/03/2024
+105
+Ravi
+Physics
+A
+01/03/2023
+115
+Neha
+Maths
+A
+31/03/2022
+101
+Kiran
+Biology
+A
+01/04/2023
+A
+3
+INPUT
+
+run_input_sample "IPA17 alternate solution original sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+111
+Arijit
+Math
+B
+22/09/2023
+101
+Priyanka
+English
+A
+30/03/2022
+107
+Shreosi
+History
+C
+13/05/2022
+105
+Tatan
+Physics
+A
+27/03/2022
+A
+3
+INPUT
+
+# IPA18 - Antenna
+run_input_sample "IPA18 sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+0.5
+INPUT
+run_input_sample "IPA18 no-match" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.3
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.4
+444
+Dielectric
+Sai
+0.65
+Resonator
+0.25
+INPUT
+
+# IPA19 - Flower
+run_input_sample "IPA19 sample 1" "IPA19/IPA19.cs" $'213' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+ephemerals
+INPUT
+run_input_sample "IPA19 no-match" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+unknown
+INPUT
+
+# IPA20 - Engine
+run_input_sample "IPA20 sample" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
+1001
+Maruti
+Diesel
+20000
+1002
+Kia
+Pertro
+17000
+1003
+Hyundai
+Diesel
+24000
+1000
+Maruti
+Petrol
+27500
+Petrol
+Maruti
+INPUT
+
+# IPA21 - Fruits
+run_input_sample "IPA21 sample" "IPA21/IPA21.cs" $'888' <<'INPUT'
+555
+Apple
+200
+5
+777
+Orange
+150
+4
+333
+Banana
+100
+4
+888
+Avocado
+250
+4
+3
+INPUT
+
+# IPA22 - Associates
+run_input_sample "IPA22 sample" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
+101
+Alex
+Java
+15
+102
+Albert
+Unix
+20
+103
+Alferd
+Testing
+13
+104
+Alfa
+Java
+15
+105
+Almas
+Java
+29
+Java
+INPUT
+
+# IPA23 - Institution
+run_input_sample "IPA23 sample" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
+111
+Amrita
+5000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Chennai
+Karunya
+INPUT
+
+# IPA24 - Inventory
+run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
+1
+100
+50
+50
+2
+200
+60
+40
+3
+150
+35
+45
+4
+80
+45
+40
+45
+INPUT
+
+# IPA25 - Cinema
+run_input_sample "IPA25 sample" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+GVM
+5
+300
+INPUT
+
+# IPA26 - Player runs
+run_input_sample "IPA26 sample" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
+100
+Sachin
+5
+150
+13000
+101
+Sehwag
+4
+120
+10000
+103
+Dhoni
+7
+110
+7000
+104
+Kohli
+15
+57
+4400
+100
+INPUT
+
+# IPA27 - SIM match and sort
+run_input_sample "IPA27 sample" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
+1
+jio
+430
+1.32
+mumbai
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+mumbai
+4
+vodafone
+640
+3.21
+mumbai
+mumbai
+3.4
+INPUT
+
+# IPA28 - Team
+run_input_sample "IPA28 sample" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+35
+China
+INPUT
+
+# IPA29 - Interest calculation (no source sample; deterministic regression case)
+run_input_sample "IPA29 calculated interest" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
+1
+10000
+5
+2
+INPUT
+
+# IPA30 - Documents with odd pages
+run_input_sample "IPA30 sample" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
+1
+resume
+personal
+50
+2
+question1
+exams
+55
+3
+question2
+exams
+45
+4
+India
+misc
+40
+INPUT
+
+# IPA31 - Music
+run_input_sample "IPA31 sample 1" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
+111
+WorkOut
+10
+15.2
+321
+Dance Party
+20
+55.500
+721
+Childhood Jams
+6
+50.60
+521
+Chill
+30
+78.89
+15
+20
+INPUT
+run_input_sample "IPA31 no-match" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
+111
+Oldies but Goodies
+17
+55
+321
+Guilty Pleasures
+27
+27
+721
+night drive
+21
+345
+521
+Rainy day
+34
+21
+50
+5000
+INPUT
+
+# IPA32 - Travel agencies
+run_input_sample "IPA32 sample" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+Diamond
+INPUT
+
+# IPA33 - Newspaper
+run_input_sample "IPA33 sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+134
+Evening Mail
+2018
+79
+178
+Morning Mail
+2017
+65
+176
+Daily News
+2017
+98
+219
+Times of India
+1988
+15
+2017
+Times of India
+INPUT
+run_input_sample "IPA33 no-match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
+201
+Afternoon Mail
+2019
+79
+202
+Morning Mail
+2014
+65
+156
+Daily News
+2004
+98
+278
+Times of India
+1967
+15
+2017
+Times of America
+INPUT
+
+# IPA34 - Player details
+run_input_sample "IPA34 sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+India
+80
+INPUT
+run_input_sample "IPA34 no-match" "IPA34/PlayerDetails.cs" $'No player found' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+UK
+80
+INPUT
+
+# IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
+run_input_sample "IPA35 remove-middle-and-renumber" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Taxi\n1004 : Truck' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1003
+INPUT
+
+# IPA36 - Mobile
+run_input_sample "IPA36 sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
+101
+25000
+Samsung
+True
+102
+19000
+Redmi
+False
+103
+28000
+Nokia
+True
+104
+25000
+Realme
+False
+105
+40000
+Samsung
+True
+Samsung
+INPUT
+
+# IPA37 - Song
+run_input_sample "IPA37 sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+2150
+In time
+Justin Timberlake
+4
+250
+Cry Me
+Justin Timberlake
+3
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+celion dion
+5
+500
+Ashes
+celion dion
+3
+celion dion
+Justin Timberlake
+INPUT
+run_input_sample "IPA37 no-match" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+2150
+Cry Me
+Justin Timberlake
+3
+1000
+Why Not
+Enrique Iglesius
+5
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+Celion Dion
+5
+500
+Ashes
+Celion Dion
+3
+Bryan Adams
+Michael Larkson
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+7.0\n5\nFinal Song\n4\nAnother Song' <<'INPUT'
+1
+Long Song
+Justin Timberlake
+4
+2
+Short Song
+JUSTIN TIMBERLAKE
+3
+3
+Other Song
+Other Artist
+5
+4
+Another Song
+Beyonce
+2
+5
+Final Song
+BEYONCE
+1
+justin timberlake
+bEyOnCe
+INPUT
+
+run_input_sample "IPA37 first artist missing but second artist has songs" $'There are no songs with given artist\n4\nSong B\n2\nSong A' <<'INPUT'
+1
+Song A
+Artist A
+3
+2
+Song B
+Artist B
+2
+3
+Song C
+Artist B
+4
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+Missing Artist
+Artist B
+INPUT
+
+run_input_sample "IPA37 first artist exists but second artist is missing" $'7.5\nThere are no songs with given artist' <<'INPUT'
+1
+Song A
+Artist A
+3.25
+2
+Song B
+Artist A
+4.25
+3
+Song C
+Artist B
+2
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+artist a
+Missing Artist
+INPUT
+
+run_input_sample "IPA37 fractional durations are summed and sorted precisely" $'6.875\n3\nSong C\n1\nSong A\n2\nSong B' <<'INPUT'
+1
+Song A
+Artist A
+2.25
+2
+Song B
+Artist A
+1.5
+3
+Song C
+Artist A
+3.125
+4
+Song D
+Other
+4
+5
+Song E
+Other
+5
+Artist A
+artist a
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+Ravi\nPhysics\nNeha\nMaths\nAsha\nChemistry\n3' <<'INPUT'
+120
+Asha
+Chemistry
+A
+09/03/2024
+105
+Ravi
+Physics
+A
+01/03/2023
+115
+Neha
+Maths
+A
+31/03/2022
+101
+Kiran
+Biology
+A
+01/04/2023
+A
+3
+INPUT
+
+run_input_sample "IPA17 alternate solution original sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+111
+Arijit
+Math
+B
+22/09/2023
+101
+Priyanka
+English
+A
+30/03/2022
+107
+Shreosi
+History
+C
+13/05/2022
+105
+Tatan
+Physics
+A
+27/03/2022
+A
+3
+INPUT
+
+# IPA18 - Antenna
+run_input_sample "IPA18 sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+0.5
+INPUT
+run_input_sample "IPA18 no-match" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.3
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.4
+444
+Dielectric
+Sai
+0.65
+Resonator
+0.25
+INPUT
+
+# IPA19 - Flower
+run_input_sample "IPA19 sample 1" "IPA19/IPA19.cs" $'213' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+ephemerals
+INPUT
+run_input_sample "IPA19 no-match" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+unknown
+INPUT
+
+# IPA20 - Engine
+run_input_sample "IPA20 sample" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
+1001
+Maruti
+Diesel
+20000
+1002
+Kia
+Pertro
+17000
+1003
+Hyundai
+Diesel
+24000
+1000
+Maruti
+Petrol
+27500
+Petrol
+Maruti
+INPUT
+
+# IPA21 - Fruits
+run_input_sample "IPA21 sample" "IPA21/IPA21.cs" $'888' <<'INPUT'
+555
+Apple
+200
+5
+777
+Orange
+150
+4
+333
+Banana
+100
+4
+888
+Avocado
+250
+4
+3
+INPUT
+
+# IPA22 - Associates
+run_input_sample "IPA22 sample" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
+101
+Alex
+Java
+15
+102
+Albert
+Unix
+20
+103
+Alferd
+Testing
+13
+104
+Alfa
+Java
+15
+105
+Almas
+Java
+29
+Java
+INPUT
+
+# IPA23 - Institution
+run_input_sample "IPA23 sample" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
+111
+Amrita
+5000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Chennai
+Karunya
+INPUT
+
+# IPA24 - Inventory
+run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
+1
+100
+50
+50
+2
+200
+60
+40
+3
+150
+35
+45
+4
+80
+45
+40
+45
+INPUT
+
+# IPA25 - Cinema
+run_input_sample "IPA25 sample" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+GVM
+5
+300
+INPUT
+
+# IPA26 - Player runs
+run_input_sample "IPA26 sample" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
+100
+Sachin
+5
+150
+13000
+101
+Sehwag
+4
+120
+10000
+103
+Dhoni
+7
+110
+7000
+104
+Kohli
+15
+57
+4400
+100
+INPUT
+
+# IPA27 - SIM match and sort
+run_input_sample "IPA27 sample" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
+1
+jio
+430
+1.32
+mumbai
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+mumbai
+4
+vodafone
+640
+3.21
+mumbai
+mumbai
+3.4
+INPUT
+
+# IPA28 - Team
+run_input_sample "IPA28 sample" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+35
+China
+INPUT
+
+# IPA29 - Interest calculation (no source sample; deterministic regression case)
+run_input_sample "IPA29 calculated interest" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
+1
+10000
+5
+2
+INPUT
+
+# IPA30 - Documents with odd pages
+run_input_sample "IPA30 sample" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
+1
+resume
+personal
+50
+2
+question1
+exams
+55
+3
+question2
+exams
+45
+4
+India
+misc
+40
+INPUT
+
+# IPA31 - Music
+run_input_sample "IPA31 sample 1" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
+111
+WorkOut
+10
+15.2
+321
+Dance Party
+20
+55.500
+721
+Childhood Jams
+6
+50.60
+521
+Chill
+30
+78.89
+15
+20
+INPUT
+run_input_sample "IPA31 no-match" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
+111
+Oldies but Goodies
+17
+55
+321
+Guilty Pleasures
+27
+27
+721
+night drive
+21
+345
+521
+Rainy day
+34
+21
+50
+5000
+INPUT
+
+# IPA32 - Travel agencies
+run_input_sample "IPA32 sample" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+Diamond
+INPUT
+
+# IPA33 - Newspaper
+run_input_sample "IPA33 sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+134
+Evening Mail
+2018
+79
+178
+Morning Mail
+2017
+65
+176
+Daily News
+2017
+98
+219
+Times of India
+1988
+15
+2017
+Times of India
+INPUT
+run_input_sample "IPA33 no-match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
+201
+Afternoon Mail
+2019
+79
+202
+Morning Mail
+2014
+65
+156
+Daily News
+2004
+98
+278
+Times of India
+1967
+15
+2017
+Times of America
+INPUT
+
+# IPA34 - Player details
+run_input_sample "IPA34 sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+India
+80
+INPUT
+run_input_sample "IPA34 no-match" "IPA34/PlayerDetails.cs" $'No player found' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+UK
+80
+INPUT
+
+# IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
+run_input_sample "IPA35 remove-middle-and-renumber" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Taxi\n1004 : Truck' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1003
+INPUT
+
+# IPA36 - Mobile
+run_input_sample "IPA36 sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
+101
+25000
+Samsung
+True
+102
+19000
+Redmi
+False
+103
+28000
+Nokia
+True
+104
+25000
+Realme
+False
+105
+40000
+Samsung
+True
+Samsung
+INPUT
+
+# IPA37 - Song
+run_input_sample "IPA37 sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+2150
+In time
+Justin Timberlake
+4
+250
+Cry Me
+Justin Timberlake
+3
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+celion dion
+5
+500
+Ashes
+celion dion
+3
+celion dion
+Justin Timberlake
+INPUT
+run_input_sample "IPA37 no-match" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+2150
+Cry Me
+Justin Timberlake
+3
+1000
+Why Not
+Enrique Iglesius
+5
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+Celion Dion
+5
+500
+Ashes
+Celion Dion
+3
+Bryan Adams
+Michael Larkson
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+6.875\n2\nSong B\n1\nSong A\n3\nSong C' <<'INPUT'
+1
+Song A
+Artist A
+2.25
+2
+Song B
+Artist A
+1.5
+3
+Song C
+Artist A
+3.125
+4
+Song D
+Other
+4
+5
+Song E
+Other
+5
+Artist A
+artist a
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+Ravi\nPhysics\nNeha\nMaths\nAsha\nChemistry\n3' <<'INPUT'
+120
+Asha
+Chemistry
+A
+09/03/2024
+105
+Ravi
+Physics
+A
+01/03/2023
+115
+Neha
+Maths
+A
+31/03/2022
+101
+Kiran
+Biology
+A
+01/04/2023
+A
+3
+INPUT
+
+run_input_sample "IPA17 alternate solution original sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+111
+Arijit
+Math
+B
+22/09/2023
+101
+Priyanka
+English
+A
+30/03/2022
+107
+Shreosi
+History
+C
+13/05/2022
+105
+Tatan
+Physics
+A
+27/03/2022
+A
+3
+INPUT
+
+# IPA18 - Antenna
+run_input_sample "IPA18 sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+0.5
+INPUT
+run_input_sample "IPA18 no-match" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.3
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.4
+444
+Dielectric
+Sai
+0.65
+Resonator
+0.25
+INPUT
+
+# IPA19 - Flower
+run_input_sample "IPA19 sample 1" "IPA19/IPA19.cs" $'213' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+ephemerals
+INPUT
+run_input_sample "IPA19 no-match" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+unknown
+INPUT
+
+# IPA20 - Engine
+run_input_sample "IPA20 sample" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
+1001
+Maruti
+Diesel
+20000
+1002
+Kia
+Pertro
+17000
+1003
+Hyundai
+Diesel
+24000
+1000
+Maruti
+Petrol
+27500
+Petrol
+Maruti
+INPUT
+
+# IPA21 - Fruits
+run_input_sample "IPA21 sample" "IPA21/IPA21.cs" $'888' <<'INPUT'
+555
+Apple
+200
+5
+777
+Orange
+150
+4
+333
+Banana
+100
+4
+888
+Avocado
+250
+4
+3
+INPUT
+
+# IPA22 - Associates
+run_input_sample "IPA22 sample" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
+101
+Alex
+Java
+15
+102
+Albert
+Unix
+20
+103
+Alferd
+Testing
+13
+104
+Alfa
+Java
+15
+105
+Almas
+Java
+29
+Java
+INPUT
+
+# IPA23 - Institution
+run_input_sample "IPA23 sample" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
+111
+Amrita
+5000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Chennai
+Karunya
+INPUT
+
+# IPA24 - Inventory
+run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
+1
+100
+50
+50
+2
+200
+60
+40
+3
+150
+35
+45
+4
+80
+45
+40
+45
+INPUT
+
+# IPA25 - Cinema
+run_input_sample "IPA25 sample" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+GVM
+5
+300
+INPUT
+
+# IPA26 - Player runs
+run_input_sample "IPA26 sample" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
+100
+Sachin
+5
+150
+13000
+101
+Sehwag
+4
+120
+10000
+103
+Dhoni
+7
+110
+7000
+104
+Kohli
+15
+57
+4400
+100
+INPUT
+
+# IPA27 - SIM match and sort
+run_input_sample "IPA27 sample" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
+1
+jio
+430
+1.32
+mumbai
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+mumbai
+4
+vodafone
+640
+3.21
+mumbai
+mumbai
+3.4
+INPUT
+
+# IPA28 - Team
+run_input_sample "IPA28 sample" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+35
+China
+INPUT
+
+# IPA29 - Interest calculation (no source sample; deterministic regression case)
+run_input_sample "IPA29 calculated interest" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
+1
+10000
+5
+2
+INPUT
+
+# IPA30 - Documents with odd pages
+run_input_sample "IPA30 sample" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
+1
+resume
+personal
+50
+2
+question1
+exams
+55
+3
+question2
+exams
+45
+4
+India
+misc
+40
+INPUT
+
+# IPA31 - Music
+run_input_sample "IPA31 sample 1" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
+111
+WorkOut
+10
+15.2
+321
+Dance Party
+20
+55.500
+721
+Childhood Jams
+6
+50.60
+521
+Chill
+30
+78.89
+15
+20
+INPUT
+run_input_sample "IPA31 no-match" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
+111
+Oldies but Goodies
+17
+55
+321
+Guilty Pleasures
+27
+27
+721
+night drive
+21
+345
+521
+Rainy day
+34
+21
+50
+5000
+INPUT
+
+# IPA32 - Travel agencies
+run_input_sample "IPA32 sample" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+Diamond
+INPUT
+
+# IPA33 - Newspaper
+run_input_sample "IPA33 sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+134
+Evening Mail
+2018
+79
+178
+Morning Mail
+2017
+65
+176
+Daily News
+2017
+98
+219
+Times of India
+1988
+15
+2017
+Times of India
+INPUT
+run_input_sample "IPA33 no-match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
+201
+Afternoon Mail
+2019
+79
+202
+Morning Mail
+2014
+65
+156
+Daily News
+2004
+98
+278
+Times of India
+1967
+15
+2017
+Times of America
+INPUT
+
+# IPA34 - Player details
+run_input_sample "IPA34 sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+India
+80
+INPUT
+run_input_sample "IPA34 no-match" "IPA34/PlayerDetails.cs" $'No player found' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+UK
+80
+INPUT
+
+# IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
+run_input_sample "IPA35 remove-middle-and-renumber" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Taxi\n1004 : Truck' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1003
+INPUT
+
+# IPA36 - Mobile
+run_input_sample "IPA36 sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
+101
+25000
+Samsung
+True
+102
+19000
+Redmi
+False
+103
+28000
+Nokia
+True
+104
+25000
+Realme
+False
+105
+40000
+Samsung
+True
+Samsung
+INPUT
+
+# IPA37 - Song
+run_input_sample "IPA37 sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+2150
+In time
+Justin Timberlake
+4
+250
+Cry Me
+Justin Timberlake
+3
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+celion dion
+5
+500
+Ashes
+celion dion
+3
+celion dion
+Justin Timberlake
+INPUT
+run_input_sample "IPA37 no-match" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+2150
+Cry Me
+Justin Timberlake
+3
+1000
+Why Not
+Enrique Iglesius
+5
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+Celion Dion
+5
+500
+Ashes
+Celion Dion
+3
+Bryan Adams
+Michael Larkson
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+7.0\n5\nFinal Song\n4\nAnother Song' <<'INPUT'
+1
+Long Song
+Justin Timberlake
+4
+2
+Short Song
+JUSTIN TIMBERLAKE
+3
+3
+Other Song
+Other Artist
+5
+4
+Another Song
+Beyonce
+2
+5
+Final Song
+BEYONCE
+1
+justin timberlake
+bEyOnCe
+INPUT
+
+run_input_sample "IPA37 first artist missing but second artist has songs" $'There are no songs with given artist\n4\nSong B\n2\nSong A' <<'INPUT'
+1
+Song A
+Artist A
+3
+2
+Song B
+Artist B
+2
+3
+Song C
+Artist B
+4
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+Missing Artist
+Artist B
+INPUT
+
+run_input_sample "IPA37 first artist exists but second artist is missing" $'7.5\nThere are no songs with given artist' <<'INPUT'
+1
+Song A
+Artist A
+3.25
+2
+Song B
+Artist A
+4.25
+3
+Song C
+Artist B
+2
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+artist a
+Missing Artist
+INPUT
+
+run_input_sample "IPA37 fractional durations are summed and sorted precisely" $'6.875\n3\nSong C\n1\nSong A\n2\nSong B' <<'INPUT'
+1
+Song A
+Artist A
+2.25
+2
+Song B
+Artist A
+1.5
+3
+Song C
+Artist A
+3.125
+4
+Song D
+Other
+4
+5
+Song E
+Other
+5
+Artist A
+artist a
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+Ravi\nPhysics\nNeha\nMaths\nAsha\nChemistry\n3' <<'INPUT'
+120
+Asha
+Chemistry
+A
+09/03/2024
+105
+Ravi
+Physics
+A
+01/03/2023
+115
+Neha
+Maths
+A
+31/03/2022
+101
+Kiran
+Biology
+A
+01/04/2023
+A
+3
+INPUT
+
+run_input_sample "IPA17 alternate solution original sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+111
+Arijit
+Math
+B
+22/09/2023
+101
+Priyanka
+English
+A
+30/03/2022
+107
+Shreosi
+History
+C
+13/05/2022
+105
+Tatan
+Physics
+A
+27/03/2022
+A
+3
+INPUT
+
+# IPA18 - Antenna
+run_input_sample "IPA18 sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+0.5
+INPUT
+run_input_sample "IPA18 no-match" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.3
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.4
+444
+Dielectric
+Sai
+0.65
+Resonator
+0.25
+INPUT
+
+# IPA19 - Flower
+run_input_sample "IPA19 sample 1" "IPA19/IPA19.cs" $'213' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+ephemerals
+INPUT
+run_input_sample "IPA19 no-match" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+unknown
+INPUT
+
+# IPA20 - Engine
+run_input_sample "IPA20 sample" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
+1001
+Maruti
+Diesel
+20000
+1002
+Kia
+Pertro
+17000
+1003
+Hyundai
+Diesel
+24000
+1000
+Maruti
+Petrol
+27500
+Petrol
+Maruti
+INPUT
+
+# IPA21 - Fruits
+run_input_sample "IPA21 sample" "IPA21/IPA21.cs" $'888' <<'INPUT'
+555
+Apple
+200
+5
+777
+Orange
+150
+4
+333
+Banana
+100
+4
+888
+Avocado
+250
+4
+3
+INPUT
+
+# IPA22 - Associates
+run_input_sample "IPA22 sample" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
+101
+Alex
+Java
+15
+102
+Albert
+Unix
+20
+103
+Alferd
+Testing
+13
+104
+Alfa
+Java
+15
+105
+Almas
+Java
+29
+Java
+INPUT
+
+# IPA23 - Institution
+run_input_sample "IPA23 sample" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
+111
+Amrita
+5000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Chennai
+Karunya
+INPUT
+
+# IPA24 - Inventory
+run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
+1
+100
+50
+50
+2
+200
+60
+40
+3
+150
+35
+45
+4
+80
+45
+40
+45
+INPUT
+
+# IPA25 - Cinema
+run_input_sample "IPA25 sample" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+GVM
+5
+300
+INPUT
+
+# IPA26 - Player runs
+run_input_sample "IPA26 sample" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
+100
+Sachin
+5
+150
+13000
+101
+Sehwag
+4
+120
+10000
+103
+Dhoni
+7
+110
+7000
+104
+Kohli
+15
+57
+4400
+100
+INPUT
+
+# IPA27 - SIM match and sort
+run_input_sample "IPA27 sample" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
+1
+jio
+430
+1.32
+mumbai
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+mumbai
+4
+vodafone
+640
+3.21
+mumbai
+mumbai
+3.4
+INPUT
+
+# IPA28 - Team
+run_input_sample "IPA28 sample" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+35
+China
+INPUT
+
+# IPA29 - Interest calculation (no source sample; deterministic regression case)
+run_input_sample "IPA29 calculated interest" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
+1
+10000
+5
+2
+INPUT
+
+# IPA30 - Documents with odd pages
+run_input_sample "IPA30 sample" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
+1
+resume
+personal
+50
+2
+question1
+exams
+55
+3
+question2
+exams
+45
+4
+India
+misc
+40
+INPUT
+
+# IPA31 - Music
+run_input_sample "IPA31 sample 1" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
+111
+WorkOut
+10
+15.2
+321
+Dance Party
+20
+55.500
+721
+Childhood Jams
+6
+50.60
+521
+Chill
+30
+78.89
+15
+20
+INPUT
+run_input_sample "IPA31 no-match" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
+111
+Oldies but Goodies
+17
+55
+321
+Guilty Pleasures
+27
+27
+721
+night drive
+21
+345
+521
+Rainy day
+34
+21
+50
+5000
+INPUT
+
+# IPA32 - Travel agencies
+run_input_sample "IPA32 sample" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+Diamond
+INPUT
+
+# IPA33 - Newspaper
+run_input_sample "IPA33 sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+134
+Evening Mail
+2018
+79
+178
+Morning Mail
+2017
+65
+176
+Daily News
+2017
+98
+219
+Times of India
+1988
+15
+2017
+Times of India
+INPUT
+run_input_sample "IPA33 no-match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
+201
+Afternoon Mail
+2019
+79
+202
+Morning Mail
+2014
+65
+156
+Daily News
+2004
+98
+278
+Times of India
+1967
+15
+2017
+Times of America
+INPUT
+
+# IPA34 - Player details
+run_input_sample "IPA34 sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+India
+80
+INPUT
+run_input_sample "IPA34 no-match" "IPA34/PlayerDetails.cs" $'No player found' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+UK
+80
+INPUT
+
+# IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
+run_input_sample "IPA35 remove-middle-and-renumber" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Taxi\n1004 : Truck' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1003
+INPUT
+
+# IPA36 - Mobile
+run_input_sample "IPA36 sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
+101
+25000
+Samsung
+True
+102
+19000
+Redmi
+False
+103
+28000
+Nokia
+True
+104
+25000
+Realme
+False
+105
+40000
+Samsung
+True
+Samsung
+INPUT
+
+# IPA37 - Song
+run_input_sample "IPA37 sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+2150
+In time
+Justin Timberlake
+4
+250
+Cry Me
+Justin Timberlake
+3
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+celion dion
+5
+500
+Ashes
+celion dion
+3
+celion dion
+Justin Timberlake
+INPUT
+run_input_sample "IPA37 no-match" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+2150
+Cry Me
+Justin Timberlake
+3
+1000
+Why Not
+Enrique Iglesius
+5
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+Celion Dion
+5
+500
+Ashes
+Celion Dion
+3
+Bryan Adams
+Michael Larkson
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+There are no songs with given artist\n2\nSong B\n3\nSong C' <<'INPUT'
+1
+Song A
+Artist A
+3
+2
+Song B
+Artist B
+2
+3
+Song C
+Artist B
+4
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+Missing Artist
+Artist B
+INPUT
+
+run_input_sample "IPA37 first artist exists but second artist is missing" $'7.5\nThere are no songs with given artist' <<'INPUT'
+1
+Song A
+Artist A
+3.25
+2
+Song B
+Artist A
+4.25
+3
+Song C
+Artist B
+2
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+artist a
+Missing Artist
+INPUT
+
+run_input_sample "IPA37 fractional durations are summed and sorted precisely" $'6.875\n3\nSong C\n1\nSong A\n2\nSong B' <<'INPUT'
+1
+Song A
+Artist A
+2.25
+2
+Song B
+Artist A
+1.5
+3
+Song C
+Artist A
+3.125
+4
+Song D
+Other
+4
+5
+Song E
+Other
+5
+Artist A
+artist a
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+Ravi\nPhysics\nNeha\nMaths\nAsha\nChemistry\n3' <<'INPUT'
+120
+Asha
+Chemistry
+A
+09/03/2024
+105
+Ravi
+Physics
+A
+01/03/2023
+115
+Neha
+Maths
+A
+31/03/2022
+101
+Kiran
+Biology
+A
+01/04/2023
+A
+3
+INPUT
+
+run_input_sample "IPA17 alternate solution original sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+111
+Arijit
+Math
+B
+22/09/2023
+101
+Priyanka
+English
+A
+30/03/2022
+107
+Shreosi
+History
+C
+13/05/2022
+105
+Tatan
+Physics
+A
+27/03/2022
+A
+3
+INPUT
+
+# IPA18 - Antenna
+run_input_sample "IPA18 sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+0.5
+INPUT
+run_input_sample "IPA18 no-match" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.3
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.4
+444
+Dielectric
+Sai
+0.65
+Resonator
+0.25
+INPUT
+
+# IPA19 - Flower
+run_input_sample "IPA19 sample 1" "IPA19/IPA19.cs" $'213' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+ephemerals
+INPUT
+run_input_sample "IPA19 no-match" "IPA19/IPA19.cs" $'There is no flower with given type.' <<'INPUT'
+123
+Yellow trout lilly
+3000
+5
+ephemerals
+345
+snowdrop
+2500
+4
+ephemerals
+321
+Yarrow
+1000
+4
+perennials
+213
+red trillium
+2250
+4
+ephemerals
+unknown
+INPUT
+
+# IPA20 - Engine
+run_input_sample "IPA20 sample" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
+1001
+Maruti
+Diesel
+20000
+1002
+Kia
+Pertro
+17000
+1003
+Hyundai
+Diesel
+24000
+1000
+Maruti
+Petrol
+27500
+Petrol
+Maruti
+INPUT
+
+# IPA21 - Fruits
+run_input_sample "IPA21 sample" "IPA21/IPA21.cs" $'888' <<'INPUT'
+555
+Apple
+200
+5
+777
+Orange
+150
+4
+333
+Banana
+100
+4
+888
+Avocado
+250
+4
+3
+INPUT
+
+# IPA22 - Associates
+run_input_sample "IPA22 sample" "IPA22/IPA22.cs" $'101\n104' <<'INPUT'
+101
+Alex
+Java
+15
+102
+Albert
+Unix
+20
+103
+Alferd
+Testing
+13
+104
+Alfa
+Java
+15
+105
+Almas
+Java
+29
+Java
+INPUT
+
+# IPA23 - Institution
+run_input_sample "IPA23 sample" "IPA23/IPA23.cs" $'22000\nKarunya::A' <<'INPUT'
+111
+Amrita
+5000
+10000
+Chennai
+222
+Karunya
+16000
+20000
+Coimbatore
+333
+AppleTech
+10000
+12000
+Chennai
+444
+Aruna
+6000
+10000
+Vellore
+Chennai
+Karunya
+INPUT
+
+# IPA24 - Inventory
+run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
+1
+100
+50
+50
+2
+200
+60
+40
+3
+150
+35
+45
+4
+80
+45
+40
+45
+INPUT
+
+# IPA25 - Cinema
+run_input_sample "IPA25 sample" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+GVM
+5
+300
+INPUT
+
+# IPA26 - Player runs
+run_input_sample "IPA26 sample" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
+100
+Sachin
+5
+150
+13000
+101
+Sehwag
+4
+120
+10000
+103
+Dhoni
+7
+110
+7000
+104
+Kohli
+15
+57
+4400
+100
+INPUT
+
+# IPA27 - SIM match and sort
+run_input_sample "IPA27 sample" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
+1
+jio
+430
+1.32
+mumbai
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+mumbai
+4
+vodafone
+640
+3.21
+mumbai
+mumbai
+3.4
+INPUT
+
+# IPA28 - Team
+run_input_sample "IPA28 sample" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+35
+China
+INPUT
+
+# IPA29 - Interest calculation (no source sample; deterministic regression case)
+run_input_sample "IPA29 calculated interest" "IPA29/Calculate_Interest.cs" $'5.100' <<'INPUT'
+1
+10000
+5
+2
+INPUT
+
+# IPA30 - Documents with odd pages
+run_input_sample "IPA30 sample" "IPA30/DocsWithOddPagesByAssId.cs" $'2 question1 exams 55\n3 question2 exams 45' <<'INPUT'
+1
+resume
+personal
+50
+2
+question1
+exams
+55
+3
+question2
+exams
+45
+4
+India
+misc
+40
+INPUT
+
+# IPA31 - Music
+run_input_sample "IPA31 sample 1" "IPA31/Music_IPA.cs" $'25\nChildhood Jams\nDance Party\nChill' <<'INPUT'
+111
+WorkOut
+10
+15.2
+321
+Dance Party
+20
+55.500
+721
+Childhood Jams
+6
+50.60
+521
+Chill
+30
+78.89
+15
+20
+INPUT
+run_input_sample "IPA31 no-match" "IPA31/Music_IPA.cs" $'No playlist found.\nNo playlist found with mentioned attribute.' <<'INPUT'
+111
+Oldies but Goodies
+17
+55
+321
+Guilty Pleasures
+27
+27
+721
+night drive
+21
+345
+521
+Rainy day
+34
+21
+50
+5000
+INPUT
+
+# IPA32 - Travel agencies
+run_input_sample "IPA32 sample" "IPA32/MyClass.cs" $'50000\nCox and Kings:40000' <<'INPUT'
+123
+A2Z Agency
+Platinum
+50000
+true
+345
+SSS Agency
+Gold
+30000
+false
+987
+Cox and Kings
+Diamond
+40000
+true
+888
+Global Tours
+Silver
+20000
+false
+987
+Diamond
+INPUT
+
+# IPA33 - Newspaper
+run_input_sample "IPA33 sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+134
+Evening Mail
+2018
+79
+178
+Morning Mail
+2017
+65
+176
+Daily News
+2017
+98
+219
+Times of India
+1988
+15
+2017
+Times of India
+INPUT
+run_input_sample "IPA33 no-match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
+201
+Afternoon Mail
+2019
+79
+202
+Morning Mail
+2014
+65
+156
+Daily News
+2004
+98
+278
+Times of India
+1967
+15
+2017
+Times of America
+INPUT
+
+# IPA34 - Player details
+run_input_sample "IPA34 sample 1" "IPA34/PlayerDetails.cs" $'3:Arijit\n1:Arnab\n5:Priyanka' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+India
+80
+INPUT
+run_input_sample "IPA34 no-match" "IPA34/PlayerDetails.cs" $'No player found' <<'INPUT'
+5
+1
+Arnab
+India
+4
+94
+2
+Virat
+UK
+5
+68
+3
+Arijit
+India
+82
+87
+4
+Raj
+India
+21
+78
+5
+Priyanka
+India
+12
+86
+UK
+80
+INPUT
+
+# IPA35 - Remove and renumber cars (question requirement: remove ID 1003, then reassign continuous IDs)
+run_input_sample "IPA35 remove-middle-and-renumber" "IPA35/RemoveCar.cs" $'1001 : Maruti\n1002 : Kia\n1003 : Taxi\n1004 : Truck' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+1003
+INPUT
+
+# IPA36 - Mobile
+run_input_sample "IPA36 sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
+101
+25000
+Samsung
+True
+102
+19000
+Redmi
+False
+103
+28000
+Nokia
+True
+104
+25000
+Realme
+False
+105
+40000
+Samsung
+True
+Samsung
+INPUT
+
+# IPA37 - Song
+run_input_sample "IPA37 sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+2150
+In time
+Justin Timberlake
+4
+250
+Cry Me
+Justin Timberlake
+3
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+celion dion
+5
+500
+Ashes
+celion dion
+3
+celion dion
+Justin Timberlake
+INPUT
+run_input_sample "IPA37 no-match" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+2150
+Cry Me
+Justin Timberlake
+3
+1000
+Why Not
+Enrique Iglesius
+5
+1200
+Mirrors
+Justin Timberlake
+5
+1300
+That's the way it is
+Celion Dion
+5
+500
+Ashes
+Celion Dion
+3
+Bryan Adams
+Michael Larkson
+INPUT
+
+# IPA38 - Headsets
+run_input_sample "IPA38 sample 1" "IPA38/IPA38.cs" $'1769\nBuds 2 Neo\n500' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+true
+Over Ear Wired
+boAt
+549
+true
+In Ear with Mic
+JBL
+450
+true
+Buds 2 Neo
+RealMe
+500
+true
+boAt
+INPUT
+run_input_sample "IPA38 no-match" "IPA38/IPA38.cs" $'2769\nNo Headsets available' <<'INPUT'
+boAt BassHeads
+boAt
+1220
+false
+Over Ear Wired
+boAt
+1549
+false
+In Ear with Mic
+JBL
+450
+false
+Buds 2 Neo
+RealMe
+500
+false
+boAt
+INPUT
+
+# IPA39 - Vegetables
+run_input_sample "IPA39 sample 1" "IPA39/IPA39.cs" $'1002' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+2
+INPUT
+run_input_sample "IPA39 no-match" "IPA39/IPA39.cs" $'No such Vegetables' <<'INPUT'
+1001
+Carrot
+90
+5
+1002
+Tomato
+40
+4
+1003
+Bectroot
+80
+4
+1004
+Onion
+78
+3
+7
+INPUT
+
+# IPA40 - Cars
+run_input_sample "IPA40 sample" "IPA40/IPA40.cs" $'Mercedes\nS-Class\n1250000.0\n2020\n2022\n800000.0' <<'INPUT'
+Mercedes
+S-Class
+2020
+1250000
+BMW
+5-Series
+2019
+900000
+Audi
+A4
+2022
+800000
+Jaguar
+F-PACE
+2021
+1100000
+Audi
+A4
+INPUT
+
+# IPA41 - Bank accounts
+run_input_sample "IPA41 sample" "IPA41/IPA41.cs" $'5000.0\n15000.0' <<'INPUT'
+1001
+Alice
+5000.0
+1002
+Bob
+10000.0
+1003
+Charlie
+15000.0
+1002
+5000.0
+1001
+10000.0
+INPUT
+
+# IPA42 - Inheritance
+run_input_sample "IPA42 sample" "IPA42/IPA42.cs" $'Roll2\nCourse2\n3.9\nID2\nDepartment2\n100000.0' <<'INPUT'
+First1
+Last1
+20
+M
+Roll1
+Course1
+2
+3.8
+First2
+Last2
+21
+F
+Roll2
+Course2
+3
+3.9
+Faculty1
+Last3
+35
+M
+ID1
+Department1
+Associate Professor
+90000.0
+Faculty2
+Last4
+40
+F
+ID2
+Department2
+Professor
+100000.0
+INPUT
+
+# IPA43 - GPA
+run_input_sample "IPA43 sample" "IPA43/IPA43.cs" $'3.6\nJohn\n1234\n3.5\nBob\n9101\n3.9' <<'INPUT'
+John
+1234
+20
+M
+CSE
+2
+3.5
+Alice
+5678
+19
+F
+EEE
+1
+3.7
+Bob
+9101
+21
+M
+CSE
+4
+3.9
+Sarah
+2345
+20
+F
+ME
+3
+3.2
+CSE
+INPUT
+
+# IPA44 - Rectangle
+run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+5.5
+3.2
+7.0
+4.5
+INPUT
+
+# IPA45 - Salary and tax
+run_input_sample "IPA45 sample" "IPA45/Solution.cs" $'Yearly salary of John: 660000.0\nTax to be paid by John: 183000.0' <<'INPUT'
+John
+30
+55000.0
+INPUT
+
+# IPA46 - Players
+run_input_sample "IPA46 sample" "IPA46/Answer.cs" $'1\n2' <<'INPUT'
+1
+India
+Batting
+2500000
+2
+Australia
+Batting
+1000000
+3
+Srilanka
+Bowling
+1700000
+4
+England
+Bowling
+2000000
+Batting
+INPUT
+
+# IPA48 - Valid scores
+run_input_sample "IPA48 sample 1" "IPA48/IPA48.cs" $'Valid Scores = [10, 20, 90]' <<'INPUT'
+5
+10
+20
+101
+90
+0
+INPUT
+run_input_sample "IPA48 no-valid-scores" "IPA48/IPA48.cs" $'No valid score found.' <<'INPUT'
+8
+-100
+101
+0
+.80
+101
+120
+-75
+0.78
+INPUT
+
+# IPA49 - Bills
+run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+4
+111
+Aman Mittal
+Prepaid
+914.25
+true
+222
+Rekha Kumar
+Prepaid
+1425.75
+false
+333
+Samyra Gupta
+Prepaid
+1305.00
+true
+444
+Mohit Saxena
+Postpaid
+1300.50
+false
+false
+Prepaid
+INPUT
+
+# IPA50 - Transfer funds (timestamp is dynamic; validate stable transaction fields)
+cat > /tmp/ipa50-input.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+2000.0
+T0001
+INPUT
+run_contains "IPA50 transfer success" "IPA50/Answer.cs" "/tmp/ipa50-input.txt" \
+  "Before Transfer:" \
+  "Account 1: John - 12345 - 5000.0" \
+  "Account 2: Jane - 67890 - 10000.0" \
+  "After Transfer:" \
+  "Account 1: John - 12345 - 3000.0" \
+  "Account 2: Jane - 67890 - 12000.0" \
+  "Transaction Code: T0001" \
+  "Amount Transferred: 2000.0" \
+  "Timestamp: "
+cat > /tmp/ipa50-insufficient.txt <<'INPUT'
+12345
+John
+5000.0
+67890
+Jane
+10000.0
+6000.0
+T0002
+INPUT
+run_contains "IPA50 insufficient balance" "IPA50/Answer.cs" "/tmp/ipa50-insufficient.txt" \
+  "Insufficient Balance in Account 1"
+
+# IPA51 - Beach
+run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+1001
+Puri
+3
+8600
+1002
+Digha
+5
+6200
+1003
+Digha
+3
+4000
+1004
+Digha
+4
+5500
+digha
+5000
+INPUT
+
+# IPA52 - Employee department and second salary
+run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+Mechanical
+INPUT
+
+# IPA53 - Course status
+run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+Python
+INPUT
+run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+Java
+1200
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+300
+Online
+True
+PHP
+INPUT
+
+# IPA54 - Course count
+run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+3
+Online
+INPUT
+run_input_sample "IPA54 no-match" "IPA54/Solution.cs" $'No course found' <<'INPUT'
+1001
+Java
+5
+Online
+True
+1002
+Python
+3
+Offline
+False
+1003
+HTML
+4
+Offline
+True
+1004
+JavaScript
+2
+Online
+False
+5
+Offline
+INPUT
+
+# IPA55 - Resort average price
+run_input_sample "IPA55 sample" "IPA55/Solution.cs" $'The average price of 3 star:5817' <<'INPUT'
+1004
+ABC
+3 star
+5400.00
+4.5
+1001
+DEF
+5 star
+4781.45
+4.0
+1002
+GHI
+3 star
+6235.72
+4.2
+1008
+JKL
+2 star
+7454.00
+4.2
+3 star
+INPUT
+
+
+# Additional edge-case checks
+run_input_sample "IPA02 single matching brand" "IPA02/footwearProgram.cs" $'3\nBrand not available' <<'INPUT'
+100
+BrandX
+TypeA
+1000
+101
+BrandY
+TypeB
+900
+102
+BrandX
+TypeA
+800
+103
+BrandZ
+TypeA
+700
+104
+BrandQ
+TypeC
+600
+TypeA
+BrandQ
+INPUT
+
+run_input_sample "IPA03 only one non-day-scholar" "IPA03/IPA3.cs" $'3\nThere are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+90
+true
+1002
+B
+IT
+70
+false
+1003
+C
+ECE
+85
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+run_input_sample "IPA18 sort all matching antennas" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+Microstrip
+1.0
+INPUT
+
+run_input_sample "IPA35 requested car ID absent" "IPA35/RemoveCar.cs" $'There are no car with given id' <<'INPUT'
+1001
+Maruti
+Diesel
+1002
+Kia
+Petro
+1003
+Hyundai
+Diesel
+1004
+Taxi
+Petrol
+1005
+Truck
+Diesel
+9999
+INPUT
+
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
+# IPA04 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA04 maximum-pincode tie and case-insensitive address" "IPA04/IPA4.cs" 'id-10
+name-Alpha
+contactNo-111
+address-CityA
+pincode-600
+id-12
+name-Gamma
+contactNo-333
+address-CityC
+pincode-500' <<'INPUT'
+3
+10
+Alpha
+111
+CityA
+600
+11
+Beta
+222
+CityB
+600
+12
+Gamma
+333
+CityC
+500
+cityc
+INPUT
+
+run_input_sample "IPA04 empty college array" "IPA04/IPA4.cs" 'No college found with mentioned attribute
+No college found with mentioned attribute' <<'INPUT'
+0
+Nowhere
+INPUT
+
+run_input_sample "IPA04 address miss does not affect maximum-pincode result" "IPA04/IPA4.cs" 'id-2
+name-Beta
+contactNo-222
+address-Y
+pincode-200
+No college found with mentioned attribute' <<'INPUT'
+2
+1
+Alpha
+111
+X
+100
+2
+Beta
+222
+Y
+200
+Missing
+INPUT
+
+echo "========================================"
+echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+7.0\n5\nFinal Song\n4\nAnother Song' <<'INPUT'
 1
 Long Song
 Justin Timberlake
