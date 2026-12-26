@@ -63,7 +63,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA45 — Employee Salary and Tax**: annual salary from monthly salary and progressive 10%/20%/30% tax slabs, with encapsulated Employee fields and invariant-culture parsing/formatting. Prints zero salary/tax as required by the statement, correcting the Java main-method guard. Six regression scenarios are included; awaiting the corrected clean-suite run.
 - [ ] **IPA46 — Player Search by Side**: returns matching Player objects using exact case-insensitive side matching; main sorts the returned objects by numeric ID and prints all IDs. Handles no matches, null/empty arrays and null elements. Documents the Java int[]/in-method-sort mismatch with the written Player[]/main-sort requirement. Six regression scenarios added; awaiting .NET 8 verification.
 - [ ] **IPA48 — Validate and Collect Scores**: rewrites score validation and collection using `List<int>`, returns an integer array (null when no valid scores), preserves input order and duplicates, and rejects fractional values in line with the original Java check and sample 2. Documents the Java output-string discrepancy. Seven regression scenarios added; awaiting .NET 8 verification.
-- [ ] IPA49
+- [ ] **IPA49 — Bill Status and Connection Search**: rewrites status-filtered maximum selection, returns every tied maximum sorted by bill number, and counts connection types case-insensitively. Corrects the Java bug that finds a global maximum before applying the requested status. Uses private Bill fields and line-based invariant-culture input. Seven regression scenarios added; awaiting .NET 8 verification.
 - [ ] IPA50
 - [ ] IPA51
 - [ ] IPA52

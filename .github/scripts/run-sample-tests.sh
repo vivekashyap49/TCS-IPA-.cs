@@ -4950,7 +4950,7 @@ run_input_sample "IPA48 zero elements returns no valid score" "IPA48/IPA48.cs" $
 INPUT
 
 # IPA49 - Bills
-run_input_sample "IPA49 sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
+run_input_sample "IPA49 original sample" "IPA49/Answer.cs" $'222#Rekha Kumar\n3' <<'INPUT'
 4
 111
 Aman Mittal
@@ -4972,6 +4972,117 @@ Mohit Saxena
 Postpaid
 1300.50
 false
+false
+Prepaid
+INPUT
+
+run_input_sample "IPA49 maximum is selected only within requested status" "IPA49/Answer.cs" $'102#Beta\n3' <<'INPUT'
+4
+101
+Alpha
+Prepaid
+100.0
+false
+102
+Beta
+Prepaid
+300.0
+false
+103
+Gamma
+Postpaid
+999.0
+true
+104
+Delta
+Prepaid
+250.0
+false
+false
+Prepaid
+INPUT
+
+run_input_sample "IPA49 all tied maximum bills are sorted by bill number" "IPA49/Answer.cs" $'10#Alpha\n30#Gamma\n2' <<'INPUT'
+4
+30
+Gamma
+Prepaid
+500.0
+true
+10
+Alpha
+Prepaid
+500.0
+true
+20
+Beta
+Postpaid
+400.0
+true
+5
+Delta
+Postpaid
+500.0
+false
+true
+PREPAID
+INPUT
+
+run_input_sample "IPA49 no bill has requested status but connection count is positive" "IPA49/Answer.cs" $'There are no bill with the given status\n1' <<'INPUT'
+2
+1
+Alpha
+Prepaid
+100.0
+true
+2
+Beta
+Postpaid
+200.0
+true
+false
+Prepaid
+INPUT
+
+run_input_sample "IPA49 no connection match still prints maximum bill" "IPA49/Answer.cs" $'1#Alpha\nThere are no bills with given type of connection' <<'INPUT'
+2
+1
+Alpha
+Prepaid
+100.0
+true
+2
+Beta
+Postpaid
+200.0
+false
+true
+Fiber
+INPUT
+
+run_input_sample "IPA49 status and connection matching are case-insensitive" "IPA49/Answer.cs" $'10#Beta\n30#Alpha\n2' <<'INPUT'
+3
+30
+Alpha
+POSTPAID
+120.5
+false
+10
+Beta
+Postpaid
+120.5
+FALSE
+20
+Gamma
+Prepaid
+120.5
+true
+false
+pOsTpAiD
+INPUT
+
+run_input_sample "IPA49 empty bill array prints both no-match messages" "IPA49/Answer.cs" $'There are no bill with the given status\nThere are no bills with given type of connection' <<'INPUT'
+0
 false
 Prepaid
 INPUT
