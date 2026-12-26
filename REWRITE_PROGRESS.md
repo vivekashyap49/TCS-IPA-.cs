@@ -16,13 +16,13 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## IPA folder progress
 
-- [x] **IPA01 — Course Program**: rewritten and documented. Included in the successful .NET 8 build and 91-scenario regression run [#51968439899](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968439899).
-- [x] **IPA02 — Footwear**: rewritten and documented. Corrected the first-match bug; the second-highest matching object is found in one pass. Included in the same 91-scenario passing run.
-- [x] **IPA03 — Student**: rewritten and documented. Added a one-pass second-highest non-day-scholar search; clarified the contradictory null condition in the source statement. Included in the same 89-scenario passing run.
-- [x] **IPA04 — College**: rewritten and documented. Verified maximum-pincode selection, first-match tie behaviour, case-insensitive address search and empty-array handling. Included in the same 89-scenario passing run.
-- [x] **IPA05 — Motel**: rewritten and documented. Sums rooms from all qualifying motels; tested case-insensitive matching, the strict greater-than-five rule and no-match behaviour. Included in the same 89-scenario passing run.
+- [x] **IPA01 — Course Program**: rewritten and documented. Included in the successful .NET 8 build and 94-scenario regression run [#51968999642](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968999642).
+- [x] **IPA02 — Footwear**: rewritten and documented. Corrected the first-match bug; the second-highest matching object is found in one pass. Included in the same 94-scenario passing run.
+- [x] **IPA03 — Student**: rewritten and documented. Added a one-pass second-highest non-day-scholar search; clarified the contradictory null condition in the source statement. Included in the same 94-scenario passing run.
+- [x] **IPA04 — College**: rewritten and documented. Verified maximum-pincode selection, first-match tie behaviour, case-insensitive address search and empty-array handling. Included in the same 94-scenario passing run.
+- [x] **IPA05 — Motel**: rewritten and documented. Sums rooms from all qualifying motels; tested case-insensitive matching, the strict greater-than-five rule and no-match behaviour. Included in the same 94-scenario passing run.
 - [x] **IPA06 — Rapid Response Team**: rewritten and documented. Uses a one-pass minimum-priority search with case-insensitive project matching; tested original samples, no-match behaviour, project filtering and equal-priority tie handling in the 91-scenario passing run [#51968439899](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968439899).
-- [ ] IPA07
+- [x] **IPA07 — SIM Circle Transfer**: rewritten and documented. Implements the question's `Solution.transferCustomerCircle` method, performs case-insensitive matching, updates only matching SIMs, and returns them in descending rate order. Original sample plus three edge-case tests passed in run [#51968999642](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968999642).
 - [ ] IPA08
 - [ ] IPA09
 - [ ] IPA10
@@ -78,4 +78,4 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## Verification baseline
 
-The existing repository-wide suite currently has 91 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
+The existing repository-wide suite currently has 94 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
