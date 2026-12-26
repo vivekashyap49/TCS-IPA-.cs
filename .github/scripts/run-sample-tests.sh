@@ -2601,7 +2601,7 @@ AnotherZero
 INPUT
 
 # IPA27 - SIM match and sort
-run_input_sample "IPA27 sample" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
+run_input_sample "IPA27 original sample circle rate filter and descending balance sort" "IPA27/IPA27.cs" $'4\n3\n1\n2' <<'INPUT'
 1
 jio
 430
@@ -2624,6 +2624,106 @@ vodafone
 mumbai
 mumbai
 3.4
+INPUT
+
+run_input_sample "IPA27 no SIM matches circle and rate" "IPA27/IPA27.cs" '' <<'INPUT'
+1
+jio
+430
+1.32
+mumbai
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+mumbai
+4
+vodafone
+640
+3.21
+mumbai
+delhi
+3.4
+INPUT
+
+run_input_sample "IPA27 case-insensitive circle and strict rate boundary" "IPA27/IPA27.cs" $'1\n3' <<'INPUT'
+1
+jio
+430
+1.32
+MUMBAI
+2
+idea
+320
+2.26
+mumbai
+3
+airtel
+500
+2.54
+delhi
+4
+vodafone
+640
+3.21
+Mumbai
+mUmBaI
+2.26
+INPUT
+
+run_input_sample "IPA27 equal balances preserve original order" "IPA27/IPA27.cs" $'2\n1\n3\n4' <<'INPUT'
+1
+jio
+500
+1.0
+mumbai
+2
+idea
+500
+1.2
+mumbai
+3
+airtel
+700
+1.5
+mumbai
+4
+vodafone
+300
+1.1
+mumbai
+mumbai
+2.0
+INPUT
+
+run_input_sample "IPA27 mixed circle and rate conditions" "IPA27/IPA27.cs" $'4\n2' <<'INPUT'
+1
+jio
+100
+1.0
+mumbai
+2
+idea
+300
+1.5
+mumbai
+3
+airtel
+900
+1.2
+delhi
+4
+vodafone
+500
+2.1
+mumbai
+mumbai
+2.0
 INPUT
 
 # IPA28 - Team
