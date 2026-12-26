@@ -9,47 +9,26 @@ namespace Practice_Sum_Upto_n
         {
             string input = Console.ReadLine() ?? "0";
 
-            if (!long.TryParse(
+            if (!int.TryParse(
                 input.Trim(),
                 NumberStyles.Integer,
                 CultureInfo.InvariantCulture,
-                out long n))
+                out int n))
             {
                 Console.WriteLine("Invalid number");
                 return;
             }
 
-            if (n <= 0)
+            // The original exercise explicitly asks for a for-loop solution.
+            // A long accumulator prevents overflow for every positive Int32 n.
+            long sum = 0;
+
+            for (long number = 1; number <= n; number++)
             {
-                Console.WriteLine(0);
-                return;
+                sum = checked(sum + number);
             }
 
-            // Divide the even factor first. This avoids an intermediate
-            // overflow when the final triangular number still fits in long.
-            long first = n;
-            long second;
-
-            try
-            {
-                second = checked(n + 1);
-
-                if (first % 2 == 0)
-                {
-                    first /= 2;
-                }
-                else
-                {
-                    second /= 2;
-                }
-
-                long sum = checked(first * second);
-                Console.WriteLine(sum);
-            }
-            catch (OverflowException)
-            {
-                Console.WriteLine("Result is too large");
-            }
+            Console.WriteLine(sum);
         }
     }
 }

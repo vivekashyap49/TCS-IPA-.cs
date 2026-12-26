@@ -531,8 +531,8 @@ run_case "Sum up to ten" "Practice/Sum_Upto_n.cs" "55" <<'INPUT'
 10
 INPUT
 
-run_case "Triangular sum avoids intermediate overflow" "Practice/Sum_Upto_n.cs" "8000000002000000000" <<'INPUT'
-4000000000
+run_case "Sum with a large supported input uses a wide accumulator" "Practice/Sum_Upto_n.cs" "2000001000000" <<'INPUT'
+2000000
 INPUT
 
 run_case "First non-repeated character" "Practice/First_NonRepeated_Char.cs" "n" <<'INPUT'
