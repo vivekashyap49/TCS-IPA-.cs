@@ -62,7 +62,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA44 — Rectangle**: O(n) area and perimeter calculations with preallocated result arrays, decimal support and null/empty handling. Documents the prose-versus-Java array-signature mismatch. Five regression scenarios are included; awaiting the corrected clean-suite run.
 - [ ] **IPA45 — Employee Salary and Tax**: annual salary from monthly salary and progressive 10%/20%/30% tax slabs, with encapsulated Employee fields and invariant-culture parsing/formatting. Prints zero salary/tax as required by the statement, correcting the Java main-method guard. Six regression scenarios are included; awaiting the corrected clean-suite run.
 - [ ] **IPA46 — Player Search by Side**: returns matching Player objects using exact case-insensitive side matching; main sorts the returned objects by numeric ID and prints all IDs. Handles no matches, null/empty arrays and null elements. Documents the Java int[]/in-method-sort mismatch with the written Player[]/main-sort requirement. Six regression scenarios added; awaiting .NET 8 verification.
-- [ ] IPA48
+- [ ] **IPA48 — Validate and Collect Scores**: rewrites score validation and collection using `List<int>`, returns an integer array (null when no valid scores), preserves input order and duplicates, and rejects fractional values in line with the original Java check and sample 2. Documents the Java output-string discrepancy. Seven regression scenarios added; awaiting .NET 8 verification.
 - [ ] IPA49
 - [ ] IPA50
 - [ ] IPA51

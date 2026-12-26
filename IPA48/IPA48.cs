@@ -1,59 +1,101 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA48_IPA48
+
+namespace IPA48
 {
+    public class IPA48
+    {
+        public static void Main(string[] args)
+        {
+            int scoreCount = ReadInt();
 
-public class IPA48 {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        int n = sc.nextInt();sc.nextLine();
-        double[] arr = new double[n];
-        for (int i = 0; i < arr.Length; i++) {
-            arr[i] = sc.nextDouble();
-        }
-        string ans = findValidScores(arr);
-        if(ans!=null)
-        {
-            Console.WriteLine("Valid Scores = "+ans);
-        }
-        else
-        {
-            Console.WriteLine("No valid score found.");
-        }
-    }
-    public static bool ValidateScore(double n)
-    {
-        if(n>0 && n<=100 && (int)n==n)
-        {
-            return true;
-        }
-        return false;
-    }
-    public static string findValidScores(double[] a)
-    {
-        int[] ar = new int[0];
-        for (int i = 0; i < a.Length; i++) {
-            if(ValidateScore(a[i])==true)
+            if (scoreCount < 0)
             {
-                ar = JavaCompat.CopyOf(ar,ar.Length+1);
-                ar[ar.Length-1] = (int)a[i];
+                throw new ArgumentOutOfRangeException(
+                    nameof(scoreCount),
+                    "The number of scores cannot be negative.");
             }
+
+            double[] scores = new double[scoreCount];
+
+            for (int i = 0; i < scores.Length; i++)
+            {
+                scores[i] = ReadDouble();
+            }
+
+            int[] validScores = findValidScores(scores);
+
+            if (validScores == null)
+            {
+                Console.WriteLine("No valid score found.");
+                return;
+            }
+
+            Console.WriteLine(
+                "Valid Scores = [" + string.Join(", ", validScores) + "]");
         }
-        if(ar.Length>0)
+
+        // A valid score must be an integer in the inclusive range 1 to 100.
+        // The integer requirement follows the question's positive-integer
+        // input description and the original Java implementation's check.
+        public static bool ValidateScore(double score)
         {
-            string arr = JavaCompat.JoinArray(ar);
-            return arr;
+            return score > 0 &&
+                   score <= 100 &&
+                   score == Math.Truncate(score);
         }
-        return null;
+
+        // Returns the valid scores in their original order, including duplicates.
+        // Returns null when the input is null/empty or contains no valid score.
+        public static int[] findValidScores(double[] scores)
+        {
+            if (scores == null || scores.Length == 0)
+            {
+                return null;
+            }
+
+            List<int> validScores = new List<int>();
+
+            foreach (double score in scores)
+            {
+                if (ValidateScore(score))
+                {
+                    validScores.Add((int)score);
+                }
+            }
+
+            return validScores.Count == 0
+                ? null
+                : validScores.ToArray();
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static double ReadDouble()
+        {
+            return double.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture);
+        }
     }
-}
-
-
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
-
 }
