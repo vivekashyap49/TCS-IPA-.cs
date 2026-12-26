@@ -2,12 +2,12 @@
 
 ## Result
 
-- GitHub Actions run: [#51968439899 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968439899)
+- GitHub Actions run: [#51968999642 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968999642)
 - Runtime: .NET 8
 - Full project build: **Passed**
 - Build warnings: **0**
 - Build errors: **0**
-- Regression scenarios: **91 passed, 0 failed**
+- Regression scenarios: **94 passed, 0 failed**
 
 ## Coverage
 
@@ -20,6 +20,7 @@
 - Three additional IPA04 regression cases verify first-in-input tie handling for maximum pincode, case-insensitive address matching, empty-array behaviour, and independence of the two searches.
 - Three additional IPA05 regression cases verify summing multiple qualifying motel room counts, case-insensitive cab-facility matching, the strict greater-than-five threshold, and the no-matching-facility result.
 - Two additional IPA06 regression cases verify case-insensitive project matching with minimum-priority selection, and first-in-input handling when matching tickets have equal priority.
+- Three additional IPA07 regression cases verify case-insensitive circle matching, transfer of only matching SIMs, descending rate order, no-match behaviour, and stable ordering when rates are equal.
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
 
