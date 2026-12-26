@@ -34,7 +34,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA16 — Naval Vessel**: solution and detailed guide rewritten; original sample, classification-boundary, no-match, and zero-planned-voyage tests added. Execution/compilation verification is pending, so this folder is not yet marked complete.
 - [ ] **IPA17 — Student by Grade and Month**: main and loop-based alternate solutions rewritten; detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA18 — Antenna**: rewritten in idiomatic C# with the two required methods, stable ascending VSWR sorting, strict threshold filtering, case-insensitive name search, detailed guide, and four regression scenarios. Awaiting .NET 8 compile and execution verification.
-- [ ] IPA19
+- [ ] **IPA19 — Flower**: rewritten to return the required Flower object (rather than the Java source's integer ID), with one-pass minimum selection, strict rating > 3, case-insensitive type matching, detailed guide, and four regression scenarios. Awaiting .NET 8 compile and execution verification.
 - [ ] IPA20
 - [ ] IPA21
 - [ ] IPA22
