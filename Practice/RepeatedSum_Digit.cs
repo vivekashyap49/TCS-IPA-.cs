@@ -24,11 +24,14 @@ namespace Practice_RepeatedSum_Digit
 
         public static int Sum(long number)
         {
-            long value = Math.Abs(number);
+            // Convert without Math.Abs so long.MinValue is also supported.
+            ulong value = number < 0
+                ? (ulong)(-(number + 1)) + 1UL
+                : (ulong)number;
 
             while (value >= 10)
             {
-                long digitSum = 0;
+                ulong digitSum = 0;
 
                 while (value > 0)
                 {

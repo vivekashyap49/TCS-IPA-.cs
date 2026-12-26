@@ -312,6 +312,125 @@ run_case "Sum of natural numbers for a non-positive limit is zero" "Practice/Sum
 -5
 INPUT
 
+
+run_case "Perfect number 28" "Practice/PerfectNumber.cs" "Perfect Number" <<'INPUT'
+28
+INPUT
+
+run_case "Non-perfect number 12" "Practice/PerfectNumber.cs" "Not Perfect Number" <<'INPUT'
+12
+INPUT
+
+run_case "One is not a perfect number" "Practice/PerfectNumber.cs" "Not Perfect Number" <<'INPUT'
+1
+INPUT
+
+run_case "Reverse odd positive integer" "Practice/Odd_Reverse.cs" "The reverse of the number : 531" <<'INPUT'
+135
+INPUT
+
+run_case "Even integer is not reversed" "Practice/Odd_Reverse.cs" "Can't reverse" <<'INPUT'
+246
+INPUT
+
+run_case "Repeated digit sum" "Practice/RepeatedSum_Digit.cs" "2" <<'INPUT'
+9875
+INPUT
+
+run_case "Repeated digit sum supports long minimum value" "Practice/RepeatedSum_Digit.cs" "9" <<'INPUT'
+-9223372036854775808
+INPUT
+
+run_case "Sum contiguous numbers in mixed text" "Practice/SumOfNum.cs" "2131" <<'INPUT'
+123Arijit1998Arijit10
+INPUT
+
+run_case "Sum of digits divisible by three for a negative integer" "Practice/IPA_practice2.cs" "True" <<'INPUT'
+-123
+INPUT
+
+run_case "Count prime digits" "Practice/CountPrime.cs" "4" <<'INPUT'
+a235789
+INPUT
+
+run_case "Maximum ASCII character" "Practice/MaximumAscii.cs" "t" <<'INPUT'
+Arijit
+INPUT
+
+run_case "Maximum ASCII handles empty input" "Practice/MaximumAscii.cs" "NA" <<'INPUT'
+INPUT
+
+run_case "Smallest character" "Practice/Smallest_Character.cs" "a" <<'INPUT'
+arijit
+INPUT
+
+run_case "Smallest character handles empty input" "Practice/Smallest_Character.cs" "NA" <<'INPUT'
+INPUT
+
+run_case "Find first index of character" "Practice/IndexNumber_Calculate.cs" "1" <<'INPUT'
+Carrot
+a
+INPUT
+
+run_case "Missing character index returns NA" "Practice/IndexNumber_Calculate.cs" "NA" <<'INPUT'
+Carrot
+z
+INPUT
+
+run_case "Empty character index input returns NA" "Practice/IndexNumber_Calculate.cs" "NA" <<'INPUT'
+Carrot
+
+INPUT
+
+run_case "Character occurrence count" "Practice/charCount.cs" "2" <<'INPUT'
+Priyanka
+a
+INPUT
+
+run_case "Missing character occurrence returns NA" "Practice/charCount.cs" "NA" <<'INPUT'
+Priyanka
+z
+INPUT
+
+run_case "Empty character count target returns NA" "Practice/charCount.cs" "NA" <<'INPUT'
+Priyanka
+
+INPUT
+
+run_case "Sum even integers including negatives" "Practice/Sum_EvenInteger.cs" $'Enter size of Array: Create an array:\nThe array is: [10, 15, 20, 25]\nSum of even numbers in the array: 30' <<'INPUT'
+4
+10 15 20 25
+INPUT
+
+run_case "Negative even integer array sum" "Practice/Sum_EvenInteger.cs" $'Enter size of Array: Create an array:\nThe array is: [-4, -3, 2]\nSum of even numbers in the array: -2' <<'INPUT'
+3
+-4 -3 2
+INPUT
+
+run_case "Sum up to ten" "Practice/Sum_Upto_n.cs" "55" <<'INPUT'
+10
+INPUT
+
+run_case "Triangular sum avoids intermediate overflow" "Practice/Sum_Upto_n.cs" "8000000002000000000" <<'INPUT'
+4000000000
+INPUT
+
+run_case "First non-repeated character" "Practice/First_NonRepeated_Char.cs" "n" <<'INPUT'
+minimum
+INPUT
+
+run_case "No non-repeated character prints empty output" "Practice/First_NonRepeated_Char.cs" "" <<'INPUT'
+aabb
+INPUT
+
+run_case "Prefix before first repeated character" "Practice/First_Longest_Nonrepeated_Substring.cs" "Arij" <<'INPUT'
+Arijit
+INPUT
+
+run_case "Unique input remains unchanged" "Practice/First_Longest_Nonrepeated_Substring.cs" "abc" <<'INPUT'
+abc
+INPUT
+
 echo "========================================"
 echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then

@@ -25,11 +25,25 @@ namespace Practice_Sum_Upto_n
                 return;
             }
 
-            // n is read as long; the result for long-sized inputs may still
-            // overflow, so use checked arithmetic and report it clearly.
+            // Divide the even factor first. This avoids an intermediate
+            // overflow when the final triangular number still fits in long.
+            long first = n;
+            long second;
+
             try
             {
-                long sum = checked(n * checked(n + 1) / 2);
+                second = checked(n + 1);
+
+                if (first % 2 == 0)
+                {
+                    first /= 2;
+                }
+                else
+                {
+                    second /= 2;
+                }
+
+                long sum = checked(first * second);
                 Console.WriteLine(sum);
             }
             catch (OverflowException)
