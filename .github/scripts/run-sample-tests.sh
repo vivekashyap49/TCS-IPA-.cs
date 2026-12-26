@@ -1742,7 +1742,7 @@ A
 INPUT
 
 # IPA18 - Antenna
-run_input_sample "IPA18 sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
+run_input_sample "IPA18 original sample 1" "IPA18/IPA18.cs" $'333\nTeju\nHema' <<'INPUT'
 111
 Reconfigurable
 Hema
@@ -1762,7 +1762,8 @@ Sai
 Microstrip
 0.5
 INPUT
-run_input_sample "IPA18 no-match" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
+
+run_input_sample "IPA18 original sample 2 no matches" "IPA18/IPA18.cs" $'There is no antenna with given parameter\nNo Antenna found' <<'INPUT'
 111
 Reconfigurable
 Hema
@@ -1781,6 +1782,48 @@ Sai
 0.65
 Resonator
 0.25
+INPUT
+
+run_input_sample "IPA18 all matching antennas sorted by VSWR" "IPA18/IPA18.cs" $'333\nTeju\nHema\nSai\nKavya' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.9
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.65
+MICROSTRIP
+1.0
+INPUT
+
+run_input_sample "IPA18 strict threshold excludes equal VSWR and keeps stable ties" "IPA18/IPA18.cs" $'111\nHema\nKavya\nTeju' <<'INPUT'
+111
+Reconfigurable
+Hema
+0.4
+222
+Wearable
+Kavya
+0.3
+333
+Microstrip
+Teju
+0.3
+444
+Dielectric
+Sai
+0.5
+reconfigurable
+0.5
 INPUT
 
 # IPA19 - Flower
