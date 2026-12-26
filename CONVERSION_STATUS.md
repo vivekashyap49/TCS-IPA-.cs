@@ -56,7 +56,8 @@ The existing Java-to-C# translations are being reviewed and rewritten incrementa
 - **IPA03:** rewritten in idiomatic C#; detailed guide added at `IPA03/SOLUTION.md`. The source question's null-condition sentence conflicts with its stated second-highest non-day-scholar requirement; the implementation follows the method objective and sample-consistent interpretation.
 - **IPA04:** rewritten in idiomatic C#; detailed guide added at `IPA04/SOLUTION.md`. Maximum-pincode and address searches are separate, linear-time methods.
 - **IPA05:** rewritten in idiomatic C#; detailed guide added at `IPA05/SOLUTION.md`. The method sums room counts for every motel with a case-insensitive cab-facility match and strictly more than five rooms.
-- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 89 regression scenarios passed with 0 failures in GitHub Actions run [#51967443539](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51967443539).
+- **IPA06:** rewritten in idiomatic C#; detailed guide added at `IPA06/SOLUTION.md`. The method finds the matching project's ticket with the smallest priority value in one pass; project matching is case-insensitive.
+- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 91 regression scenarios passed with 0 failures in GitHub Actions run [#51968439899](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968439899).
 - **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 
