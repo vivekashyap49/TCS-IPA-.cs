@@ -21,7 +21,7 @@ namespace IPA17
                 char grade = ReadRequiredLine().Trim()[0];
                 string dateText = ReadRequiredLine();
 
-                DateTime date = DateTime.ParseExact(
+                DateTime.ParseExact(
                     dateText,
                     DateFormat,
                     CultureInfo.InvariantCulture);
