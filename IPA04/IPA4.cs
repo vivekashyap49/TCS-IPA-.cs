@@ -1,178 +1,132 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
 
-namespace IPA4_IPA4
+namespace IPA04
 {
+    /// <summary>
+    /// Represents one college record.
+    /// Auto-properties provide private backing fields with public getters/setters.
+    /// </summary>
+    internal sealed class College
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public int ContactNo { get; set; }
+        public string Address { get; set; }
+        public int PinCode { get; set; }
 
-public class IPA4 {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        int n = sc.nextInt();sc.nextLine();
-        College[] college = new College[n];
-
-        for (int i=0; i<n; i++)
+        public College(int id, string name, int contactNo, string address, int pinCode)
         {
-            int a = sc.nextInt();sc.nextLine();
-            string b = sc.nextLine();
-            int c = sc.nextInt();sc.nextLine();
-            string d = sc.nextLine();
-            int e = sc.nextInt();sc.nextLine();
-
-            college[i]= new College(a,b,c,d,e);
-        }
-
-        string address = sc.nextLine();
-        College pin = findCollegeWithMaximumPincode(college);
-        if(pin!=null)
-        {
-            Console.WriteLine("id-"+pin.getId());
-            Console.WriteLine("name-"+pin.getName());
-            Console.WriteLine("contactNo-"+pin.getContactNo());
-            Console.WriteLine("address-"+pin.getAddress());
-            Console.WriteLine("pincode-"+pin.getPin());
-        }
-        else{
-            Console.WriteLine("No college found with mentioned attribute");
-        }
-
-        College add = searchCollegeByAddress(college,address);
-        if(add!=null)
-        {
-            Console.WriteLine("id-"+add.getId());
-            Console.WriteLine("name-"+add.getName());
-            Console.WriteLine("contactNo-"+add.getContactNo());
-            Console.WriteLine("address-"+add.getAddress());
-            Console.WriteLine("pincode-"+add.getPin());
-        }
-        else{
-            Console.WriteLine("No college found with mentioned attribute");
+            Id = id;
+            Name = name;
+            ContactNo = contactNo;
+            Address = address;
+            PinCode = pinCode;
         }
     }
-    public static College findCollegeWithMaximumPincode(College[] college)
+
+    internal static class CollegeProgram
     {
-        int max = 0;
-        for(int i =0; i<college.Length; i++)
+        public static void Main()
         {
-            if(college[i].getPin()>max)
+            int collegeCount = ReadInt();
+            College[] colleges = new College[collegeCount];
+
+            for (int i = 0; i < collegeCount; i++)
             {
-                max = college[i].getPin();
+                int id = ReadInt();
+                string name = ReadRequiredLine();
+                int contactNo = ReadInt();
+                string address = ReadRequiredLine();
+                int pinCode = ReadInt();
+
+                colleges[i] = new College(id, name, contactNo, address, pinCode);
             }
+
+            string requestedAddress = ReadRequiredLine();
+
+            College collegeWithMaximumPin = FindCollegeWithMaximumPincode(colleges);
+            PrintCollegeOrNotFound(collegeWithMaximumPin);
+
+            College collegeAtAddress = SearchCollegeByAddress(colleges, requestedAddress);
+            PrintCollegeOrNotFound(collegeAtAddress);
         }
-        for(int i=0; i<college.Length; i++)
+
+        /// <summary>
+        /// Returns the college with the greatest pincode.
+        /// If multiple colleges share the maximum pincode, returns the first one
+        /// in the input array. Returns null for an empty array.
+        /// </summary>
+        public static College FindCollegeWithMaximumPincode(College[] colleges)
         {
-            if(college[i].getPin()==max)
+            if (colleges == null || colleges.Length == 0)
             {
-                return college[i];
+                return null;
             }
+
+            College maximumCollege = colleges[0];
+
+            for (int i = 1; i < colleges.Length; i++)
+            {
+                if (colleges[i].PinCode > maximumCollege.PinCode)
+                {
+                    maximumCollege = colleges[i];
+                }
+            }
+
+            return maximumCollege;
         }
-        return null;
-    }
-    public static College searchCollegeByAddress(College[] college,string add)
-    {
-        for(int i=0; i<college.Length; i++)
+
+        /// <summary>
+        /// Returns the first college whose address matches the requested address.
+        /// The comparison is case-insensitive. Returns null when no address matches.
+        /// </summary>
+        public static College SearchCollegeByAddress(College[] colleges, string requestedAddress)
         {
-            if(string.Equals(college[i].getAddress(), add, StringComparison.OrdinalIgnoreCase))
+            foreach (College college in colleges)
             {
-                return college[i];
+                if (string.Equals(
+                    college.Address,
+                    requestedAddress,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return college;
+                }
             }
+
+            return null;
         }
-        return null;
-    }
-}
-public class College
-{
-    public int id, contactNo, pin;
-    public string name, address;
 
-    public College(int id, string name, int contactNo, string address, int pin)
-    {
-        this.id = id;
-        this.name = name;
-        this.contactNo = contactNo;
-        this.address = address;
-        this.pin = pin;
-    }
+        private static void PrintCollegeOrNotFound(College college)
+        {
+            if (college == null)
+            {
+                Console.WriteLine("No college found with mentioned attribute");
+                return;
+            }
 
-    public int getId()
-    {
-        return id;
-    }
-    public void setId(int id)
-    {
-        this.id = id;
-    }
-    public string getName()
-    {
-        return name;
-    }
-    public void setName(string name)
-    {
-        this.name = name;
-    }
-    public int getContactNo()
-    {
-        return contactNo;
-    }
-    public void setContactNo(int contactNo)
-    {
-        this.contactNo = contactNo;
-    }
-    public string getAddress()
-    {
-        return address;
-    }
-    public void setAddress(string address)
-    {
-        this.address = address;
-    }
-    public int getPin()
-    {
-        return pin;
-    }
-    public void setPin(int pin)
-    {
-        this.pin= pin;
-    }
-}
+            Console.WriteLine("id-" + college.Id);
+            Console.WriteLine("name-" + college.Name);
+            Console.WriteLine("contactNo-" + college.ContactNo);
+            Console.WriteLine("address-" + college.Address);
+            Console.WriteLine("pincode-" + college.PinCode);
+        }
 
+        private static string ReadRequiredLine()
+        {
+            string line = Console.ReadLine();
 
-internal class Scanner
-{
-    private readonly string input = Console.In.ReadToEnd();
-    private int position = 0;
-    private void SkipWhiteSpace() { while (position < input.Length && char.IsWhiteSpace(input[position])) position++; }
-    public string next() { SkipWhiteSpace(); int start = position; while (position < input.Length && !char.IsWhiteSpace(input[position])) position++; return input.Substring(start, position - start); }
-    public string nextLine() { if (position >= input.Length) return ""; if (input[position] == '\r' || input[position] == '\n') { if (input[position++] == '\r' && position < input.Length && input[position] == '\n') position++; else if (position < input.Length && input[position] == '\n') position++; return ""; } int start = position; while (position < input.Length && input[position] != '\r' && input[position] != '\n') position++; string value = input.Substring(start, position - start); if (position < input.Length && input[position] == '\r') position++; if (position < input.Length && input[position] == '\n') position++; return value; }
-    public int nextInt() => int.Parse(next(), CultureInfo.InvariantCulture);
-    public long nextLong() => long.Parse(next(), CultureInfo.InvariantCulture);
-    public double nextDouble() => double.Parse(next(), CultureInfo.InvariantCulture);
-    public bool nextBoolean() => bool.Parse(next());
-    public string nextToken() => next();
-    public void close() { }
-}
-internal static class JavaCompat
-{
-    public static T[] CopyOf<T>(T[] source, int length) { Array.Resize(ref source, length); return source; }
-    public static string JoinArray<T>(T[] source) => "[" + string.Join(", ", source) + "]";
-    public static string Format(string format, params object[] args) { return PrintFormat(format, args); }
-    public static void Printf(string format, params object[] args) { Console.Write(PrintFormat(format, args)); }
-    private static string PrintFormat(string format, object[] args) {
-        int index = 0;
-        return Regex.Replace(format, @"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])", m => {
-            string spec = m.Value; if (spec == "%%") return "%"; if (spec == "%n") return Environment.NewLine;
-            if (index >= args.Length) return spec;
-            object value = args[index++]; char conv = spec[spec.Length - 1];
-            if (conv == 'd' || conv == 'i') return Convert.ToInt64(value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
-            if (conv == 'f' || conv == 'F') { Match p = Regex.Match(spec, @"\.(\d+)"); int digits = p.Success ? int.Parse(p.Groups[1].Value) : 6; return Convert.ToDouble(value, CultureInfo.InvariantCulture).ToString("F" + digits, CultureInfo.InvariantCulture); }
-            if (conv == 's') return Convert.ToString(value, CultureInfo.InvariantCulture);
-            if (conv == 'c') return Convert.ToChar(value, CultureInfo.InvariantCulture).ToString();
-            return Convert.ToString(value, CultureInfo.InvariantCulture);
-        });
+            if (line == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return line.Trim();
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(ReadRequiredLine(), CultureInfo.InvariantCulture);
+        }
     }
-}
-
 }
