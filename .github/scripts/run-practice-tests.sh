@@ -627,7 +627,7 @@ C
 Kolkata
 INPUT
 
-run_case "Sort books by ascending price and preserve equal-price order" "Practice/SortBookByPrice.cs" $'2 B AuthorB 10\n3 C AuthorC 20\n4 D AuthorD 20\n1 A AuthorA 30' <<'INPUT'
+run_case "Sort books by ascending price and preserve equal-price order" "Practice/SortBookByPrice.cs" $'2 B AuthorB 10.0\n3 C AuthorC 20.0\n4 D AuthorD 20.0\n1 A AuthorA 30.0' <<'INPUT'
 1
 A
 AuthorA

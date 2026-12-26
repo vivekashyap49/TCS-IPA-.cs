@@ -45,7 +45,7 @@ namespace Practice_SortBookByPrice
                     book.getId() + " " +
                     book.getTitle() + " " +
                     book.getAuthor() + " " +
-                    book.getPrice().ToString(CultureInfo.InvariantCulture));
+                    book.getPrice().ToString("0.0################", CultureInfo.InvariantCulture));
             }
         }
 
