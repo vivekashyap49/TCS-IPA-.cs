@@ -1641,7 +1641,7 @@ army
 INPUT
 
 # IPA17 - Student by grade and month
-run_input_sample "IPA17 sample 1" "IPA17/IPA17.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+run_input_sample "IPA17 original sample 1" "IPA17/IPA17.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
 111
 Arijit
 Math
@@ -1665,7 +1665,8 @@ A
 A
 3
 INPUT
-run_input_sample "IPA17 no-match" "IPA17/IPA17.cs" $'No student found' <<'INPUT'
+
+run_input_sample "IPA17 original sample 2 no matches" "IPA17/IPA17.cs" 'No student found' <<'INPUT'
 111
 Sohel
 Math
@@ -1689,7 +1690,33 @@ A
 A
 7
 INPUT
-run_input_sample "IPA17 alternate sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
+
+run_input_sample "IPA17 ascending roll order and exact month match" "IPA17/IPA17.cs" $'Asha\nChemistry\nRavi\nPhysics\nNeha\nMaths\n3' <<'INPUT'
+120
+Asha
+Chemistry
+A
+09/03/2024
+105
+Ravi
+Physics
+A
+01/03/2023
+115
+Neha
+Maths
+A
+31/03/2022
+101
+Kiran
+Biology
+A
+01/04/2023
+A
+3
+INPUT
+
+run_input_sample "IPA17 alternate solution original sample" "IPA17/IPA17_AnotherSolution.cs" $'Priyanka\nEnglish\nTatan\nPhysics\n2' <<'INPUT'
 111
 Arijit
 Math
