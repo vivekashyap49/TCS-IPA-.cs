@@ -5529,7 +5529,7 @@ public static class IPA52RegressionHarness
 CSHARP
 
 # IPA53 - Course status
-run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
+run_input_sample "IPA53 sample 1 - case-insensitive Python match" "IPA53/Solution.cs" $'Medium' <<'INPUT'
 Java
 1200
 Online
@@ -5546,9 +5546,10 @@ JavaScript
 300
 Online
 True
-Python
+pYtHoN
 INPUT
-run_input_sample "IPA53 no-match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
+
+run_input_sample "IPA53 sample 2 - no course match" "IPA53/Solution.cs" $'No course found' <<'INPUT'
 Java
 1200
 Online
@@ -5567,6 +5568,134 @@ Online
 True
 PHP
 INPUT
+
+run_input_sample "IPA53 low status" "IPA53/Solution.cs" $'Low' <<'INPUT'
+Java
+499
+Online
+False
+Python
+600
+Offline
+False
+HTML
+800
+Offline
+False
+JavaScript
+1000
+Online
+True
+Java
+INPUT
+
+run_harness_sample "IPA53 status boundaries, case handling and null safety" "IPA53/Solution.cs" $'PASS: 1000 is High\\nPASS: 1001 is High\\nPASS: 999 is Medium\\nPASS: 500 is Medium\\nPASS: 499 is Low\\nPASS: mixed-case course name matches\\nPASS: unmatched course returns null\\nPASS: null requested name returns null\\nPASS: null and empty arrays return null\\nPASS: null course entries are skipped\\nPASS: Course properties support get and set' <<'CSHARP'
+using System;
+using IPA53;
+
+public static class IPA53RegressionHarness
+{
+    private static void AssertEqual(string label, string expected, string actual)
+    {
+        if (expected != actual)
+        {
+            throw new Exception(
+                label + ": expected [" + expected + "], got [" + actual + "]");
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    private static void AssertTrue(string label, bool condition)
+    {
+        if (!condition)
+        {
+            throw new Exception(label + ": expected true");
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    public static void Main()
+    {
+        Course[] courses =
+        {
+            new Course("Java", 1000, "Online", false),
+            new Course("Python", 999, "Offline", false),
+            new Course("HTML", 500, "Offline", false),
+            new Course("JavaScript", 499, "Online", true),
+            new Course("CSharp", 1001, "Online", true)
+        };
+
+        AssertEqual(
+            "1000 is High",
+            "High",
+            Solution.findCourseStatus(courses, "Java"));
+
+        AssertEqual(
+            "1001 is High",
+            "High",
+            Solution.findCourseStatus(courses, "CSharp"));
+
+        AssertEqual(
+            "999 is Medium",
+            "Medium",
+            Solution.findCourseStatus(courses, "Python"));
+
+        AssertEqual(
+            "500 is Medium",
+            "Medium",
+            Solution.findCourseStatus(courses, "HTML"));
+
+        AssertEqual(
+            "499 is Low",
+            "Low",
+            Solution.findCourseStatus(courses, "JavaScript"));
+
+        AssertEqual(
+            "mixed-case course name matches",
+            "Medium",
+            Solution.findCourseStatus(courses, "pYtHoN"));
+
+        AssertTrue(
+            "unmatched course returns null",
+            Solution.findCourseStatus(courses, "PHP") == null);
+
+        AssertTrue(
+            "null requested name returns null",
+            Solution.findCourseStatus(courses, null) == null);
+
+        AssertTrue(
+            "null and empty arrays return null",
+            Solution.findCourseStatus(null, "Java") == null &&
+            Solution.findCourseStatus(Array.Empty<Course>(), "Java") == null);
+
+        Course[] withNullEntry =
+        {
+            null,
+            new Course("Go", 1200, "Online", false)
+        };
+
+        AssertEqual(
+            "null course entries are skipped",
+            "High",
+            Solution.findCourseStatus(withNullEntry, "Go"));
+
+        Course mutableCourse = new Course("Rust", 300, "Offline", false);
+        mutableCourse.CourseName = "Kotlin";
+        mutableCourse.CourseNumber = 750;
+        mutableCourse.Mode = "Online";
+        mutableCourse.Sharedata = true;
+
+        AssertTrue(
+            "Course properties support get and set",
+            mutableCourse.CourseName == "Kotlin" &&
+            mutableCourse.CourseNumber == 750 &&
+            mutableCourse.Mode == "Online" &&
+            mutableCourse.Sharedata);
+    }
+}
+CSHARP
 
 # IPA54 - Course count
 run_input_sample "IPA54 sample 1" "IPA54/Solution.cs" $'1' <<'INPUT'
