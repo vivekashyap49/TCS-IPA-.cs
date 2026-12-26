@@ -5589,7 +5589,7 @@ True
 Java
 INPUT
 
-run_harness_sample "IPA53 status boundaries, case handling and null safety" "IPA53/Solution.cs" $'PASS: 1000 is High\\nPASS: 1001 is High\\nPASS: 999 is Medium\\nPASS: 500 is Medium\\nPASS: 499 is Low\\nPASS: mixed-case course name matches\\nPASS: unmatched course returns null\\nPASS: null requested name returns null\\nPASS: null and empty arrays return null\\nPASS: null course entries are skipped\\nPASS: Course properties support get and set' <<'CSHARP'
+run_harness_sample "IPA53 status boundaries, case handling and null safety" "IPA53/Solution.cs" $'PASS: 1000 is High\nPASS: 1001 is High\nPASS: 999 is Medium\nPASS: 500 is Medium\nPASS: 499 is Low\nPASS: mixed-case course name matches\nPASS: unmatched course returns null\nPASS: null requested name returns null\nPASS: null and empty arrays return null\nPASS: null course entries are skipped\nPASS: Course properties support get and set' <<'CSHARP'
 using System;
 using IPA53;
 
