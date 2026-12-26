@@ -76,7 +76,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 - [x] Source-by-source quality review of all 71 standalone practice programs under `Practice/` completed. Each C# program was compared with its matching Java source and, where available, the written question. The review led to stricter sign validation in `evencheck.cs`, restoring the required `for` loop in `Sum_Upto_n.cs`, and restoring the Java helper API in `PlayerIPA.cs`.
 - All 71 programs have automated regression coverage. Run [#354](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52011696783) passed all 136 Practice scenarios. The follow-up PlayerIPA compatibility commit `eb24c953` is awaiting run [#355](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/52012532137).
-- **Interpretation note — second-lowest salary:** the written question asks for one Employee, while the Java reference returns an array of all employees tied at the second-lowest distinct salary. The C# implementation follows the written singular contract and returns the first such employee in input order.
+- **Interpretation note — second-lowest salary:** the question text says “Employee object,” but the Java reference returns an array and explicitly notes that two employees may share a salary. The C# implementation follows the reference's tie-aware behaviour: it returns every employee tied at the second-lowest distinct salary, in original input order, without mutating the input array.
 
 ## Verification baseline
 
