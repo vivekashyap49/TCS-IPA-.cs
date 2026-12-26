@@ -134,6 +134,31 @@ run_case "Diagonal matrix with no prime values" "Practice/MaxPrimeDiaMatrix.cs" 
 6 8
 INPUT
 
+run_case "Second-lowest salary matches the original sample" "Practice/2nd_Lowest_Salary/Solution.cs" $'103#Alex\n2' <<'INPUT'
+4
+101
+John
+30
+M
+10000.00
+102
+Samantha
+25
+F
+15000.00
+103
+Alex
+28
+M
+12000.00
+104
+Lisa
+30
+F
+15000.00
+30
+INPUT
+
 run_case "Second-lowest distinct salary returns one Employee object" "Practice/2nd_Lowest_Salary/Solution.cs" $'2#B\n2' <<'INPUT'
 4
 1
