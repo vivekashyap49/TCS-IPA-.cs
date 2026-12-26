@@ -2288,7 +2288,7 @@ Amrita
 INPUT
 
 # IPA24 - Inventory
-run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
+run_input_sample "IPA24 original sample threshold filter" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non-Critical Filling\n4 Non-Critical Filling' <<'INPUT'
 1
 100
 50
@@ -2306,6 +2306,66 @@ run_input_sample "IPA24 sample" "IPA24/IPA24.cs" $'2 Non-Critical Filling\n3 Non
 45
 40
 45
+INPUT
+
+run_input_sample "IPA24 status boundaries 49 50 75 76" "IPA24/IPA24.cs" $'1 Non-Critical Filling\n2 Moderate Filling\n3 Moderate Filling\n4 Critical Filling' <<'INPUT'
+1
+100
+50
+49
+2
+100
+50
+50
+3
+100
+50
+75
+4
+100
+50
+76
+76
+INPUT
+
+run_input_sample "IPA24 threshold equal to limit is included" "IPA24/IPA24.cs" $'1 Non-Critical Filling\n2 Moderate Filling' <<'INPUT'
+1
+100
+20
+40
+2
+100
+30
+50
+3
+100
+40
+51
+4
+100
+50
+76
+50
+INPUT
+
+run_input_sample "IPA24 no eligible inventory returns no output" "IPA24/IPA24.cs" '' <<'INPUT'
+1
+100
+50
+60
+2
+200
+60
+70
+3
+150
+35
+80
+4
+80
+45
+90
+40
 INPUT
 
 # IPA25 - Cinema
