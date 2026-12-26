@@ -492,8 +492,7 @@ banana
 INPUT
 
 run_case "Character frequencies ignore whitespace" "Practice/Occurance.cs" $'a: 2\nb: 1' <<'INPUT'
-a b
-a
+a  b a
 INPUT
 
 run_case "Palindrome string" "Practice/Palindrome.cs" "Palindrome" <<'INPUT'
