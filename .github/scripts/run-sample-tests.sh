@@ -4693,11 +4693,39 @@ CSE
 INPUT
 
 # IPA44 - Rectangle
-run_input_sample "IPA44 sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
+run_input_sample "IPA44 original sample" "IPA44/IPA44.cs" $'17.6\n17.4\n31.5\n23.0' <<'INPUT'
 5.5
 3.2
 7.0
 4.5
+INPUT
+
+run_input_sample "IPA44 integer dimensions" "IPA44/IPA44.cs" $'20.0\n18.0\n49.0\n28.0' <<'INPUT'
+5
+4
+7
+7
+INPUT
+
+run_input_sample "IPA44 zero length and breadth" "IPA44/IPA44.cs" $'0.0\n10.0\n0.0\n0.0' <<'INPUT'
+0
+5
+0
+0
+INPUT
+
+run_input_sample "IPA44 decimal dimensions" "IPA44/IPA44.cs" $'12.375\n14.5\n7.875\n11.5' <<'INPUT'
+4.125
+3
+2.625
+3.125
+INPUT
+
+run_input_sample "IPA44 different rectangle sizes preserve input order" "IPA44/IPA44.cs" $'6.0\n10.0\n100.0\n40.0' <<'INPUT'
+2
+3
+20
+5
 INPUT
 
 # IPA45 - Salary and tax
