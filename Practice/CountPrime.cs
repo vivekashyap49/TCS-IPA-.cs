@@ -1,55 +1,31 @@
 using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
+
 namespace Practice_CountPrime
 {
-/* Count number of prime digit in a Number 
- * Input : 254786135
- * Output : 5
-*/
+    public class CountPrime
+    {
+        public static void Main(string[] args)
+        {
+            string input = Console.ReadLine() ?? string.Empty;
+            int count = 0;
 
-public class CountPrime {
-    public static void Main(string[] args) 
-    {
-        int count=0;
-        Scanner sc = new Scanner();
-        string s = sc.nextLine();
-        for (int i = 0; i < s.Length; i++) 
-        {
-            int p = int.Parse(Convert.ToString(s[i]));
-            if(isPrime(p)==true)
+            foreach (char character in input)
             {
-                count++;
+                if (character >= '0' && character <= '9' &&
+                    isPrime(character - '0'))
+                {
+                    count++;
+                }
             }
+
+            Console.WriteLine(count);
         }
-        Console.WriteLine(count);
-    }
-    public static bool isPrime(int n)
-    {
-        int c=0;
-        for (int i = 2; i < n; i++) 
+
+        public static bool isPrime(int number)
         {
-            if(n%i==0)
-            {
-                c++;
-            }
-        }
-        if(c==0 && n>1)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
+            // The only prime digits in base 10 are 2, 3, 5 and 7.
+            return number == 2 || number == 3 ||
+                   number == 5 || number == 7;
         }
     }
-}
-
-
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
-
 }

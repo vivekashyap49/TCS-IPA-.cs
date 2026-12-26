@@ -267,6 +267,51 @@ run_case "Maximum prime in diagonals excludes one and finds 13" "Practice/Maximu
 4 8 13
 INPUT
 
+
+run_case "Perfect number six" "Practice/PerfectNumber.cs" "Perfect Number" <<'INPUT'
+6
+INPUT
+
+run_case "Zero is not a perfect number" "Practice/PerfectNumber.cs" "Not Perfect Number" <<'INPUT'
+0
+INPUT
+
+run_case "Negative odd number reverses with its sign" "Practice/Odd_Reverse.cs" "The reverse of the number : -321" <<'INPUT'
+-123
+INPUT
+
+run_case "Even number is not reversed" "Practice/Odd_Reverse.cs" "Can't reverse" <<'INPUT'
+234
+INPUT
+
+run_case "Repeated digit sum handles negative values" "Practice/RepeatedSum_Digit.cs" "6" <<'INPUT'
+-195
+INPUT
+
+run_case "Number extraction reads the supplied input string" "Practice/SumOfNum.cs" "2131" <<'INPUT'
+123Arijit1998Arijit10
+INPUT
+
+run_case "Divisibility by three handles negative input" "Practice/IPA_practice2.cs" "True" <<'INPUT'
+-123
+INPUT
+
+run_case "Even digit sum ignores a leading minus sign" "Practice/SumOfEvenDigit.cs" "The sum of even digit : 12" <<'INPUT'
+-123456
+INPUT
+
+run_case "Prime digit count ignores a negative sign" "Practice/CountPrime.cs" "3" <<'INPUT'
+-257
+INPUT
+
+run_case "Sum of first 100000 natural numbers uses wide arithmetic" "Practice/Sum_Upto_n.cs" "5000050000" <<'INPUT'
+100000
+INPUT
+
+run_case "Sum of natural numbers for a non-positive limit is zero" "Practice/Sum_Upto_n.cs" "0" <<'INPUT'
+-5
+INPUT
+
 echo "========================================"
 echo "Practice regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then
