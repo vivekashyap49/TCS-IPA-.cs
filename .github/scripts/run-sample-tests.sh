@@ -3557,7 +3557,7 @@ Diesel
 INPUT
 
 # IPA36 - Mobile
-run_input_sample "IPA36 sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
+run_input_sample "IPA36 original sample" "IPA36/Mobile.cs" $'65000\nSamsung : 25000\nRealme : 25000' <<'INPUT'
 101
 25000
 Samsung
@@ -3579,6 +3579,126 @@ False
 Samsung
 True
 Samsung
+INPUT
+
+run_input_sample "IPA36 brand matching is case-insensitive and duplicate second minimums are returned" "IPA36/Mobile.cs" $'100\nRedmi : 200\nNokia : 200' <<'INPUT'
+101
+100
+Samsung
+True
+102
+200
+Redmi
+False
+103
+200
+Nokia
+True
+104
+300
+Realme
+False
+105
+400
+OnePlus
+True
+sAmSuNg
+INPUT
+
+run_input_sample "IPA36 duplicate minimum prices do not become the second distinct minimum" "IPA36/Mobile.cs" $'150\nC : 150\nD : 150' <<'INPUT'
+1
+100
+A
+True
+2
+100
+B
+False
+3
+150
+C
+True
+4
+150
+D
+False
+5
+200
+E
+True
+C
+INPUT
+
+run_input_sample "IPA36 all prices equal has no second distinct minimum" "IPA36/Mobile.cs" $'100\nPrices are same' <<'INPUT'
+1
+100
+Samsung
+True
+2
+100
+Redmi
+False
+3
+100
+Nokia
+True
+4
+100
+Realme
+False
+5
+100
+OnePlus
+True
+samsung
+INPUT
+
+run_input_sample "IPA36 missing brand still returns the second distinct minimum" "IPA36/Mobile.cs" $'There are no mobile with given brand\nB : 200' <<'INPUT'
+1
+100
+A
+True
+2
+200
+B
+False
+3
+300
+C
+True
+4
+400
+D
+False
+5
+500
+E
+True
+Unknown
+INPUT
+
+run_input_sample "IPA36 total price sums every matching brand record" "IPA36/Mobile.cs" $'350\nRedmi : 200' <<'INPUT'
+1
+100
+Samsung
+True
+2
+200
+Redmi
+False
+3
+250
+Samsung
+True
+4
+300
+Nokia
+False
+5
+400
+Realme
+True
+SAMSUNG
 INPUT
 
 # IPA37 - Song
