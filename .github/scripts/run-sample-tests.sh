@@ -655,6 +655,63 @@ May1
 Yes1
 INPUT
 
+run_input_sample "IPA08 sum all matching months and select second-highest bill" "IPA08/IPA8.cs" $'9\n100' <<'INPUT'
+9000
+High Bill
+01-May-2022
+2
+Yes
+30000
+100
+Second Bill
+02-MAY-2022
+4
+YES
+15000
+500
+Low Bill
+03-may-2022
+3
+Yes
+5000
+700
+Other Wifi
+04-May-2022
+8
+No
+40000
+mAy
+yEs
+INPUT
+run_input_sample "IPA08 match the exact month token, not a substring" "IPA08/IPA8.cs" $'No rooms booked in the given month\n2' <<'INPUT'
+1
+May Hotel
+01-May-2022
+10
+Yes
+4000
+2
+January Hotel
+02-Jan-2022
+3
+Yes
+3000
+3
+February Hotel
+03-Feb-2022
+4
+Yes
+2000
+4
+December Hotel
+04-Dec-2022
+7
+Yes
+1000
+ay
+YES
+INPUT
+
 # IPA09 - Book
 run_input_sample "IPA09 sample" "IPA09/IPA9.cs" $'1 Bengali\n3 History\n2\n456' <<'INPUT'
 1
