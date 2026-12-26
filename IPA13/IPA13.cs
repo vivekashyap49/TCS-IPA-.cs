@@ -1,87 +1,179 @@
 using System;
+using System.Globalization;
 
 namespace IPA13
 {
     public class Solution
     {
+        private const int CarCount = 4;
+
         public static void Main(string[] args)
         {
-            AutonomousCar[] cars = new AutonomousCar[4];
+            AutonomousCar[] cars = new AutonomousCar[CarCount];
+
             for (int i = 0; i < cars.Length; i++)
             {
-                int id = int.Parse(Console.ReadLine());
-                string brand = Console.ReadLine();
-                int conducted = int.Parse(Console.ReadLine());
-                int passed = int.Parse(Console.ReadLine());
-                string environment = Console.ReadLine();
-                cars[i] = new AutonomousCar(id, brand, conducted, passed, environment);
+                int carId = ReadInt();
+                string brand = ReadRequiredLine();
+                int testsConducted = ReadInt();
+                int testsPassed = ReadInt();
+                string environment = ReadRequiredLine();
+
+                cars[i] = new AutonomousCar(
+                    carId,
+                    brand,
+                    testsConducted,
+                    testsPassed,
+                    environment);
             }
 
-            string environmentInput = Console.ReadLine();
-            string brandInput = Console.ReadLine();
+            string requestedEnvironment = ReadRequiredLine();
+            string requestedBrand = ReadRequiredLine();
 
-            int totalPassed = findTestPassedByEnv(cars, environmentInput);
-            Console.WriteLine(totalPassed > 0 ? totalPassed.ToString() :
-                "There are no tests passed in this particular environment");
+            int totalTestsPassed = findTestPassedByEnv(
+                cars,
+                requestedEnvironment);
 
-            AutonomousCar result = updateCarGrade(cars, brandInput);
-            if (result != null)
-                Console.WriteLine(result.Brand + "::" + result.Grade);
+            if (totalTestsPassed > 0)
+            {
+                Console.WriteLine(totalTestsPassed);
+            }
             else
-                Console.WriteLine("No Car is available with the specified brand");
-        }
-
-        public static int findTestPassedByEnv(AutonomousCar[] cars, string environment)
-        {
-            int sum = 0;
-            foreach (AutonomousCar car in cars)
             {
-                if (string.Equals(car.Environment, environment, StringComparison.OrdinalIgnoreCase))
-                    sum += car.NoOfTestsPassed;
+                Console.WriteLine(
+                    "There are no tests passed in this particular environment");
             }
-            return sum;
+
+            AutonomousCar matchingCar = updateCarGrade(cars, requestedBrand);
+
+            if (matchingCar == null)
+            {
+                Console.WriteLine(
+                    "No Car is available with the specified brand");
+            }
+            else
+            {
+                Console.WriteLine(matchingCar.Brand + "::" + matchingCar.Grade);
+            }
         }
 
-        public static AutonomousCar updateCarGrade(AutonomousCar[] cars, string brand)
+        /// <summary>
+        /// Returns the sum of tests passed by cars in the requested environment.
+        /// Environment matching is case-insensitive. Returns zero when no
+        /// matching cars are found.
+        /// </summary>
+        public static int findTestPassedByEnv(
+            AutonomousCar[] cars,
+            string environment)
         {
+            if (cars == null || string.IsNullOrWhiteSpace(environment))
+            {
+                return 0;
+            }
+
+            int totalTestsPassed = 0;
+
             foreach (AutonomousCar car in cars)
             {
-                if (string.Equals(car.Brand, brand, StringComparison.OrdinalIgnoreCase))
+                if (car != null &&
+                    string.Equals(
+                        car.Environment,
+                        environment,
+                        StringComparison.OrdinalIgnoreCase))
                 {
-                    double rating = (double)car.NoOfTestsPassed * 100 / car.NoOfTestsConducted;
-                    car.Grade = rating >= 80 ? "A1" : "B2";
-                    return car;
+                    totalTestsPassed += car.NoOfTestsPassed;
                 }
             }
+
+            return totalTestsPassed;
+        }
+
+        /// <summary>
+        /// Finds the first car whose brand matches the requested brand,
+        /// assigns its grade, and returns that car. Returns null if no
+        /// matching car exists or its rating cannot be calculated.
+        /// Brand matching is case-insensitive.
+        /// </summary>
+        public static AutonomousCar updateCarGrade(
+            AutonomousCar[] cars,
+            string brand)
+        {
+            if (cars == null || string.IsNullOrWhiteSpace(brand))
+            {
+                return null;
+            }
+
+            foreach (AutonomousCar car in cars)
+            {
+                if (car == null ||
+                    !string.Equals(
+                        car.Brand,
+                        brand,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                // A rating cannot be calculated when no tests were conducted.
+                if (car.NoOfTestsConducted <= 0)
+                {
+                    return null;
+                }
+
+                // Use long to prevent overflow during multiplication by 100.
+                long rating = (long)car.NoOfTestsPassed * 100 /
+                              car.NoOfTestsConducted;
+
+                car.Grade = rating >= 80 ? "A1" : "B2";
+                return car;
+            }
+
             return null;
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
         }
     }
 
     public class AutonomousCar
     {
-        private int carId;
-        private string brand;
-        private int noOfTestsConducted;
-        private int noOfTestsPassed;
-        private string environment;
-        private string grade;
+        public int CarId { get; set; }
+        public string Brand { get; set; }
+        public int NoOfTestsConducted { get; set; }
+        public int NoOfTestsPassed { get; set; }
+        public string Environment { get; set; }
+        public string Grade { get; set; }
 
-        public AutonomousCar(int carId, string brand, int noOfTestsConducted,
-            int noOfTestsPassed, string environment)
+        public AutonomousCar(
+            int carId,
+            string brand,
+            int noOfTestsConducted,
+            int noOfTestsPassed,
+            string environment)
         {
-            this.carId = carId;
-            this.brand = brand;
-            this.noOfTestsConducted = noOfTestsConducted;
-            this.noOfTestsPassed = noOfTestsPassed;
-            this.environment = environment;
-            this.grade = "";
+            CarId = carId;
+            Brand = brand;
+            NoOfTestsConducted = noOfTestsConducted;
+            NoOfTestsPassed = noOfTestsPassed;
+            Environment = environment;
+            Grade = string.Empty;
         }
-
-        public int CarId { get { return carId; } set { carId = value; } }
-        public string Brand { get { return brand; } set { brand = value; } }
-        public int NoOfTestsConducted { get { return noOfTestsConducted; } set { noOfTestsConducted = value; } }
-        public int NoOfTestsPassed { get { return noOfTestsPassed; } set { noOfTestsPassed = value; } }
-        public string Environment { get { return environment; } set { environment = value; } }
-        public string Grade { get { return grade; } set { grade = value; } }
     }
 }
