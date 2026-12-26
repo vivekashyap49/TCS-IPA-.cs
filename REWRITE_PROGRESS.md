@@ -21,9 +21,9 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [x] **IPA03 — Student**: rewritten and documented. Added a one-pass second-highest non-day-scholar search; clarified the contradictory null condition in the source statement. Included in the same 94-scenario passing run.
 - [x] **IPA04 — College**: rewritten and documented. Verified maximum-pincode selection, first-match tie behaviour, case-insensitive address search and empty-array handling. Included in the same 94-scenario passing run.
 - [x] **IPA05 — Motel**: rewritten and documented. Sums rooms from all qualifying motels; tested case-insensitive matching, the strict greater-than-five rule and no-match behaviour. Included in the same 94-scenario passing run.
-- [x] **IPA06 — Rapid Response Team**: rewritten and documented. Uses a one-pass minimum-priority search with case-insensitive project matching; tested original samples, no-match behaviour, project filtering and equal-priority tie handling in the 91-scenario passing run [#51968439899](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968439899).
+- [x] **IPA06 — Rapid Response Team**: rewritten and documented. Uses a one-pass minimum-priority search with case-insensitive project matching; tested original samples, no-match behaviour, project filtering and equal-priority tie handling in the 94-scenario passing run [#51968999642](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968999642).
 - [x] **IPA07 — SIM Circle Transfer**: rewritten and documented. Implements the question's `Solution.transferCustomerCircle` method, performs case-insensitive matching, updates only matching SIMs, and returns them in descending rate order. Original sample plus three edge-case tests passed in run [#51968999642](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968999642).
-- [ ] IPA08
+- [x] **IPA08 — Hotel Management**: rewritten and documented. Fixed the early return in monthly room aggregation and selected the second-highest matching Hotel by `totalBill` (not hotel ID). Uses one-pass (O(n)) selection, exact month-token matching and case-insensitive comparisons. Original samples plus two added edge cases passed in run [#51969605047](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51969605047).
 - [ ] IPA09
 - [ ] IPA10
 - [ ] IPA11
@@ -78,4 +78,4 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## Verification baseline
 
-The existing repository-wide suite currently has 94 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
+The existing repository-wide suite currently has 96 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
