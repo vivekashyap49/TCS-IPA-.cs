@@ -3702,7 +3702,7 @@ SAMSUNG
 INPUT
 
 # IPA37 - Song
-run_input_sample "IPA37 original sample 1" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+run_input_sample "IPA37 original sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
 2150
 In time
 Justin Timberlake
@@ -3727,7 +3727,7 @@ celion dion
 Justin Timberlake
 INPUT
 
-run_input_sample "IPA37 original sample 2 has no matching artists" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+run_input_sample "IPA37 original sample 2 has no matching artists" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
 2150
 Cry Me
 Justin Timberlake
@@ -3752,7 +3752,7 @@ Bryan Adams
 Michael Larkson
 INPUT
 
-run_input_sample "IPA37 artist matching is case-insensitive and songs sort by duration"  <<'INPUT'
+run_input_sample "IPA37 artist matching is case-insensitive and songs sort by duration" "IPA37/IPA37.cs"  <<'INPUT'
 1
 Long Song
 Justin Timberlake
@@ -3777,7 +3777,7 @@ justin timberlake
 bEyOnCe
 INPUT
 
-run_input_sample "IPA37 first artist missing but second artist has songs"  <<'INPUT'
+run_input_sample "IPA37 first artist missing but second artist has songs" "IPA37/IPA37.cs"  <<'INPUT'
 1
 Song A
 Artist A
@@ -3802,7 +3802,7 @@ Missing Artist
 Artist B
 INPUT
 
-run_input_sample "IPA37 first artist exists but second artist is missing" $'7.5\nThere are no songs with given artist' <<'INPUT'
+run_input_sample "IPA37 first artist exists but second artist is missing" "IPA37/IPA37.cs" $'7.5\nThere are no songs with given artist' <<'INPUT'
 1
 Song A
 Artist A
@@ -3827,7 +3827,7 @@ artist a
 Missing Artist
 INPUT
 
-run_input_sample "IPA37 fractional durations are summed and sorted precisely"  <<'INPUT'
+run_input_sample "IPA37 fractional durations are summed and sorted precisely" "IPA37/IPA37.cs"  <<'INPUT'
 1
 Song A
 Artist A
