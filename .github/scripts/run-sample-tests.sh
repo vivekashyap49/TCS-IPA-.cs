@@ -116,6 +116,41 @@ EOF
     rm -rf "$temp_dir"
 }
 
+
+run_harness_sample() {
+    local name="$1"
+    local source_file="$2"
+    local expected="$3"
+    local temp_dir actual
+    temp_dir="$(mktemp -d)"
+    cat > "$temp_dir/Sample.csproj" <<'EOF'
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <StartupObject>IPA52RegressionHarness</StartupObject>
+  </PropertyGroup>
+</Project>
+EOF
+    cp "$source_file" "$temp_dir/Solution.cs"
+    cat > "$temp_dir/RegressionHarness.cs"
+    if ! actual="$(dotnet run --project "$temp_dir/Sample.csproj" --configuration Release --verbosity quiet 2>&1)"; then
+        echo "FAIL: $name (execution/compile error)"
+        printf '%s\n' "$actual" | tail -30
+        FAIL_COUNT=$((FAIL_COUNT+1))
+    elif [[ "$actual" != "$expected" ]]; then
+        echo "FAIL: $name (output mismatch)"
+        printf 'EXPECTED:\n%s\nACTUAL:\n%s\n' "$expected" "$actual"
+        FAIL_COUNT=$((FAIL_COUNT+1))
+    else
+        echo "PASS: $name"
+        PASS_COUNT=$((PASS_COUNT+1))
+    fi
+    rm -rf "$temp_dir"
+}
+
 # IPA01 - Course
 run_input_sample "IPA01 sample 1" "IPA01/courseProgram.cs" $'35\nkubernetes\nApache Spark\ncassandra' <<'INPUT'
 111
@@ -5274,8 +5309,8 @@ Marina
 5000
 INPUT
 
-# IPA52 - Employee department and second salary
-run_input_sample "IPA52 sample" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+# IPA52 - Employee department and both second-highest salary interpretations
+run_input_sample "IPA52 original sample uses second-highest distinct salary" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
 101
 Arijit
 Computer
@@ -5304,6 +5339,194 @@ Computer
 35000
 Mechanical
 INPUT
+
+run_input_sample "IPA52 no matching department or qualifying salary" "IPA52/Solution.cs" $'No Department found\nNo data found' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+99999
+Research
+INPUT
+
+run_input_sample "IPA52 department search ignores letter case" "IPA52/Solution.cs" $'Computer, Mechanical\n35000' <<'INPUT'
+101
+Arijit
+Computer
+4
+35000
+102
+Rakesh
+Electronics
+2
+18000
+103
+Mahima
+Mechanical
+3
+35000
+104
+Saniya
+Mechanical
+5
+68000
+105
+Rajesh
+Computer
+1
+30000
+35000
+mEcHaNiCaL
+INPUT
+
+run_harness_sample "IPA52 both salary interpretations and edge cases" "IPA52/Solution.cs" $'PASS: second-highest distinct salary ignores duplicate maximum\nPASS: duplicate salaries count as separate employee rankings\nPASS: a single matching employee has no second salary\nPASS: one employee has no second salary under either interpretation\nPASS: two equal salaries have no second distinct salary\nPASS: two equal salaries count as two employee rankings\nPASS: all-distinct salaries give the same second-highest result\nPASS: department matching is case-insensitive\nPASS: findDept returns qualifying departments in input order\nPASS: findDept returns null when no employee qualifies' <<'CSHARP'
+using System;
+using IPA52;
+
+public static class IPA52RegressionHarness
+{
+    private static void AssertEqual(string label, int expected, int actual)
+    {
+        if (expected != actual)
+        {
+            throw new Exception(
+                label + ": expected " + expected + ", got " + actual);
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    private static void AssertEqual(string label, string expected, string actual)
+    {
+        if (expected != actual)
+        {
+            throw new Exception(
+                label + ": expected [" + expected + "], got [" + actual + "]");
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    private static void AssertTrue(string label, bool condition)
+    {
+        if (!condition)
+        {
+            throw new Exception(label + ": expected true");
+        }
+
+        Console.WriteLine("PASS: " + label);
+    }
+
+    public static void Main()
+    {
+        Employee[] employees =
+        {
+            new Employee(1, "A", "Mechanical", 3, 68000),
+            new Employee(2, "B", "MECHANICAL", 4, 68000),
+            new Employee(3, "C", "mechanical", 2, 35000),
+            new Employee(4, "D", "Computer", 5, 100000)
+        };
+
+        AssertEqual(
+            "second-highest distinct salary ignores duplicate maximum",
+            35000,
+            Solution.findSecondHighestSalary(employees, "mEcHaNiCaL"));
+
+        AssertEqual(
+            "duplicate salaries count as separate employee rankings",
+            68000,
+            Solution.findSecondHighestSalaryIncludingDuplicates(
+                employees, "MECHANICAL"));
+
+        Employee[] oneEmployee =
+        {
+            new Employee(5, "E", "Mechanical", 3, 42000)
+        };
+
+        AssertEqual(
+            "a single matching employee has no second salary",
+            0,
+            Solution.findSecondHighestSalary(oneEmployee, "Mechanical"));
+
+        AssertEqual(
+            "one employee has no second salary under either interpretation",
+            0,
+            Solution.findSecondHighestSalaryIncludingDuplicates(
+                oneEmployee, "Mechanical"));
+
+        Employee[] twoEqualSalaries =
+        {
+            new Employee(6, "F", "Mechanical", 3, 70000),
+            new Employee(7, "G", "Mechanical", 4, 70000)
+        };
+
+        AssertEqual(
+            "two equal salaries have no second distinct salary",
+            0,
+            Solution.findSecondHighestSalary(twoEqualSalaries, "Mechanical"));
+
+        AssertEqual(
+            "two equal salaries count as two employee rankings",
+            70000,
+            Solution.findSecondHighestSalaryIncludingDuplicates(
+                twoEqualSalaries, "Mechanical"));
+
+        Employee[] allDistinct =
+        {
+            new Employee(8, "H", "Mechanical", 3, 90000),
+            new Employee(9, "I", "Mechanical", 4, 70000),
+            new Employee(10, "J", "Mechanical", 5, 50000)
+        };
+
+        AssertEqual(
+            "all-distinct salaries give the same second-highest result",
+            70000,
+            Solution.findSecondHighestSalary(allDistinct, "Mechanical"));
+
+        AssertEqual(
+            "all-distinct salaries give the same employee-rank result",
+            70000,
+            Solution.findSecondHighestSalaryIncludingDuplicates(
+                allDistinct, "Mechanical"));
+
+        AssertEqual(
+            "department matching is case-insensitive",
+            35000,
+            Solution.findSecondHighestSalary(employees, "mEcHaNiCaL"));
+
+        string[] departments = Solution.findDept(employees, 68000);
+        AssertEqual(
+            "findDept returns qualifying departments in input order",
+            "Mechanical|MECHANICAL",
+            string.Join("|", departments));
+
+        AssertTrue(
+            "findDept returns null when no employee qualifies",
+            Solution.findDept(employees, 123456) == null);
+    }
+}
+CSHARP
 
 # IPA53 - Course status
 run_input_sample "IPA53 sample 1" "IPA53/Solution.cs" $'Medium' <<'INPUT'
