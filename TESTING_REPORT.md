@@ -2,7 +2,7 @@
 
 ## Result
 
-- GitHub Actions run: [ #51969605047 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51968999642)
+- GitHub Actions run: [#51969605047 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51969605047)
 - Runtime: .NET 8
 - Full project build: **Passed**
 - Build warnings: **0**
