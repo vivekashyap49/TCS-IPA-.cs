@@ -737,6 +737,55 @@ MN
 English
 INPUT
 
+# IPA09 - Book Management
+run_input_sample "IPA09 case-sensitive search and tied maximum prices" "IPA09/IPA9.cs" $'1 Alpha\n2 Beta\n3\n300' <<'INPUT'
+1
+100
+Alpha
+Writer A
+10
+2
+200
+Beta
+Writer B
+10
+3
+300
+alpha
+Writer C
+9
+4
+400
+Gamma
+Writer D
+8
+alpha
+INPUT
+
+run_input_sample "IPA09 title not found prints required message" "IPA09/IPA9.cs" $'11 Data Structures\nNo Book found with mentioned attribute.' <<'INPUT'
+11
+100
+Data Structures
+Author A
+100.25
+12
+200
+Algorithms
+Author B
+80.50
+13
+300
+Operating Systems
+Author C
+90.75
+14
+400
+Networks
+Author D
+70
+Missing
+INPUT
+
 # IPA10 - Employee transport
 run_input_sample "IPA10 sample" "IPA10/IPA10.cs" $'2\n1003\nUma' <<'INPUT'
 1001
