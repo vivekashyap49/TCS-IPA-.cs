@@ -3702,7 +3702,7 @@ SAMSUNG
 INPUT
 
 # IPA37 - Song
-run_input_sample "IPA37 sample 1" "IPA37/IPA37.cs" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
+run_input_sample "IPA37 original sample 1" $'8.0\n250\nCry Me\n2150\nIn time\n1200\nMirrors' <<'INPUT'
 2150
 In time
 Justin Timberlake
@@ -3726,7 +3726,8 @@ celion dion
 celion dion
 Justin Timberlake
 INPUT
-run_input_sample "IPA37 no-match" "IPA37/IPA37.cs" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
+
+run_input_sample "IPA37 original sample 2 has no matching artists" $'There are no songs with given artist\nThere are no songs with given artist' <<'INPUT'
 2150
 Cry Me
 Justin Timberlake
@@ -3749,6 +3750,106 @@ Celion Dion
 3
 Bryan Adams
 Michael Larkson
+INPUT
+
+run_input_sample "IPA37 artist matching is case-insensitive and songs sort by duration" $'7.0\n5\nShort Song\n4\nLong Song' <<'INPUT'
+1
+Long Song
+Justin Timberlake
+4
+2
+Short Song
+JUSTIN TIMBERLAKE
+3
+3
+Other Song
+Other Artist
+5
+4
+Another Song
+Beyonce
+2
+5
+Final Song
+BEYONCE
+1
+justin timberlake
+bEyOnCe
+INPUT
+
+run_input_sample "IPA37 first artist missing but second artist has songs" $'There are no songs with given artist\n4\nSong B\n2\nSong A' <<'INPUT'
+1
+Song A
+Artist A
+3
+2
+Song B
+Artist B
+2
+3
+Song C
+Artist B
+4
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+Missing Artist
+Artist B
+INPUT
+
+run_input_sample "IPA37 first artist exists but second artist is missing" $'7.5\nThere are no songs with given artist' <<'INPUT'
+1
+Song A
+Artist A
+3.25
+2
+Song B
+Artist A
+4.25
+3
+Song C
+Artist B
+2
+4
+Song D
+Artist C
+5
+5
+Song E
+Artist C
+1
+artist a
+Missing Artist
+INPUT
+
+run_input_sample "IPA37 fractional durations are summed and sorted precisely" $'6.875\n3\nSong C\n1\nSong A\n2\nSong B' <<'INPUT'
+1
+Song A
+Artist A
+2.25
+2
+Song B
+Artist A
+1.5
+3
+Song C
+Artist A
+3.125
+4
+Song D
+Other
+4
+5
+Song E
+Other
+5
+Artist A
+artist a
 INPUT
 
 # IPA38 - Headsets
