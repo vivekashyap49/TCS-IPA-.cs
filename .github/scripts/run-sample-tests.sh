@@ -1851,6 +1851,65 @@ Diesel
 9999
 INPUT
 
+# IPA01 - additional focused edge cases for the rewritten C# solution
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" 
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+11\nCourse C\nCourse A\nCourse B' <<'INPUT'
+1
+Course A
+Nisha
+10
+5
+2
+Course B
+nisha
+11
+5
+3
+Course C
+Other
+13
+4
+4
+Course D
+NISHA
+13
+6
+nisha
+6
+INPUT
+
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" 
+if [[ "$FAIL_COUNT" -gt 0 ]]; then
+  exit 1
+fi
+15\nNo Course found with mentioned attributes.' <<'INPUT'
+1
+Course A
+Admin
+10
+4
+2
+Course B
+Admin
+20
+5
+3
+Course C
+Other
+30
+6
+4
+Course D
+Other
+40
+7
+ADMIN
+4
+INPUT
+
 echo "========================================"
 echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then
