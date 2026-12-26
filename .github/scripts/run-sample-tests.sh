@@ -1852,11 +1852,10 @@ Diesel
 INPUT
 
 # IPA01 - additional focused edge cases for the rewritten C# solution
-run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" 
-if [[ "$FAIL_COUNT" -gt 0 ]]; then
-  exit 1
-fi
-11\nCourse C\nCourse A\nCourse B' <<'INPUT'
+run_input_sample "IPA01 case-insensitive admin, integer average, stable ties and strict limit" "IPA01/courseProgram.cs" '11
+Course C
+Course A
+Course B' <<'INPUT'
 1
 Course A
 Nisha
@@ -1881,11 +1880,8 @@ nisha
 6
 INPUT
 
-run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" 
-if [[ "$FAIL_COUNT" -gt 0 ]]; then
-  exit 1
-fi
-15\nNo Course found with mentioned attributes.' <<'INPUT'
+run_input_sample "IPA01 admin found but no hands-on score below limit" "IPA01/courseProgram.cs" '15
+No Course found with mentioned attributes.' <<'INPUT'
 1
 Course A
 Admin
