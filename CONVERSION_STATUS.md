@@ -20,7 +20,7 @@ The Java files were translated into C# and grouped in matching IPA folders or th
 Targeted fixes were also made for identified issues, including:
 - IPA8: sum all rooms for the month and return the second-highest-bill Hotel object.
 - IPA23: return the matching Institution object and assign its calculated grade before printing.
-- IPA10, IPA11, IPA12 and IPA13: align method return types and object handling with the question requirements.
+- IPA10, IPA11, IPA12, IPA13 and IPA14: align method return types and object handling with the question requirements.
 - IPA41: share the input reader across withdrawal/deposit operations and update balances.
 - IPA50: replace Java timestamp/exception APIs with C# equivalents.
 - IPA52: correct the second-highest-salary boundary logic and department output.
@@ -64,7 +64,8 @@ The existing Java-to-C# translations are being reviewed and rewritten incrementa
 - **IPA11:** rewritten in idiomatic C#; detailed guide added at `IPA11/SOLUTION.md`. Sums all players with a case-insensitive skill match and returns the matching Player object only when both skill and level match and points are at least 20.
 - **IPA12:** rewritten in idiomatic C#; detailed guide added at `IPA12/SOLUTION.md`. Collects all prices for a case-insensitive disease match, sorts them in ascending order, retains duplicate prices, and returns null when no medicine matches.
 - **IPA13:** rewritten in idiomatic C#; detailed guide added at `IPA13/SOLUTION.md`. Sums passed tests for a case-insensitive environment match and assigns `A1`/`B2` to the first matching brand. The guide documents the discrepancy between the question's singular-object return type and the Java source's array return type.
-- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 116 regression scenarios passed with 0 failures in GitHub Actions run [#51974224582](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51974224582).
+- **IPA14:** rewritten in idiomatic C#; detailed guide added at `IPA14/SOLUTION.md`. Returns all movies matching the requested genre case-insensitively, preserves input order, and classifies each movie using the strict greater-than-80,000,000 budget threshold. The guide documents the discrepancy between the question's `Movie[]` return type and the Java source's `String[]` return type.
+- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 121 regression scenarios passed with 0 failures in GitHub Actions run [#51975280088](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975280088).
 - **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 

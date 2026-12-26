@@ -28,7 +28,7 @@ This repository contains C# conversions of the Java source files from [Arijit-SE
 | 11 | [C# solution](IPA11/IPA11.cs) · [Detailed explanation](IPA11/SOLUTION.md) | [Question reference](IPA11/IPA11.txt) |
 | 12 | [C# solution](IPA12/IPA12.cs) · [Detailed explanation](IPA12/SOLUTION.md) | [Question reference](IPA12/IPA12.txt) |
 | 13 | [C# solution](IPA13/IPA13.cs) · [Detailed explanation](IPA13/SOLUTION.md) | [Question reference](IPA13/IPA13.txt) |
-| 14 | [C# solution](IPA14/IPA14.cs) | [Question reference](IPA14/IPA14.txt) |
+| 14 | [C# solution](IPA14/IPA14.cs) · [Detailed explanation](IPA14/SOLUTION.md) | [Question reference](IPA14/IPA14.txt) |
 | 15 | [C# solution](IPA15/IPA15.cs) | [Question reference](IPA15/IPA15.txt) |
 | 16 | [C# solution](IPA16/IPA16.cs) | [Question reference](IPA16/IPA16.txt) |
 | 17 | [C# solution](IPA17/IPA17.cs) + [alternate solution](IPA17/IPA17_AnotherSolution.cs) | [Question reference](IPA17/IPA17.txt) |
@@ -100,7 +100,7 @@ Run one solution at a time because each file has its own entry point and model c
 
 ## Conversion and validation notes
 
-See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01–IPA13 have been rewritten and documented**; each has a detailed `SOLUTION.md` with its approach, dry run, complexity, C# concepts and edge cases. The repository-wide regression suite passed on .NET 8 in [GitHub Actions run #51974224582](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51974224582): 0 warnings, 0 errors, and **116 passing regression scenarios** across the 54 available IPA folders and the alternate IPA17 solution. This confirms the current regression suite; it does not mean every remaining solution has already been rewritten in this quality pass. See [TESTING_REPORT.md](TESTING_REPORT.md) for test scope and known source-question inconsistencies.
+See [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md) for the quality-rewrite tracker. **IPA01–IPA14 have been rewritten and documented**; each has a detailed `SOLUTION.md` with its approach, dry run, complexity, C# concepts and edge cases. The repository-wide regression suite passed on .NET 8 in [GitHub Actions run #51975280088](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975280088): 0 warnings, 0 errors, and **121 passing regression scenarios** across the 54 available IPA folders and the alternate IPA17 solution. This confirms the current regression suite; it does not mean every remaining solution has already been rewritten in this quality pass. See [TESTING_REPORT.md](TESTING_REPORT.md) for test scope and known source-question inconsistencies.
 
 ## Source attribution
 
