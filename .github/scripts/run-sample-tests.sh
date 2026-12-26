@@ -994,7 +994,8 @@ Hockey
 Intermediate
 INPUT
 
-run_input_sample "IPA11 points threshold is inclusive at 20" "IPA11/IPA11.cs" 
+run_input_sample "IPA11 points threshold is inclusive at 20" "IPA11/IPA11.cs" '30
+101' <<'INPUT'
 101
 Cricket
 Intermediate
@@ -1014,7 +1015,6 @@ Advanced
 Cricket
 Intermediate
 INPUT
-
 run_input_sample "IPA11 matching player below eligibility threshold" "IPA11/IPA11.cs" $'29\nNo player is available with specified level, skill and eligibility points' <<'INPUT'
 101
 Cricket
