@@ -1906,6 +1906,63 @@ ADMIN
 4
 INPUT
 
+# IPA02 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA02 type missing but brand has multiple records" "IPA02/footwearProgram.cs" 'Footwear not available
+3
+BrandA
+200' <<'INPUT'
+1
+BrandA
+Sandals
+100
+2
+BrandA
+Boots
+300
+3
+BrandA
+Sneakers
+200
+4
+BrandB
+Boots
+500
+5
+BrandC
+Boots
+700
+Formal
+branda
+INPUT
+
+run_input_sample "IPA02 equal prices retain input order" "IPA02/footwearProgram.cs" '3
+2
+BrandX
+500' <<'INPUT'
+1
+BrandX
+Casual
+500
+2
+BrandX
+Casual
+500
+3
+BrandX
+Formal
+400
+4
+BrandY
+Casual
+300
+5
+BrandZ
+Formal
+200
+CASUAL
+brandx
+INPUT
+
 echo "========================================"
 echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then
