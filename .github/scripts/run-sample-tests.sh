@@ -2480,7 +2480,7 @@ GVM
 INPUT
 
 # IPA26 - Player runs
-run_input_sample "IPA26 sample" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
+run_input_sample "IPA26 original sample average run grades" "IPA26/IPA26.cs" $'Grade A\nGrade A\nGrade B' <<'INPUT'
 100
 Sachin
 5
@@ -2502,6 +2502,102 @@ Kohli
 57
 4400
 100
+INPUT
+
+run_input_sample "IPA26 no player reaches target" "IPA26/IPA26.cs" '' <<'INPUT'
+100
+Sachin
+5
+50
+13000
+101
+Sehwag
+4
+60
+10000
+103
+Dhoni
+7
+70
+7000
+104
+Kohli
+15
+57
+4400
+100
+INPUT
+
+run_input_sample "IPA26 target equality is included and decimal average is retained" "IPA26/IPA26.cs" $'Grade B\nGrade A' <<'INPUT'
+1
+PlayerOne
+1
+10
+795
+2
+PlayerTwo
+2
+10
+800
+3
+PlayerThree
+3
+9
+900
+4
+PlayerFour
+4
+8
+400
+10
+INPUT
+
+run_input_sample "IPA26 fractional 79.5 average is Grade B" "IPA26/IPA26.cs" $'Grade B\nGrade A\nGrade C' <<'INPUT'
+1
+FractionalB
+1
+2
+159
+2
+GradeA
+2
+2
+160
+3
+GradeC
+3
+2
+98
+4
+Excluded
+4
+1
+1000
+2
+INPUT
+
+run_input_sample "IPA26 zero-match player does not divide by zero" "IPA26/IPA26.cs" $'Grade A' <<'INPUT'
+1
+ZeroMatches
+1
+0
+100
+2
+Eligible
+2
+10
+800
+3
+BelowTarget
+3
+1
+900
+4
+AnotherZero
+4
+0
+50
+5
 INPUT
 
 # IPA27 - SIM match and sort
