@@ -1,107 +1,122 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA12_IPA12
+
+namespace IPA12
 {
-
-public class IPA12 {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        Medicine[] m = new Medicine[4];
-        for (int i = 0; i < m.Length; i++) 
-        {
-            string a = sc.nextLine();
-            string b = sc.nextLine();
-            string c = sc.nextLine();
-            int d = sc.nextInt();sc.nextLine();
-
-            m[i] = new Medicine(a,b,c,d);
-        }
-        string dis = sc.nextLine();
-        int[] ans = getPriceByDisease(m,dis);
-        if(ans!=null)
-        {
-            for (int i = 0; i < ans.Length; i++) {
-                Console.WriteLine(ans[i]);
-            }
-        }
-        else{
-            Console.WriteLine("No medicine found");
-        }
-    }
-    public static int[] getPriceByDisease(Medicine[] m, string dis)
+    public class Solution
     {
-        int[] p = new int[0];
-        for (int i = 0; i < m.Length; i++) {
-            if(string.Equals(m[i].getDisease(), dis, StringComparison.OrdinalIgnoreCase))
+        private const int MedicineCount = 4;
+
+        public static void Main(string[] args)
+        {
+            Medicine[] medicines = new Medicine[MedicineCount];
+
+            for (int i = 0; i < medicines.Length; i++)
             {
-                p = JavaCompat.CopyOf(p, p.Length+1);
-                p[p.Length-1]=m[i].getPrice();
-                Array.Sort(p);
+                string medicineName = ReadRequiredLine();
+                string batch = ReadRequiredLine();
+                string disease = ReadRequiredLine();
+                int price = ReadInt();
+
+                medicines[i] = new Medicine(
+                    medicineName,
+                    batch,
+                    disease,
+                    price);
+            }
+
+            string requestedDisease = ReadRequiredLine();
+
+            int[] prices = getPriceByDisease(medicines, requestedDisease);
+
+            if (prices == null)
+            {
+                Console.WriteLine("No medicine found");
+                return;
+            }
+
+            foreach (int price in prices)
+            {
+                Console.WriteLine(price);
             }
         }
-        if(p.Length>0)
+
+        /// <summary>
+        /// Returns the prices of all medicines matching the requested disease,
+        /// sorted in ascending order. Disease matching is case-insensitive.
+        /// Returns null when no medicine matches.
+        /// </summary>
+        public static int[] getPriceByDisease(
+            Medicine[] medicines,
+            string disease)
         {
-            return p;
+            if (medicines == null || string.IsNullOrWhiteSpace(disease))
+            {
+                return null;
+            }
+
+            List<int> matchingPrices = new List<int>();
+
+            foreach (Medicine medicine in medicines)
+            {
+                if (medicine != null &&
+                    string.Equals(
+                        medicine.Disease,
+                        disease,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    matchingPrices.Add(medicine.Price);
+                }
+            }
+
+            if (matchingPrices.Count == 0)
+            {
+                return null;
+            }
+
+            matchingPrices.Sort();
+            return matchingPrices.ToArray();
         }
-        else{
-            return null;
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
         }
     }
-}
-public class Medicine
-{
-    private string name;
-    private string batch;
-    private string disease;
-    private int price;
 
-    public Medicine(string name, string batch, string disease, int price)
+    public class Medicine
     {
-        this.name = name;
-        this.batch = batch;
-        this.disease = disease;
-        this.price = price;
-    }
+        public string MedicineName { get; set; }
+        public string Batch { get; set; }
+        public string Disease { get; set; }
+        public int Price { get; set; }
 
-    public string getName()
-    {
-        return name;
+        public Medicine(
+            string medicineName,
+            string batch,
+            string disease,
+            int price)
+        {
+            MedicineName = medicineName;
+            Batch = batch;
+            Disease = disease;
+            Price = price;
+        }
     }
-    public void setName(string name)
-    {
-        this.name = name;
-    }
-    public string getBatch()
-    {
-        return batch;
-    }
-    public void setBatch(string batch)
-    {
-        this.batch = batch;
-    }
-    public string getDisease()
-    {
-        return disease;
-    }
-    public void setDisease(string disease)
-    {
-        this.disease = disease;
-    }
-    public int getPrice()
-    {
-        return price;
-    }
-    public void setPrice(int price)
-    {
-        this.price = price;
-    }
-}
-
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
-
 }
