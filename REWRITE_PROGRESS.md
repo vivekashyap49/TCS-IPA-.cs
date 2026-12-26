@@ -16,8 +16,9 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## IPA folder progress
 
-- [x] **IPA01 — Course Program**: rewritten and documented. Verified by .NET 8 build and 78 passing repository regression scenarios (0 failures) in [GitHub Actions run #51964721423](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51964721423).
-- [ ] IPA02
+- [x] **IPA01 — Course Program**: rewritten and documented. Verified by the current .NET 8 build and 80 passing repository regression scenarios (0 failures) in [GitHub Actions run #51965143528](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965143528).
+- [x] **IPA02 — Footwear**: rewritten and documented. Corrected the first-match bug; the second-highest matching object is found in one pass. Verified by the same 80-scenario CI run.
+- [ ] IPA03
 - [ ] IPA03
 - [ ] IPA04
 - [ ] IPA05
@@ -79,4 +80,4 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## Verification baseline
 
-The existing repository-wide suite currently has 78 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
+The existing repository-wide suite currently has 80 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
