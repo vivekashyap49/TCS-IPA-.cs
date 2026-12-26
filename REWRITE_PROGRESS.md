@@ -49,7 +49,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA31 — Music Playlists**: rewritten to match the stated `findAvgOfCount` and `sortTypeByDuration` contracts. Uses integer average, returns sorted `Music[]`, fixes duplicate records for equal durations, preserves sample punctuation, and removes Java Scanner/JavaCompat helpers. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA32 — Travel Agencies**: rewritten against the question text and four-record sample. Corrected Java's three-record input bug, uses private fields, case-insensitive package comparison, checks flight facility and registration number, and avoids inventing a no-match message. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA33 — Newspaper**: rewritten against the original question and sample output. Sums every matching publication-year price, performs case-insensitive name search, returns the Newspaper object/null, uses private fields and line-based input, removes Scanner/JavaCompat, and corrects the sample output labels. Detailed guide and six regression scenarios added; awaiting .NET 8 build and execution verification.
-- [ ] IPA34
+- [ ] **IPA34 — Player Details**: rewritten against the original question and Java source. Filters all players by case-insensitive country and strict runs-scored threshold, returns the matching Player3 array/null, sorts names in stable case-insensitive dictionary order, uses private fields and line-based input, and removes Scanner/JavaCompat. Detailed guide and seven regression scenarios added; awaiting .NET 8 build and execution verification.
 - [ ] IPA35
 - [ ] IPA36
 - [ ] IPA37
