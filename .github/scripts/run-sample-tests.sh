@@ -2009,7 +2009,7 @@ maruti
 INPUT
 
 # IPA21 - Fruits
-run_input_sample "IPA21 sample" "IPA21/IPA21.cs" $'888' <<'INPUT'
+run_input_sample "IPA21 original sample maximum price among rating-qualified fruits" "IPA21/IPA21.cs" $'888' <<'INPUT'
 555
 Apple
 200
@@ -2026,6 +2026,66 @@ Banana
 Avocado
 250
 4
+3
+INPUT
+
+run_input_sample "IPA21 no fruit has rating strictly above threshold" "IPA21/IPA21.cs" $'No such Fruit' <<'INPUT'
+555
+Apple
+200
+3
+777
+Orange
+150
+2
+333
+Banana
+100
+3
+888
+Avocado
+250
+1
+3
+INPUT
+
+run_input_sample "IPA21 maximum price chosen only among qualifying ratings" "IPA21/IPA21.cs" $'777' <<'INPUT'
+555
+Apple
+900
+3
+777
+Orange
+150
+4
+333
+Banana
+800
+2
+888
+Avocado
+250
+3
+3
+INPUT
+
+run_input_sample "IPA21 negative prices still select highest qualifying price" "IPA21/IPA21.cs" $'333' <<'INPUT'
+111
+Apple
+-900
+5
+222
+Orange
+-700
+2
+333
+Banana
+-100
+4
+444
+Avocado
+-300
+3
 3
 INPUT
 
