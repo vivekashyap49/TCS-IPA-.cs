@@ -2727,7 +2727,7 @@ mumbai
 INPUT
 
 # IPA28 - Team
-run_input_sample "IPA28 sample" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+run_input_sample "IPA28 original sample first matching team" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
 3
 1
 Arijit
@@ -2741,6 +2741,78 @@ China
 Donal
 England
 32
+35
+China
+INPUT
+
+run_input_sample "IPA28 no team matches country and run" "IPA28/IPA28.cs" 'No team is found from the given country and run' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+50
+China
+INPUT
+
+run_input_sample "IPA28 country comparison is case-insensitive" "IPA28/IPA28.cs" $'2\nDoremon\nChina\n40' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+40
+3
+Donal
+England
+32
+35
+cHiNa
+INPUT
+
+run_input_sample "IPA28 run threshold is strictly greater than" "IPA28/IPA28.cs" 'No team is found from the given country and run' <<'INPUT'
+3
+1
+Arijit
+India
+43
+2
+Doremon
+China
+35
+3
+Donal
+China
+30
+35
+China
+INPUT
+
+run_input_sample "IPA28 returns first qualifying team in input order" "IPA28/IPA28.cs" $'2\nFirstChina\nChina\n50' <<'INPUT'
+3
+1
+FirstChina
+China
+50
+2
+SecondChina
+China
+90
+3
+IndiaTeam
+India
+100
 35
 China
 INPUT
