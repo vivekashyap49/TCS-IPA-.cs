@@ -1,0 +1,82 @@
+# C# Solution Quality Rewrite Tracker
+
+**Question source:** [Arijit-SE/Java-Solutions-TCS-IPA-Questions](https://github.com/Arijit-SE/Java-Solutions-TCS-IPA-Questions)  
+**Target repository:** [vivekashyap49/TCS-IPA-.cs](https://github.com/vivekashyap49/TCS-IPA-.cs)
+
+This tracker records the quality rewrite, not merely whether a Java file has a C# counterpart. A folder is marked complete only after its solution has been reviewed against the source question, rewritten in C#, documented, and verified.
+
+## Quality standard for each IPA
+
+- Read the original question and sample cases from the source repository.
+- Rebuild the solution in clear, idiomatic C#; do not mechanically translate Java syntax.
+- Preserve the question's required method behaviour and exact output messages.
+- Add a `SOLUTION.md` with problem summary, approach, dry run, complexity, C# concepts, and edge cases.
+- Test original samples and meaningful edge cases.
+- Compile the repository with .NET 8 and run the regression suite before marking the batch verified.
+
+## IPA folder progress
+
+- [x] **IPA01 — Course Program**: rewritten and documented. Verified by .NET 8 build and 78 passing repository regression scenarios (0 failures) in [GitHub Actions run #51964721423](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51964721423).
+- [ ] IPA02
+- [ ] IPA03
+- [ ] IPA04
+- [ ] IPA05
+- [ ] IPA06
+- [ ] IPA07
+- [ ] IPA08
+- [ ] IPA09
+- [ ] IPA10
+- [ ] IPA11
+- [ ] IPA12
+- [ ] IPA13
+- [ ] IPA14
+- [ ] IPA15
+- [ ] IPA16
+- [ ] IPA17 (main and alternate solution)
+- [ ] IPA18
+- [ ] IPA19
+- [ ] IPA20
+- [ ] IPA21
+- [ ] IPA22
+- [ ] IPA23
+- [ ] IPA24
+- [ ] IPA25
+- [ ] IPA26
+- [ ] IPA27
+- [ ] IPA28
+- [ ] IPA29
+- [ ] IPA30
+- [ ] IPA31
+- [ ] IPA32
+- [ ] IPA33
+- [ ] IPA34
+- [ ] IPA35
+- [ ] IPA36
+- [ ] IPA37
+- [ ] IPA38
+- [ ] IPA39
+- [ ] IPA40
+- [ ] IPA41
+- [ ] IPA42
+- [ ] IPA43
+- [ ] IPA44
+- [ ] IPA45
+- [ ] IPA46
+- [ ] IPA48
+- [ ] IPA49
+- [ ] IPA50
+- [ ] IPA51
+- [ ] IPA52
+- [ ] IPA53
+- [ ] IPA54
+- [ ] IPA55
+
+**IPA47:** not present in the question-source repository; it will not be invented.
+
+## Standalone practice programs
+
+- [ ] Review and rewrite all 71 standalone practice programs under `Practice/`, using the matching source-repository files as the only question/behaviour reference.
+
+## Verification baseline
+
+The existing repository-wide suite currently has 78 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
