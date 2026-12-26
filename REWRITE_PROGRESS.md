@@ -16,12 +16,11 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## IPA folder progress
 
-- [x] **IPA01 — Course Program**: rewritten and documented. Verified by the current .NET 8 build and 80 passing repository regression scenarios (0 failures) in [GitHub Actions run #51965143528](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965143528).
-- [x] **IPA02 — Footwear**: rewritten and documented. Corrected the first-match bug; the second-highest matching object is found in one pass. Verified by the same 80-scenario CI run.
-- [x] **IPA03 — Student**: rewritten and documented. Added a one-pass second-highest non-day-scholar search; clarified the contradictory null condition in the source statement. Verified by 83 passing repository regression scenarios (0 failures) in [GitHub Actions run #51965523344](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965523344).
-- [ ] IPA03
-- [x] **IPA04 — College**: rewritten and documented. Verified maximum-pincode selection, first-match tie behaviour, case-insensitive address search and empty-array handling in the 86-scenario CI run [#51965890420](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965890420).
-- [ ] IPA05
+- [x] **IPA01 — Course Program**: rewritten and documented. Included in the successful .NET 8 build and 89-scenario regression run [#51967443539](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51967443539).
+- [x] **IPA02 — Footwear**: rewritten and documented. Corrected the first-match bug; the second-highest matching object is found in one pass. Included in the same 89-scenario passing run.
+- [x] **IPA03 — Student**: rewritten and documented. Added a one-pass second-highest non-day-scholar search; clarified the contradictory null condition in the source statement. Included in the same 89-scenario passing run.
+- [x] **IPA04 — College**: rewritten and documented. Verified maximum-pincode selection, first-match tie behaviour, case-insensitive address search and empty-array handling. Included in the same 89-scenario passing run.
+- [x] **IPA05 — Motel**: rewritten and documented. Sums rooms from all qualifying motels; tested case-insensitive matching, the strict greater-than-five rule and no-match behaviour. Included in the same 89-scenario passing run.
 - [ ] IPA06
 - [ ] IPA07
 - [ ] IPA08
@@ -71,7 +70,6 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] IPA53
 - [ ] IPA54
 - [ ] IPA55
-
 **IPA47:** not present in the question-source repository; it will not be invented.
 
 ## Standalone practice programs
@@ -80,4 +78,4 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 
 ## Verification baseline
 
-The existing repository-wide suite currently has 86 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
+The existing repository-wide suite currently has 89 passing scenarios across the 54 available IPA folders and the alternate IPA17 solution. This is a useful regression baseline, but it does **not** mean all remaining solutions have been quality-rewritten. As each folder is rewritten, its own samples and edge cases must be checked and the regression suite kept green.
