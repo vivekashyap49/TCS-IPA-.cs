@@ -44,3 +44,15 @@ Targeted fixes were also made for identified issues, including:
 - IPA35's original question has an inconsistent sample: its sample input requests removal of car ID 1003, but the printed sample output still includes that car. The C# solution and regression test follow the stated requirement (remove the requested ID and renumber the remaining cars).
 - IPA50's timestamp is generated at runtime, so the regression test checks transaction details and balance changes rather than expecting the fixed historical timestamp printed in the question.
 - The temporary CI-validation pull request #1 was closed after the workflow was moved to and verified on `main`.
+
+
+## Quality rewrite — started 26 December 2026
+
+The existing Java-to-C# translations are being reviewed and rewritten incrementally rather than accepted as line-by-line ports.
+
+- **IPA01:** rewritten in idiomatic C#; detailed guide added at `IPA01/SOLUTION.md`.
+- **IPA01 verification:** complete .NET 8 repository build passed with 0 warnings and 0 errors; 78 regression scenarios passed with 0 failures in GitHub Actions run [#51964721423](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51964721423).
+- **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
+- Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
+
+The source Java repository is used only as the question and behaviour reference. Its files are not modified.
