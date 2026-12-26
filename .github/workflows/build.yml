@@ -16,4 +16,4 @@ jobs:
       - name: Build all converted C# source files
         run: dotnet build TCS-IPA-CSharp.csproj --configuration Release
       - name: Run sample regression tests
-        run: bash .github/scripts/run-sample-tests.sh
+        run: python3 .github/scripts/run-corrected-regressions.py
