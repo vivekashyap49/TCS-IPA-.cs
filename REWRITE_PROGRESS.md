@@ -44,7 +44,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA26 — Player Average Runs**: rewritten with floating-point average (fixes integer-division bug), target-inclusive filtering, zero-match protection, and grade boundaries for fractional averages. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA27 — SIM Match and Sort**: rewritten with case-insensitive circle matching, strict search-rate comparison, descending balance sort, stable ordering for ties, and null on no matches. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA28 — Team**: rewritten with dynamic team count, case-insensitive country match, strict runs threshold, first-qualifying-object return, exact output and no-match message. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
-- [ ] IPA29
+- [ ] **IPA29 — Calculate Interest**: rewritten without Java Scanner/compatibility helpers, with private Account fields, invariant numeric parsing and exact three-decimal output. Documented the source-question ambiguity: the original Java formula ignores balance and is intentionally preserved. Four regression scenarios added; awaiting .NET 8 compile and execution verification.
 - [ ] IPA30
 - [ ] IPA31
 - [ ] IPA32
