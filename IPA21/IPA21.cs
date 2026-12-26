@@ -1,112 +1,115 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA21_IPA21
+
+namespace IPA21
 {
+    public class Solution
+    {
+        private const int FruitCount = 4;
 
-public class IPA21
-{
-	public static void Main(string[] args)
-	{
-		Scanner sc = new Scanner();
-		Fruits[] ft = new Fruits[4];
-		for(int i=0; i<4; i++)
-		{
-			int a = sc.nextInt();sc.nextLine();
-			string b = sc.nextLine();
-			int c = sc.nextInt();sc.nextLine();
-			int d = sc.nextInt();sc.nextLine();
-	
-			ft[i] = new Fruits(a,b,c,d);
-		}
-		int rate = sc.nextInt();sc.nextLine();
-		int ans = findMaximumPriceByRating(ft,rate);
-		if(ans!=0)
-		{
-			Console.WriteLine(ans);
-		}
-		else
-		{
-			Console.WriteLine("No such Fruit");
-		}
-	}
-	public static int findMaximumPriceByRating(Fruits[] ft, int r)
-	{
-		int max = 0;
-		for(int i=0; i<ft.Length; i++)
-		{
-			if(ft[i].getRating()>r)
-			{
-				if(ft[i].getPrice()>max)
-				{
-					max = ft[i].getPrice();
-				}
-			}
-		}
-		for(int i=0; i<ft.Length; i++)
-		{
-			if(ft[i].getPrice()==max)
-			{
-				return ft[i].getId();
-			}
-		}
-		return 0;
-	}
-}
+        public static void Main(string[] args)
+        {
+            Fruits[] fruits = new Fruits[FruitCount];
 
-public class Fruits
-{
-	private int id;
-	private string name;
-	private int price;
-	private int rating;
+            for (int i = 0; i < fruits.Length; i++)
+            {
+                int id = ReadInt();
+                string name = ReadRequiredLine();
+                int price = ReadInt();
+                int rating = ReadInt();
 
-	public Fruits(int id, string name, int price, int rating)
-	{
-		this.id = id;
-		this.name = name;
-		this.price = price;
-		this.rating = rating;
-	}
-	
-	public int getId()
-	{
-		return id;
-	}
-	public void setId(int id)
-	{
-		this.id = id;
-	}
-	public string getName()
-	{
-		return name;
-	}
-	public void setName(string name)
-	{
-		this.name = name;
-	}
-	public int getPrice()
-	{
-		return price;
-	}
-	public void setPrice(int price)
-	{
-		this.price = price;
-	}
-	public int getRating()
-	{
-		return rating;
-	}
-	public void setRating(int rating)
-	{
-		this.rating = rating;
-	}
-}
+                fruits[i] = new Fruits(id, name, price, rating);
+            }
 
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
+            int minimumRating = ReadInt();
 
+            Fruits maximumPricedFruit =
+                findMaximumPriceByRating(fruits, minimumRating);
+
+            if (maximumPricedFruit == null)
+            {
+                Console.WriteLine("No such Fruit");
+            }
+            else
+            {
+                Console.WriteLine(maximumPricedFruit.getId());
+            }
+        }
+
+        // Returns the complete Fruits object with the highest price
+        // among fruits whose rating is strictly greater than the given rating.
+        public static Fruits findMaximumPriceByRating(Fruits[] fruits, int rating)
+        {
+            if (fruits == null)
+            {
+                return null;
+            }
+
+            Fruits maximumPricedFruit = null;
+
+            foreach (Fruits fruit in fruits)
+            {
+                if (fruit == null || fruit.getRating() <= rating)
+                {
+                    continue;
+                }
+
+                if (maximumPricedFruit == null ||
+                    fruit.getPrice() > maximumPricedFruit.getPrice())
+                {
+                    maximumPricedFruit = fruit;
+                }
+            }
+
+            return maximumPricedFruit;
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value.Trim();
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+    }
+
+    public class Fruits
+    {
+        private int id;
+        private string name;
+        private int price;
+        private int rating;
+
+        public Fruits(int id, string name, int price, int rating)
+        {
+            this.id = id;
+            this.name = name;
+            this.price = price;
+            this.rating = rating;
+        }
+
+        public int getId() { return id; }
+        public void setId(int value) { id = value; }
+
+        public string getName() { return name; }
+        public void setName(string value) { name = value; }
+
+        public int getPrice() { return price; }
+        public void setPrice(int value) { price = value; }
+
+        public int getRating() { return rating; }
+        public void setRating(int value) { rating = value; }
+    }
 }
