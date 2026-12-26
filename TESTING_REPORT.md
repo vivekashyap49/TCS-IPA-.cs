@@ -2,12 +2,12 @@
 
 ## Result
 
-- GitHub Actions run: [#51975280088 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975280088)
+- GitHub Actions run: [#51975919596 — successful](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975919596)
 - Runtime: .NET 8
 - Full project build: **Passed**
 - Build warnings: **0**
 - Build errors: **0**
-- Regression scenarios: **121 passed, 0 failed**
+- Regression scenarios: **126 passed, 0 failed**
 
 ## Coverage
 
@@ -28,6 +28,7 @@
 - Four additional IPA12 regression cases verify case-insensitive disease matching, ascending price sorting, the exact no-match message, one matching medicine, and retention of duplicate prices.
 - Five additional IPA13 regression cases verify case-insensitive environment and brand matching, the exact 80% grade threshold, a below-threshold fractional percentage, missing environment and brand results, first-match behaviour for duplicate brands, and safe handling of zero tests conducted.
 - Five additional IPA14 regression cases verify case-insensitive genre matching, the strict 80,000,000 budget threshold (including the exact boundary and one unit above it), empty output when no genre matches, and preservation of matching movies' input order while excluding other genres.
+- Five additional IPA15 regression cases verify case-insensitive brand aggregation, the inclusive 50,000 OS-price threshold, rejection below the threshold, no matching brand, no matching OS, and successful object-to-phone-ID output.
 - IPA47 is not included because it does not exist in the original Java repository.
 - The 71 standalone Practice programs are compiled as part of the project but are not all covered by individual functional regression tests.
 

@@ -20,7 +20,7 @@ The Java files were translated into C# and grouped in matching IPA folders or th
 Targeted fixes were also made for identified issues, including:
 - IPA8: sum all rooms for the month and return the second-highest-bill Hotel object.
 - IPA23: return the matching Institution object and assign its calculated grade before printing.
-- IPA10, IPA11, IPA12, IPA13 and IPA14: align method return types and object handling with the question requirements.
+- IPA10, IPA11, IPA12, IPA13, IPA14 and IPA15: align method return types and object handling with the question requirements.
 - IPA41: share the input reader across withdrawal/deposit operations and update balances.
 - IPA50: replace Java timestamp/exception APIs with C# equivalents.
 - IPA52: correct the second-highest-salary boundary logic and department output.
@@ -65,7 +65,8 @@ The existing Java-to-C# translations are being reviewed and rewritten incrementa
 - **IPA12:** rewritten in idiomatic C#; detailed guide added at `IPA12/SOLUTION.md`. Collects all prices for a case-insensitive disease match, sorts them in ascending order, retains duplicate prices, and returns null when no medicine matches.
 - **IPA13:** rewritten in idiomatic C#; detailed guide added at `IPA13/SOLUTION.md`. Sums passed tests for a case-insensitive environment match and assigns `A1`/`B2` to the first matching brand. The guide documents the discrepancy between the question's singular-object return type and the Java source's array return type.
 - **IPA14:** rewritten in idiomatic C#; detailed guide added at `IPA14/SOLUTION.md`. Returns all movies matching the requested genre case-insensitively, preserves input order, and classifies each movie using the strict greater-than-80,000,000 budget threshold. The guide documents the discrepancy between the question's `Movie[]` return type and the Java source's `String[]` return type.
-- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 121 regression scenarios passed with 0 failures in GitHub Actions run [#51975280088](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975280088).
+- **IPA15:** rewritten in idiomatic C#; detailed guide added at `IPA15/SOLUTION.md`. Sums every case-insensitive brand match and returns a `Phone` object only when the requested OS matches case-insensitively and price is at least 50,000. The guide documents both discrepancies in the Java implementation: returning an integer instead of the required object, and the differing no-brand message.
+- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 126 regression scenarios passed with 0 failures in GitHub Actions run [#51975919596](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51975919596).
 - **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 
