@@ -5,51 +5,165 @@ namespace IPA8
 {
     public class Solution
     {
+        private const int HotelCount = 4;
+
         public static void Main(string[] args)
         {
-            Hotel[] hotels = new Hotel[4];
+            Hotel[] hotels = new Hotel[HotelCount];
+
             for (int i = 0; i < hotels.Length; i++)
             {
-                int id = int.Parse(Console.ReadLine());
-                string name = Console.ReadLine();
-                string date = Console.ReadLine();
-                int rooms = int.Parse(Console.ReadLine());
-                string wifi = Console.ReadLine();
-                double bill = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
-                hotels[i] = new Hotel(id, name, date, rooms, wifi, bill);
+                int hotelId = ReadInt();
+                string hotelName = ReadRequiredLine();
+                string dateOfBooking = ReadRequiredLine();
+                int noOfRoomsBooked = ReadInt();
+                string wifiFacility = ReadRequiredLine();
+                double totalBill = ReadDouble();
+
+                hotels[i] = new Hotel(
+                    hotelId,
+                    hotelName,
+                    dateOfBooking,
+                    noOfRoomsBooked,
+                    wifiFacility,
+                    totalBill);
             }
 
-            string month = Console.ReadLine();
-            string wifiOption = Console.ReadLine();
+            string month = ReadRequiredLine();
+            string wifiOption = ReadRequiredLine();
 
             int roomsBooked = noOfRoomsBookedInGivenMonth(hotels, month);
-            Console.WriteLine(roomsBooked > 0 ? roomsBooked.ToString() : "No rooms booked in the given month");
 
-            Hotel result = searchHotelByWifiOption(hotels, wifiOption);
-            if (result != null)
-                Console.WriteLine(result.HotelId);
+            if (roomsBooked > 0)
+            {
+                Console.WriteLine(roomsBooked);
+            }
             else
+            {
+                Console.WriteLine("No rooms booked in the given month");
+            }
+
+            Hotel secondHighestBillHotel = searchHotelByWifiOption(hotels, wifiOption);
+
+            if (secondHighestBillHotel != null)
+            {
+                Console.WriteLine(secondHighestBillHotel.HotelId);
+            }
+            else
+            {
                 Console.WriteLine("No such option available");
+            }
         }
 
+        /// <summary>
+        /// Returns the total rooms booked in the requested month.
+        /// The month is compared with the month token in dd-mon-yyyy.
+        /// </summary>
         public static int noOfRoomsBookedInGivenMonth(Hotel[] hotels, string month)
         {
-            int total = 0;
+            if (hotels == null || string.IsNullOrWhiteSpace(month))
+            {
+                return 0;
+            }
+
+            int totalRooms = 0;
+
             foreach (Hotel hotel in hotels)
             {
-                if (hotel.DateOfBooking.IndexOf(month, StringComparison.OrdinalIgnoreCase) >= 0)
-                    total += hotel.NoOfRoomsBooked;
+                if (hotel == null || !IsBookingInMonth(hotel.DateOfBooking, month))
+                {
+                    continue;
+                }
+
+                totalRooms += hotel.NoOfRoomsBooked;
             }
-            return total;
+
+            return totalRooms;
         }
 
-        public static Hotel searchHotelByWifiOption(Hotel[] hotels, string wifi)
+        /// <summary>
+        /// Returns the Hotel with the second-highest total bill among
+        /// hotels whose Wi-Fi option matches the requested option.
+        /// Returns null when fewer than two hotels match.
+        /// </summary>
+        public static Hotel searchHotelByWifiOption(Hotel[] hotels, string wifiOption)
         {
-            Hotel[] matching = Array.FindAll(hotels, h =>
-                string.Equals(h.WifiFacility, wifi, StringComparison.OrdinalIgnoreCase));
+            if (hotels == null || string.IsNullOrWhiteSpace(wifiOption))
+            {
+                return null;
+            }
 
-            Array.Sort(matching, (a, b) => b.TotalBill.CompareTo(a.TotalBill));
-            return matching.Length >= 2 ? matching[1] : null;
+            Hotel highestBillHotel = null;
+            Hotel secondHighestBillHotel = null;
+
+            foreach (Hotel hotel in hotels)
+            {
+                if (hotel == null ||
+                    !string.Equals(
+                        hotel.WifiFacility?.Trim(),
+                        wifiOption.Trim(),
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (highestBillHotel == null || hotel.TotalBill > highestBillHotel.TotalBill)
+                {
+                    secondHighestBillHotel = highestBillHotel;
+                    highestBillHotel = hotel;
+                }
+                else if (secondHighestBillHotel == null ||
+                         hotel.TotalBill > secondHighestBillHotel.TotalBill)
+                {
+                    secondHighestBillHotel = hotel;
+                }
+            }
+
+            return secondHighestBillHotel;
+        }
+
+        private static bool IsBookingInMonth(string dateOfBooking, string month)
+        {
+            if (string.IsNullOrWhiteSpace(dateOfBooking))
+            {
+                return false;
+            }
+
+            string[] dateParts = dateOfBooking.Split('-');
+
+            return dateParts.Length == 3 &&
+                   string.Equals(
+                       dateParts[1].Trim(),
+                       month.Trim(),
+                       StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string line = Console.ReadLine();
+
+            if (line == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return line.Trim();
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static double ReadDouble()
+        {
+            return double.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Float | NumberStyles.AllowThousands,
+                CultureInfo.InvariantCulture);
         }
     }
 
@@ -62,8 +176,13 @@ namespace IPA8
         private string wifiFacility;
         private double totalBill;
 
-        public Hotel(int hotelId, string hotelName, string dateOfBooking,
-            int noOfRoomsBooked, string wifiFacility, double totalBill)
+        public Hotel(
+            int hotelId,
+            string hotelName,
+            string dateOfBooking,
+            int noOfRoomsBooked,
+            string wifiFacility,
+            double totalBill)
         {
             this.hotelId = hotelId;
             this.hotelName = hotelName;
@@ -73,11 +192,40 @@ namespace IPA8
             this.totalBill = totalBill;
         }
 
-        public int HotelId { get { return hotelId; } set { hotelId = value; } }
-        public string HotelName { get { return hotelName; } set { hotelName = value; } }
-        public string DateOfBooking { get { return dateOfBooking; } set { dateOfBooking = value; } }
-        public int NoOfRoomsBooked { get { return noOfRoomsBooked; } set { noOfRoomsBooked = value; } }
-        public string WifiFacility { get { return wifiFacility; } set { wifiFacility = value; } }
-        public double TotalBill { get { return totalBill; } set { totalBill = value; } }
+        public int HotelId
+        {
+            get { return hotelId; }
+            set { hotelId = value; }
+        }
+
+        public string HotelName
+        {
+            get { return hotelName; }
+            set { hotelName = value; }
+        }
+
+        public string DateOfBooking
+        {
+            get { return dateOfBooking; }
+            set { dateOfBooking = value; }
+        }
+
+        public int NoOfRoomsBooked
+        {
+            get { return noOfRoomsBooked; }
+            set { noOfRoomsBooked = value; }
+        }
+
+        public string WifiFacility
+        {
+            get { return wifiFacility; }
+            set { wifiFacility = value; }
+        }
+
+        public double TotalBill
+        {
+            get { return totalBill; }
+            set { totalBill = value; }
+        }
     }
 }
