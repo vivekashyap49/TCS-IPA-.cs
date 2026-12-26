@@ -1057,6 +1057,87 @@ flu
 fever
 INPUT
 
+# IPA12 - Medicine prices
+run_input_sample "IPA12 case-insensitive disease matching and ascending sort" "IPA12/IPA12.cs" $'100\n200\n300' <<'INPUT'
+A
+B1
+Fever
+300
+B
+B2
+flu
+100
+C
+B3
+FEVER
+100
+D
+B4
+fever
+200
+fEvEr
+INPUT
+
+run_input_sample "IPA12 no matching disease" "IPA12/IPA12.cs" 'No medicine found' <<'INPUT'
+A
+B1
+fever
+100
+B
+B2
+bodypain
+150
+C
+B3
+flu
+200
+D
+B4
+cold
+250
+migraine
+INPUT
+
+run_input_sample "IPA12 exactly one matching medicine" "IPA12/IPA12.cs" '450' <<'INPUT'
+A
+B1
+fever
+450
+B
+B2
+bodypain
+150
+C
+B3
+flu
+200
+D
+B4
+cold
+250
+FEVER
+INPUT
+
+run_input_sample "IPA12 duplicate prices are retained after sorting" "IPA12/IPA12.cs" $'100\n100\n200' <<'INPUT'
+A
+B1
+flu
+200
+B
+B2
+flu
+100
+C
+B3
+flu
+100
+D
+B4
+fever
+50
+FLU
+INPUT
+
 # IPA13 - Autonomous car
 run_input_sample "IPA13 sample" "IPA13/IPA13.cs" $'1900\nMercedez::B2' <<'INPUT'
 100
