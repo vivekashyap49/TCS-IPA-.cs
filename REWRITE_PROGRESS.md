@@ -40,7 +40,7 @@ This tracker records the quality rewrite, not merely whether a Java file has a C
 - [ ] **IPA22 — Associates**: rewritten using a one-pass List-based filter; case-insensitive technology matching, experience divisible by five, original order preserved, null on no matches; detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA23 — Institution**: rewritten to return one Institution object per the written contract, calculate and assign grade in the method, sum all clearance counts by case-insensitive location, and use floating-point rating arithmetic. Detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] **IPA24 — Inventory**: rewritten with one-pass List filtering, inclusive threshold limit, correct status boundaries and correction of Java's `Critical Falling` typo to the question's `Critical Filling`. Detailed guide and four regression scenarios added. Awaiting .NET 8 compile and execution verification.
-- [ ] IPA25
+- [ ] **IPA25 — Cinema**: rewritten to return the required Cinema object/null, calculate average across all matching directors with case-insensitive matching, enforce exact rating/budget/factor conditions, and guard rating zero. Detailed guide and five regression scenarios added. Awaiting .NET 8 compile and execution verification.
 - [ ] IPA26
 - [ ] IPA27
 - [ ] IPA28
