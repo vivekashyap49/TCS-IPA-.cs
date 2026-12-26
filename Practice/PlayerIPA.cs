@@ -26,11 +26,14 @@ namespace Practice_PlayerIPA
             string requestedPlayerType = ReadRequiredLine();
             string requestedMatchType = ReadRequiredLine();
 
-            int? lowestRuns = LowestRuns(players, requestedPlayerType);
+            bool hasMatchingPlayer = TryGetLowestRuns(
+                players,
+                requestedPlayerType,
+                out int lowestRuns);
 
-            if (lowestRuns.HasValue)
+            if (hasMatchingPlayer)
             {
-                Console.WriteLine(lowestRuns.Value);
+                Console.WriteLine(lowestRuns);
             }
             else
             {
@@ -51,26 +54,49 @@ namespace Practice_PlayerIPA
             }
         }
 
-        public static int? LowestRuns(Player[] players, string playerType)
+        // Preserve the original Java method signature: return 0 when no
+        // matching player exists. Main uses TryGetLowestRuns so a genuine
+        // zero-run player is not confused with the no-match case.
+        public static int LowestRuns(Player[] players, string playerType)
         {
+            return TryGetLowestRuns(players, playerType, out int lowestRuns)
+                ? lowestRuns
+                : 0;
+        }
+
+        public static bool TryGetLowestRuns(
+            Player[] players,
+            string playerType,
+            out int lowestRuns)
+        {
+            lowestRuns = 0;
+
             if (players == null || playerType == null)
             {
-                return null;
+                return false;
             }
 
-            int[] matchingRuns = players
-                .Where(player =>
-                    player != null &&
-                    string.Equals(
-                        player.getPlayerType(),
+            bool found = false;
+
+            foreach (Player player in players)
+            {
+                if (player == null ||
+                    !string.Equals(
+                        player.getPType(),
                         playerType,
                         StringComparison.OrdinalIgnoreCase))
-                .Select(player => player.getRuns())
-                .ToArray();
+                {
+                    continue;
+                }
 
-            return matchingRuns.Length == 0
-                ? (int?)null
-                : matchingRuns.Min();
+                if (!found || player.getRuns() < lowestRuns)
+                {
+                    lowestRuns = player.getRuns();
+                    found = true;
+                }
+            }
+
+            return found;
         }
 
         public static int[] AssId(Player[] players, string matchType)
@@ -84,7 +110,7 @@ namespace Practice_PlayerIPA
                 .Where(player =>
                     player != null &&
                     string.Equals(
-                        player.getMatchType(),
+                        player.getMType(),
                         matchType,
                         StringComparison.OrdinalIgnoreCase))
                 .Select(player => player.getId())
@@ -140,10 +166,19 @@ namespace Practice_PlayerIPA
         public int getRuns() { return runs; }
         public void setRuns(int value) { runs = value; }
 
-        public string getPlayerType() { return playerType; }
-        public void setPlayerType(string value) { playerType = value; }
+        // Keep the Java source API names for compatibility with translated
+        // callers and assessment harnesses.
+        public string getPType() { return playerType; }
+        public void setPType(string value) { playerType = value; }
 
-        public string getMatchType() { return matchType; }
-        public void setMatchType(string value) { matchType = value; }
+        public string getMType() { return matchType; }
+        public void setMType(string value) { matchType = value; }
+
+        // Descriptive aliases retained for existing C# callers.
+        public string getPlayerType() { return getPType(); }
+        public void setPlayerType(string value) { setPType(value); }
+
+        public string getMatchType() { return getMType(); }
+        public void setMatchType(string value) { setMType(value); }
     }
 }
