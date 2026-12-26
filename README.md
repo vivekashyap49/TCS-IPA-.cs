@@ -43,7 +43,7 @@ This repository contains C# conversions of the Java source files from [Arijit-SE
 | 26 | [C# solution](IPA26/IPA26.cs) · [Detailed explanation](IPA26/SOLUTION.md) | [Question reference](IPA26/IPA26.txt) |
 | 27 | [C# solution](IPA27/IPA27.cs) · [Detailed explanation](IPA27/SOLUTION.md) | [Question reference](IPA27/IPA27.txt) |
 | 28 | [C# solution](IPA28/IPA28.cs) · [Detailed explanation](IPA28/SOLUTION.md) | [Question reference](IPA28/IPA28.txt) |
-| 29 | [C# solution](IPA29/Calculate_Interest.cs) | [Question reference](IPA29/Question_Calculate_Interest.txt) |
+| 29 | [C# solution](IPA29/Calculate_Interest.cs) · [Detailed explanation](IPA29/SOLUTION.md) | [Question reference](IPA29/Question_Calculate_Interest.txt) |
 | 30 | [C# solution](IPA30/DocsWithOddPagesByAssId.cs) | [Question reference](IPA30/DocsWithOddPages.txt) |
 | 31 | [C# solution](IPA31/Music_IPA.cs) | [Question reference](IPA31/Music_IPA.txt) |
 | 32 | [C# solution](IPA32/MyClass.cs) | [Question reference](IPA32/MyClass.txt) |
