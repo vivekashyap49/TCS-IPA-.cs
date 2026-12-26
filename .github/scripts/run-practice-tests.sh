@@ -213,10 +213,28 @@ run_case "Cruise guest count rejects zero time points" "Practice/practice3.cs" "
 0
 INPUT
 
-run_case "Company handles zero employees without indexing an empty array" "Practice/Company_Employee/Answer.cs" $'Enter company name: Enter number of employees: Enter employee details: \nAverage Salary : 0\nMax Salary : 0\nEnployee with Designation: ' <<'INPUT'
+run_case "Company handles zero employees without indexing an empty array" "Practice/Company_Employee/Answer.cs" $'Enter company name: Enter number of employees: Enter employee details: \nAverage salary: 0.0\nMax salary: 0.0\nEmployees with designation: ' <<'INPUT'
 Acme
 0
 Manager
+INPUT
+
+run_case "Company sample calculates averages and filters designation case-insensitively" "Practice/Company_Employee/Answer.cs" $'Enter company name: Enter number of employees: Enter employee details: \nEmployee 1:\nEnter id: Enter name: Enter designation: Enter salary: Employee 2:\nEnter id: Enter name: Enter designation: Enter salary: Employee 3:\nEnter id: Enter name: Enter designation: Enter salary: Average salary: 4500.0\nMax salary: 5000.0\nEmployees with designation: ID: 102, Name: Jane Doe, Designation: Engineer, Salary: 4000.0\nID: 103, Name: Bob Johnson, Designation: Engineer, Salary: 4500.0' <<'INPUT'
+ABC Company
+3
+101
+John Smith
+Manager
+5000
+102
+Jane Doe
+Engineer
+4000
+103
+Bob Johnson
+Engineer
+4500
+eNgInEeR
 INPUT
 
 run_case "Uppercase word search handles repeated spaces" "Practice/Find_UpperCase.cs" $'The words starts with capital letter: \nThe\nBrown\nFox' <<'INPUT'
@@ -258,6 +276,31 @@ Batsman
 ODI
 Batsman
 ODI
+INPUT
+
+run_case "Player search preserves original no-match message" "Practice/PlayerIPA.cs" $'No such player\nNo Player with given match Type' <<'INPUT'
+1
+A
+10
+Batsman
+Test
+2
+B
+20
+Bowler
+ODI
+3
+C
+30
+Batsman
+Test
+4
+D
+40
+Bowler
+ODI
+Keeper
+T20
 INPUT
 
 run_case "Maximum prime in diagonals excludes one and finds 13" "Practice/MaximumPrimeInDiagMatrix.cs" $'Enter number of row/column :[8, 7, 4]\n[12, 7, 13, 8, 7, 4]\n[7, 13, 7]\nThe maximum prime : 13' <<'INPUT'

@@ -41,7 +41,7 @@ namespace Practice_PlayerIPA
 
             if (ids == null)
             {
-                Console.WriteLine("No player found");
+                Console.WriteLine("No Player with given match Type");
                 return;
             }
 
