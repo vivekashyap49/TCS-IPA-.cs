@@ -3752,7 +3752,7 @@ Bryan Adams
 Michael Larkson
 INPUT
 
-run_input_sample "IPA37 artist matching is case-insensitive and songs sort by duration" "IPA37/IPA37.cs"  <<'INPUT'
+run_input_sample "IPA37 artist matching is case-insensitive and songs sort by duration" "IPA37/IPA37.cs" $'7.0\n5\nFinal Song\n4\nAnother Song' <<'INPUT'
 1
 Long Song
 Justin Timberlake
@@ -3777,7 +3777,7 @@ justin timberlake
 bEyOnCe
 INPUT
 
-run_input_sample "IPA37 first artist missing but second artist has songs" "IPA37/IPA37.cs"  <<'INPUT'
+run_input_sample "IPA37 first artist missing but second artist has songs" "IPA37/IPA37.cs" $'There are no songs with given artist\n2\nSong B\n3\nSong C' <<'INPUT'
 1
 Song A
 Artist A
@@ -3827,7 +3827,7 @@ artist a
 Missing Artist
 INPUT
 
-run_input_sample "IPA37 fractional durations are summed and sorted precisely" "IPA37/IPA37.cs"  <<'INPUT'
+run_input_sample "IPA37 fractional durations are summed and sorted precisely" "IPA37/IPA37.cs" $'6.875\n2\nSong B\n1\nSong A\n3\nSong C' <<'INPUT'
 1
 Song A
 Artist A
