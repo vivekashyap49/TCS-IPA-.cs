@@ -3156,7 +3156,7 @@ Gold
 INPUT
 
 # IPA33 - Newspaper
-run_input_sample "IPA33 sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+run_input_sample "IPA33 original sample 1" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
 134
 Evening Mail
 2018
@@ -3176,7 +3176,8 @@ Times of India
 2017
 Times of India
 INPUT
-run_input_sample "IPA33 no-match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
+
+run_input_sample "IPA33 original sample 2 has no year or name match" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nNo Newspaper found with the given name' <<'INPUT'
 201
 Afternoon Mail
 2019
@@ -3195,6 +3196,90 @@ Times of India
 15
 2017
 Times of America
+INPUT
+
+run_input_sample "IPA33 name search is case-insensitive" "IPA33/NewspaperIPA.cs" $'163\nregNo-219\nname-Times of India\npublicationYear-1988\nprice-15' <<'INPUT'
+134
+Evening Mail
+2018
+79
+178
+Morning Mail
+2017
+65
+176
+Daily News
+2017
+98
+219
+Times of India
+1988
+15
+2017
+tImEs Of InDiA
+INPUT
+
+run_input_sample "IPA33 sums every newspaper with the requested year" "IPA33/NewspaperIPA.cs" $'60\nregNo-3\nname-Paper C\npublicationYear-2020\nprice-30' <<'INPUT'
+1
+Paper A
+2020
+10
+2
+Paper B
+2020
+20
+3
+Paper C
+2020
+30
+4
+Paper D
+2021
+40
+2020
+pApEr c
+INPUT
+
+run_input_sample "IPA33 year does not match but name does" "IPA33/NewspaperIPA.cs" $'No Newspaper found with the mentioned attribute\nregNo-2\nname-Beta News\npublicationYear-2019\nprice-25' <<'INPUT'
+1
+Alpha News
+2018
+10
+2
+Beta News
+2019
+25
+3
+Gamma News
+2018
+15
+4
+Delta News
+2020
+20
+2025
+Beta News
+INPUT
+
+run_input_sample "IPA33 year matches but name does not" "IPA33/NewspaperIPA.cs" $'60\nNo Newspaper found with the given name' <<'INPUT'
+1
+Paper A
+2020
+10
+2
+Paper B
+2020
+20
+3
+Paper C
+2020
+30
+4
+Paper D
+2021
+40
+2020
+Unknown Paper
 INPUT
 
 # IPA34 - Player details
