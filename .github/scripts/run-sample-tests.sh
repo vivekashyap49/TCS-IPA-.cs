@@ -1963,6 +1963,79 @@ CASUAL
 brandx
 INPUT
 
+# IPA03 - focused edge cases for the rewritten C# solution
+run_input_sample "IPA03 no day-scholars but enough non-day-scholars" "IPA03/IPA3.cs" 'There are no such dayscholar students
+1002#B#85.0' <<'INPUT'
+1001
+A
+CSE
+95
+false
+1002
+B
+IT
+85
+false
+1003
+C
+ECE
+70
+false
+1004
+D
+EEE
+60
+false
+INPUT
+
+run_input_sample "IPA03 score threshold is strictly greater than 80" "IPA03/IPA3.cs" '1
+1004#D#70.0' <<'INPUT'
+1001
+A
+IT
+80
+true
+1002
+B
+IT
+81
+true
+1003
+C
+ECE
+90
+false
+1004
+D
+EEE
+70
+false
+INPUT
+
+run_input_sample "IPA03 all students are day-scholars" "IPA03/IPA3.cs" '3
+There are no student from non day scholar' <<'INPUT'
+1001
+A
+IT
+81
+true
+1002
+B
+IT
+85
+true
+1003
+C
+ECE
+80
+true
+1004
+D
+EEE
+90
+true
+INPUT
+
 echo "========================================"
 echo "IPA sample regression summary: $PASS_COUNT passed, $FAIL_COUNT failed"
 if [[ "$FAIL_COUNT" -gt 0 ]]; then
