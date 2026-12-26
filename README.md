@@ -33,7 +33,7 @@ This repository contains C# conversions of the Java source files from [Arijit-SE
 | 16 | [C# solution](IPA16/IPA16.cs) · [Detailed explanation](IPA16/SOLUTION.md) | [Question reference](IPA16/IPA16.txt) |
 | 17 | [C# solution](IPA17/IPA17.cs) + [alternate solution](IPA17/IPA17_AnotherSolution.cs) · [detailed explanation](IPA17/SOLUTION.md) | [Question reference](IPA17/IPA17.txt) |
 | 18 | [C# solution](IPA18/IPA18.cs) · [Detailed explanation](IPA18/SOLUTION.md) | [Question reference](IPA18/IPA18.txt) |
-| 19 | [C# solution](IPA19/IPA19.cs) | [Question reference](IPA19/IPA19.txt) |
+| 19 | [C# solution](IPA19/IPA19.cs) · [Detailed explanation](IPA19/SOLUTION.md) | [Question reference](IPA19/IPA19.txt) |
 | 20 | [C# solution](IPA20/IPA20.cs) | [Question reference](IPA20/IPA20.txt) |
 | 21 | [C# solution](IPA21/IPA21.cs) | [Question reference](IPA21/IPA21.txt) |
 | 22 | [C# solution](IPA22/IPA22.cs) | [Question reference](IPA22/IPA22.txt) |
