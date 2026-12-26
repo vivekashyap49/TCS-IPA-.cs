@@ -1924,7 +1924,7 @@ orchids
 INPUT
 
 # IPA20 - Engine
-run_input_sample "IPA20 sample" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
+run_input_sample "IPA20 original sample average and sorted name matches" "IPA20/IPA20.cs" $'27500\n1000\n1001' <<'INPUT'
 1001
 Maruti
 Diesel
@@ -1943,6 +1943,69 @@ Petrol
 27500
 Petrol
 Maruti
+INPUT
+
+run_input_sample "IPA20 no matching type and no matching name" "IPA20/IPA20.cs" $'There are no engine with given type\nThere are no engine with the given name' <<'INPUT'
+1001
+Maruti
+Diesel
+20000
+1002
+Kia
+Petrol
+17000
+1003
+Hyundai
+Diesel
+24000
+1000
+Honda
+Electric
+27500
+CNG
+Toyota
+INPUT
+
+run_input_sample "IPA20 fractional average and case-insensitive name search" "IPA20/IPA20.cs" $'150.25\n1001\n1002' <<'INPUT'
+1001
+MARUTI
+Diesel
+100.5
+1002
+Maruti
+Diesel
+200.0
+1003
+Kia
+Petrol
+250.0
+1004
+Hyundai
+Electric
+300.0
+dIeSeL
+maruti
+INPUT
+
+run_input_sample "IPA20 search results sorted by ID regardless of input order" "IPA20/IPA20.cs" $'100.5\n1000\n1002\n1003' <<'INPUT'
+1003
+Maruti
+Diesel
+100.0
+1000
+Maruti
+Petrol
+101.0
+1002
+MARUTI
+Diesel
+102.0
+1001
+Kia
+Petrol
+200.0
+Diesel
+maruti
 INPUT
 
 # IPA21 - Fruits
