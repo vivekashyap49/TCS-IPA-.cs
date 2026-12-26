@@ -1,139 +1,156 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA20_IPA20
+
+namespace IPA20
 {
-
-public class IPA20 {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        Engine[] eng = new Engine[4];
-        for (int i = 0; i < eng.Length; i++) {
-            int a = sc.nextInt();sc.nextLine();
-            string b = sc.nextLine();
-            string c = sc.nextLine();
-            double d = sc.nextDouble();sc.nextLine();
-
-            eng[i]=new Engine(a, b, c, d);
-        }
-        string t = sc.nextLine();
-        string n = sc.nextLine();
-        double ans1 = findAvgEnginePriceByType(eng,t);
-        if(ans1!=0)
-        {
-            Console.WriteLine(ans1);
-        }
-        else
-        {
-            Console.WriteLine("There are no engine with given type");
-        }
-
-        Engine[] ans2 = searchEngineByName(eng,n);
-        if(ans2!=null)
-        {
-            for (int i = 0; i < ans2.Length; i++) {
-                Console.WriteLine(ans2[i].getId());
-            }
-        }
-    }
-    public static double findAvgEnginePriceByType(Engine[]e, string t)
+    public class MyClass
     {
-        double sum=0; int count=0;
-        for (int i = 0; i < e.Length; i++) {
-            if(string.Equals(e[i].getType(), t, StringComparison.OrdinalIgnoreCase))
-            {
-                sum+=e[i].getPrice();
-                count++;
-            }
-        }
-        if(count>0)
-        {
-            double avg = sum/count;
-            return avg;
-        }
-        else
-        {
-            return 0;
-        }
-    }
+        private const int EngineCount = 4;
 
-    public static Engine[] searchEngineByName(Engine[]e, string n)
-    {
-        Engine[] arr = new Engine[0];
-        for (int i = 0; i < e.Length; i++) {
-            if(string.Equals(e[i].getName(), n, StringComparison.OrdinalIgnoreCase))
+        public static void Main(string[] args)
+        {
+            Engine[] engines = new Engine[EngineCount];
+
+            for (int i = 0; i < engines.Length; i++)
             {
-                arr = JavaCompat.CopyOf(arr,arr.Length+1);
-                arr[arr.Length-1]=e[i];
+                int id = ReadInt();
+                string name = ReadRequiredLine();
+                string type = ReadRequiredLine();
+                double price = ReadDouble();
+
+                engines[i] = new Engine(id, name, type, price);
+            }
+
+            string requestedType = ReadRequiredLine();
+            string requestedName = ReadRequiredLine();
+
+            double averagePrice =
+                findAvgEnginePriceByType(engines, requestedType);
+
+            if (averagePrice > 0)
+            {
+                Console.WriteLine(averagePrice.ToString("G", CultureInfo.InvariantCulture));
+            }
+            else
+            {
+                Console.WriteLine("There are no engine with given type");
+            }
+
+            Engine[] matchingEngines = searchEngineByName(engines, requestedName);
+
+            if (matchingEngines == null)
+            {
+                Console.WriteLine("There are no engine with the given name");
+                return;
+            }
+
+            foreach (Engine engine in matchingEngines)
+            {
+                Console.WriteLine(engine.EngineId);
             }
         }
-        Engine data;
-        for (int i = 0; i < arr.Length-1; i++) 
+
+        public static double findAvgEnginePriceByType(Engine[] engines, string type)
         {
-            for (int j = i+1; j < arr.Length; j++) 
+            if (engines == null || type == null)
             {
-                if(arr[i].getId()>arr[j].getId())
+                return 0;
+            }
+
+            double totalPrice = 0;
+            int matchingCount = 0;
+
+            foreach (Engine engine in engines)
+            {
+                if (engine != null &&
+                    string.Equals(
+                        engine.EngineType,
+                        type,
+                        StringComparison.OrdinalIgnoreCase))
                 {
-                    data = arr[i];
-                    arr[i] = arr[j];
-                    arr[j] = data;
+                    totalPrice += engine.EnginePrice;
+                    matchingCount++;
                 }
             }
-        }
-        if(arr.Length>0)
-        {
-            return arr;
-        }
-        else
-        {
-            return null;
-        }
-    }
-}
-public class Engine
-{
-    private int id;
-    private string name;
-    private string type;
-    private double price;
-    public Engine(int id, string name, string type, double price) {
-        this.id = id;
-        this.name = name;
-        this.type = type;
-        this.price = price;
-    }
-    public int getId() {
-        return id;
-    }
-    public void setId(int id) {
-        this.id = id;
-    }
-    public string getName() {
-        return name;
-    }
-    public void setName(string name) {
-        this.name = name;
-    }
-    public string getType() {
-        return type;
-    }
-    public void setType(string type) {
-        this.type = type;
-    }
-    public double getPrice() {
-        return price;
-    }
-    public void setPrice(double price) {
-        this.price = price;
-    }
-    
-    
-}
 
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
+            return matchingCount == 0 ? 0 : totalPrice / matchingCount;
+        }
 
+        public static Engine[] searchEngineByName(Engine[] engines, string name)
+        {
+            if (engines == null || name == null)
+            {
+                return null;
+            }
+
+            Engine[] matches = engines
+                .Where(engine =>
+                    engine != null &&
+                    string.Equals(
+                        engine.EngineName,
+                        name,
+                        StringComparison.OrdinalIgnoreCase))
+                .OrderBy(engine => engine.EngineId)
+                .ToArray();
+
+            return matches.Length == 0 ? null : matches;
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value.Trim();
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static double ReadDouble()
+        {
+            return double.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture);
+        }
+    }
+
+    public class Engine
+    {
+        public int EngineId { get; private set; }
+        public string EngineName { get; private set; }
+        public string EngineType { get; private set; }
+        public double EnginePrice { get; private set; }
+
+        public Engine(int engineId, string engineName, string engineType, double enginePrice)
+        {
+            EngineId = engineId;
+            EngineName = engineName;
+            EngineType = engineType;
+            EnginePrice = enginePrice;
+        }
+
+        public int getId() { return EngineId; }
+        public void setId(int value) { EngineId = value; }
+
+        public string getName() { return EngineName; }
+        public void setName(string value) { EngineName = value; }
+
+        public string getType() { return EngineType; }
+        public void setType(string value) { EngineType = value; }
+
+        public double getPrice() { return EnginePrice; }
+        public void setPrice(double value) { EnginePrice = value; }
+    }
 }
