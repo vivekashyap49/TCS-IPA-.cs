@@ -3,28 +3,15 @@ set -euo pipefail
 
 PASS_COUNT=0
 FAIL_COUNT=0
-CACHE_ROOT="$(mktemp -d)"
-trap 'rm -rf "$CACHE_ROOT"' EXIT
 
 run_case() {
     local name="$1"
     local source_file="$2"
     local expected="$3"
-    local temp_dir input_file actual cache_key
+    local temp_dir input_file actual
 
-    # Compile each standalone program once, then reuse its DLL for every
-    # test scenario targeting that program. This keeps the suite practical
-    # without reducing the number of regression scenarios.
-    cache_key="${source_file//\//_}"
-    cache_key="${cache_key//./_}"
-    temp_dir="$CACHE_ROOT/$cache_key"
-    mkdir -p "$temp_dir"
-
-    input_file="$(mktemp "$CACHE_ROOT/input.XXXXXX")"
-    cat > "$input_file"
-
-    if [[ ! -f "$temp_dir/build.ok" && ! -f "$temp_dir/build.failed" ]]; then
-        cat > "$temp_dir/PracticeTest.csproj" <<'EOF'
+    temp_dir="$(mktemp -d)"
+    cat > "$temp_dir/PracticeTest.csproj" <<'EOF'
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -34,25 +21,17 @@ run_case() {
   </PropertyGroup>
 </Project>
 EOF
-        cp "$source_file" "$temp_dir/Program.cs"
+    cp "$source_file" "$temp_dir/Program.cs"
 
-        if grep -q "Practice_Common" "$source_file"; then
-            cp Practice/PracticeInput.cs "$temp_dir/PracticeInput.cs"
-        fi
-
-        if dotnet build "$temp_dir/PracticeTest.csproj" --configuration Release --verbosity quiet > "$temp_dir/build.log" 2>&1; then
-            touch "$temp_dir/build.ok"
-        else
-            touch "$temp_dir/build.failed"
-        fi
+    if grep -q "Practice_Common" "$source_file"; then
+        cp Practice/PracticeInput.cs "$temp_dir/PracticeInput.cs"
     fi
 
-    if [[ -f "$temp_dir/build.failed" ]]; then
-        echo "FAIL: $name (compilation error)"
-        tail -20 "$temp_dir/build.log"
-        FAIL_COUNT=$((FAIL_COUNT + 1))
-    elif ! actual="$(dotnet "$temp_dir/bin/Release/net8.0/PracticeTest.dll" < "$input_file" 2>&1)"; then
-        echo "FAIL: $name (execution error)"
+    input_file="$temp_dir/input.txt"
+    cat > "$input_file"
+
+    if ! actual="$(dotnet run --project "$temp_dir/PracticeTest.csproj" --configuration Release --verbosity quiet < "$input_file" 2>&1)"; then
+        echo "FAIL: $name (execution/compile error)"
         printf '%s\n' "$actual" | tail -20
         FAIL_COUNT=$((FAIL_COUNT + 1))
     elif [[ "$actual" != "$expected" ]]; then
@@ -64,8 +43,9 @@ EOF
         PASS_COUNT=$((PASS_COUNT + 1))
     fi
 
-    rm -f "$input_file"
+    rm -rf "$temp_dir"
 }
+
 run_case "Armstrong three-digit sample" "Practice/Armstrong.cs" "Yes, the number is an Armstrong number." <<'INPUT'
 153
 INPUT
