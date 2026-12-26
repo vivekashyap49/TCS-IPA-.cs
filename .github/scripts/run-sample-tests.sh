@@ -2369,7 +2369,7 @@ run_input_sample "IPA24 no eligible inventory returns no output" "IPA24/IPA24.cs
 INPUT
 
 # IPA25 - Cinema
-run_input_sample "IPA25 sample" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+run_input_sample "IPA25 original sample director average and movie object match" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
 1101
 GVM
 4
@@ -2388,6 +2388,94 @@ GVM
 300
 GVM
 5
+300
+INPUT
+
+run_input_sample "IPA25 no matching director and no movie" "IPA25/IPA25.cs" $'Sorry - The given director has not yet directed any movie\nSorry - No movie is available with the specified rating and budget requirement' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+Unknown
+2
+100
+INPUT
+
+run_input_sample "IPA25 case-insensitive director and exact factor condition" "IPA25/IPA25.cs" $'200\n1401' <<'INPUT'
+1101
+gvm
+4
+100
+1201
+Shankar
+5
+500
+1301
+SHANKAR
+3
+50
+1401
+GvM
+5
+300
+GVM
+5
+300
+INPUT
+
+run_input_sample "IPA25 rating matches but budget factor condition fails" "IPA25/IPA25.cs" $'200\nSorry - No movie is available with the specified rating and budget requirement' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+301
+GVM
+5
+301
+INPUT
+
+run_input_sample "IPA25 zero rating safely returns no movie" "IPA25/IPA25.cs" $'200\nSorry - No movie is available with the specified rating and budget requirement' <<'INPUT'
+1101
+GVM
+4
+100
+1201
+Shankar
+5
+500
+1301
+Shankar
+3
+50
+1401
+GVM
+5
+300
+GVM
+0
 300
 INPUT
 
