@@ -4660,7 +4660,7 @@ IT
 IT
 INPUT
 
-run_input_sample "IPA43 decimal GPA values are formatted consistently" "IPA43/IPA43.cs"  <<'INPUT'
+run_input_sample "IPA43 decimal GPA values are formatted consistently" "IPA43/IPA43.cs" $'3.6\nA\nR1\n3.61\nB\nR2\n3.66\nD\nR4\n3.68' <<'INPUT'
 A
 R1
 18
