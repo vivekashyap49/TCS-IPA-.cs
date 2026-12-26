@@ -2,124 +2,177 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA7_IPA7
+
+namespace IPA07
 {
+    /// <summary>
+    /// Represents a mobile SIM subscription.
+    /// </summary>
+    public sealed class Sim
+    {
+        private int _simId;
+        private string _customerName;
+        private double _balance;
+        private double _ratePerSecond;
+        private string _circle;
 
-public class IPA7 {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        Sim[] s = new Sim[5];
-        for (int i = 0; i < s.Length; i++) {
-            int a = sc.nextInt();sc.nextLine();
-            string b = sc.nextLine();
-            double c = sc.nextDouble();
-            double d = sc.nextDouble();sc.nextLine();
-            string e = sc.nextLine();
-
-            s[i]=new Sim(a,b,c,d,e);
-        }
-        string circle1 = sc.nextLine();
-        string circle2 = sc.nextLine();
-        Sim[] arr = transfer(s,circle1,circle2);
-        if(arr!=null)
+        public int SimId
         {
-            for (int i = arr.Length-1; i >=0; i--) {
-                Console.WriteLine(arr[i].getSimId()+" "+arr[i].getCustomerName()+" "+arr[i].circle+" "+arr[i].getRatePerSecond());
-            }
+            get => _simId;
+            set => _simId = value;
+        }
+
+        public string CustomerName
+        {
+            get => _customerName;
+            set => _customerName = value;
+        }
+
+        public double Balance
+        {
+            get => _balance;
+            set => _balance = value;
+        }
+
+        public double RatePerSecond
+        {
+            get => _ratePerSecond;
+            set => _ratePerSecond = value;
+        }
+
+        public string Circle
+        {
+            get => _circle;
+            set => _circle = value;
+        }
+
+        public Sim(int simId, string customerName, double balance, double ratePerSecond, string circle)
+        {
+            _simId = simId;
+            _customerName = customerName;
+            _balance = balance;
+            _ratePerSecond = ratePerSecond;
+            _circle = circle;
         }
     }
-    public static Sim[] transfer(Sim[]s, string c1, string c2)
+
+    /// <summary>
+    /// Contains the customer-circle transfer operation required by the question.
+    /// </summary>
+    public static class Solution
     {
-        Sim[] details = new Sim[0];
-        for(int i=0; i<s.Length; i++)
+        /// <summary>
+        /// Transfers every SIM in circle1 to circle2 and returns those SIMs
+        /// sorted by rate per second in descending order.
+        /// Returns null when no SIM belongs to circle1.
+        /// </summary>
+        public static Sim[] transferCustomerCircle(Sim[] sims, string circle1, string circle2)
         {
-            if(string.Equals(s[i].getCircle(), c1, StringComparison.OrdinalIgnoreCase))
+            if (sims == null || string.IsNullOrWhiteSpace(circle1))
             {
-                details = JavaCompat.CopyOf(details,details.Length+1);
-                s[i].circle=c2;
-                details[details.Length-1]=s[i];
+                return null;
             }
-        }
-        for (int i = 0; i < details.Length; i++) {
-            for (int j = i+1; j < details.Length; j++) {
-                if(details[i].getRatePerSecond()>details[j].getRatePerSecond())
+
+            List<Sim> transferredSims = new List<Sim>();
+
+            foreach (Sim sim in sims)
+            {
+                if (sim == null)
                 {
-                    Sim k = details[i];
-                    details[i]=details[j];
-                    details[j]=k;
+                    continue;
+                }
+
+                if (string.Equals(sim.Circle, circle1, StringComparison.OrdinalIgnoreCase))
+                {
+                    sim.Circle = circle2;
+                    transferredSims.Add(sim);
                 }
             }
+
+            if (transferredSims.Count == 0)
+            {
+                return null;
+            }
+
+            // OrderByDescending is stable, so equal rates retain input order.
+            return transferredSims
+                .OrderByDescending(sim => sim.RatePerSecond)
+                .ToArray();
         }
-        if(details.Length>0)
+    }
+
+    public static class IPA7
+    {
+        private const int SimCount = 5;
+
+        public static void Main()
         {
-            return details;
+            Sim[] sims = new Sim[SimCount];
+
+            for (int i = 0; i < SimCount; i++)
+            {
+                int simId = ReadInt();
+                string customerName = ReadRequiredLine();
+                double balance = ReadDouble();
+                double ratePerSecond = ReadDouble();
+                string circle = ReadRequiredLine();
+
+                sims[i] = new Sim(simId, customerName, balance, ratePerSecond, circle);
+            }
+
+            string circleToTransfer = ReadRequiredLine();
+            string newCircle = ReadRequiredLine();
+
+            Sim[] transferredSims =
+                Solution.transferCustomerCircle(sims, circleToTransfer, newCircle);
+
+            if (transferredSims == null)
+            {
+                return;
+            }
+
+            foreach (Sim sim in transferredSims)
+            {
+                Console.WriteLine(
+                    sim.SimId.ToString(CultureInfo.InvariantCulture) + " " +
+                    sim.CustomerName + " " +
+                    sim.Circle + " " +
+                    sim.RatePerSecond.ToString("G", CultureInfo.InvariantCulture));
+            }
         }
-        else
+
+        // Compatibility wrapper for the method name used in the source Java file.
+        public static Sim[] transfer(Sim[] sims, string circle1, string circle2)
         {
-            return null;
+            return Solution.transferCustomerCircle(sims, circle1, circle2);
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string line = Console.ReadLine();
+
+            if (line == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return line.Trim();
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static double ReadDouble()
+        {
+            return double.Parse(
+                ReadRequiredLine(),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture);
         }
     }
-}
-public class Sim
-{
-    public int simId;
-    public string customerName, circle;
-    public double balance, ratePerSecond;
-
-    public Sim(int simId, string customerName, double balance, double ratePerSecond, string circle)
-    {
-        this.simId = simId;
-        this.customerName = customerName;
-        this.balance = balance;
-        this.ratePerSecond = ratePerSecond;
-        this.circle = circle;
-    }
-
-    public int getSimId()
-    {
-        return simId;
-    }
-    public void setSimId(int simId)
-    {
-        this.simId = simId;
-    }
-    public string getCustomerName()
-    {
-        return customerName;
-    }
-    public void setCustomerName(string customerName)
-    {
-        this.customerName = customerName;
-    }
-    public double getBalance()
-    {
-        return balance;
-    }
-    public void setBalance(double balance)
-    {
-        this.balance = balance;
-    }
-    public double getRatePerSecond()
-    {
-        return ratePerSecond;
-    }
-    public void setRatePerSecond(double ratePerSecond)
-    {
-        this.ratePerSecond = ratePerSecond;
-    }
-    public string getCircle()
-    {
-        return circle;
-    }
-    public void setCircle(string circle)
-    {
-        this.circle = circle;
-    }
-}
-
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
-
 }
