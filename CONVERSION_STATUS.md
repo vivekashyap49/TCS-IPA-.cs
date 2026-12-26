@@ -53,7 +53,8 @@ The existing Java-to-C# translations are being reviewed and rewritten incrementa
 - **IPA01:** rewritten in idiomatic C#; detailed guide added at `IPA01/SOLUTION.md`.
 - **IPA01 verification:** complete .NET 8 repository build passed with 0 warnings and 0 errors; its sample and edge-case checks passed.
 - **IPA02:** rewritten in idiomatic C#; detailed guide added at `IPA02/SOLUTION.md`. The original Java method returned the first brand match; the C# implementation follows the question and finds the second-highest matching object in one pass.
-- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 80 regression scenarios passed with 0 failures in GitHub Actions run [#51965143528](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965143528).
+- **IPA03:** rewritten in idiomatic C#; detailed guide added at `IPA03/SOLUTION.md`. The source question's null-condition sentence conflicts with its stated second-highest non-day-scholar requirement; the implementation follows the method objective and sample-consistent interpretation.
+- **Current verification:** .NET 8 build passed with 0 warnings and 0 errors; 83 regression scenarios passed with 0 failures in GitHub Actions run [#51965523344](https://github.com/vivekashyap49/TCS-IPA-.cs/actions/runs/51965523344).
 - **Remaining IPA solutions and the 71 standalone Practice programs:** pending individual review and rewrite.
 - Progress tracker: [REWRITE_PROGRESS.md](REWRITE_PROGRESS.md).
 
