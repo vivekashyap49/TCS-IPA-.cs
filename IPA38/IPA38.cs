@@ -1,128 +1,216 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-namespace IPA38_IPA38
+
+namespace IPA38
 {
-
-public class IPA38 {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        HeadSets[] hs = new HeadSets[4];
-        for (int i = 0; i < hs.Length; i++) {
-            string a = sc.nextLine();
-            string b = sc.nextLine();
-            int c = sc.nextInt();sc.nextLine();
-            bool d = sc.nextBoolean();sc.nextLine();
-
-            hs[i] = new HeadSets(a,b,c,d);
-        }
-        string br = sc.nextLine();
-        int ans1 = findTotalPriceForGivenBrand(hs,br);
-        if(ans1!=0)
-        {
-            Console.WriteLine(ans1);
-        }
-        else
-        {
-            Console.WriteLine("No Headsets available with the given brand");
-        }
-        HeadSets ans2 = findAvailableHeadsetWithSecondMinPrice(hs);
-        if(ans2!=null)
-        {
-            Console.WriteLine(ans2.getHname());
-            Console.WriteLine(ans2.getPrice());
-        }
-        else
-        {
-            Console.WriteLine("No Headsets available");
-        }
-    }
-
-    public static int findTotalPriceForGivenBrand(HeadSets[]h, string b)
+    public class Solution
     {
-        int sum = 0;
-        for (int i = 0; i < h.Length; i++) {
-            if(string.Equals(h[i].getBrand(), b, StringComparison.OrdinalIgnoreCase))
+        private const int HeadsetCount = 4;
+
+        public static void Main(string[] args)
+        {
+            HeadSets[] headsets = new HeadSets[HeadsetCount];
+
+            for (int i = 0; i < headsets.Length; i++)
             {
-                sum += h[i].getPrice();
+                string headsetName = ReadRequiredLine();
+                string brand = ReadRequiredLine();
+                int price = ReadInt();
+                bool available = ReadBoolean();
+
+                headsets[i] = new HeadSets(
+                    headsetName,
+                    brand,
+                    price,
+                    available);
+            }
+
+            string requestedBrand = ReadRequiredLine();
+
+            int totalPrice = findTotalPriceForGivenBrand(
+                headsets,
+                requestedBrand);
+
+            if (totalPrice > 0)
+            {
+                Console.WriteLine(totalPrice);
+            }
+            else
+            {
+                Console.WriteLine(
+                    "No Headsets available with the given brand");
+            }
+
+            HeadSets secondMinimumAvailable =
+                findAvailableHeadsetWithSecondMinPrice(headsets);
+
+            if (secondMinimumAvailable == null)
+            {
+                Console.WriteLine("No Headsets available");
+            }
+            else
+            {
+                Console.WriteLine(secondMinimumAvailable.getHname());
+                Console.WriteLine(secondMinimumAvailable.getPrice());
             }
         }
-        return sum;
-    }
 
-    public static HeadSets findAvailableHeadsetWithSecondMinPrice(HeadSets[] h)
-    {
-        for (int i = 0; i < h.Length-1; i++) {
-            for (int j = i+1; j < h.Length; j++) {
-                if(h[i].getPrice()>h[j].getPrice())
+        // Returns the total price of all headsets belonging to the brand.
+        // Brand matching is case-insensitive.
+        public static int findTotalPriceForGivenBrand(
+            HeadSets[] headsets,
+            string brand)
+        {
+            if (headsets == null || brand == null)
+            {
+                return 0;
+            }
+
+            int totalPrice = 0;
+
+            foreach (HeadSets headset in headsets)
+            {
+                if (headset != null &&
+                    string.Equals(
+                        headset.getBrand(),
+                        brand,
+                        StringComparison.OrdinalIgnoreCase))
                 {
-                    HeadSets k = h[i];
-                    h[i] = h[j];
-                    h[j] = k;
+                    totalPrice += headset.getPrice();
                 }
             }
-        }
-        if(h[1].getAvailable()==true)
-        {
-            return h[1];
-        }
-        else
-        {
-            return null;
-        }
-    }
-}
-public class HeadSets
-{
-    private string hname;
-    private string brand;
-    private int price;
-    private bool available;
-    public HeadSets(string hname, string brand, int price,bool available)
-    {
-        this.hname = hname;
-        this.brand = brand;
-        this.price = price;
-        this.available = available;
-    }
-    public string getHname()
-    {
-        return hname;
-    }
-    public void setHname(string hname)
-    {
-        this.hname = hname;
-    }
-    public string getBrand()
-    {
-        return brand;
-    }
-    public void setBrand(string brand)
-    {
-        this.brand = brand;
-    }
-    public int getPrice()
-    {
-        return price;
-    }
-    public void setPrice(int price)
-    {
-        this.price = price;
-    }
-    public bool getAvailable()
-    {
-        return available;
-    }
-    public void setAvailable(bool available)
-    {
-        this.available = available;
-    }
-}
 
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
+            return totalPrice;
+        }
 
+        // Finds the second-lowest-priced headset among ALL headsets.
+        // It returns that headset only if it is available. It does not skip
+        // an unavailable second-lowest headset to choose a more expensive one.
+        // The question guarantees that no two headsets have the same price.
+        public static HeadSets findAvailableHeadsetWithSecondMinPrice(
+            HeadSets[] headsets)
+        {
+            if (headsets == null || headsets.Length < 2)
+            {
+                return null;
+            }
+
+            HeadSets minimum = null;
+            HeadSets secondMinimum = null;
+
+            foreach (HeadSets headset in headsets)
+            {
+                if (headset == null)
+                {
+                    continue;
+                }
+
+                if (minimum == null ||
+                    headset.getPrice() < minimum.getPrice())
+                {
+                    secondMinimum = minimum;
+                    minimum = headset;
+                }
+                else if (secondMinimum == null ||
+                         headset.getPrice() < secondMinimum.getPrice())
+                {
+                    secondMinimum = headset;
+                }
+            }
+
+            if (secondMinimum == null || !secondMinimum.getAvailable())
+            {
+                return null;
+            }
+
+            return secondMinimum;
+        }
+
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
+
+            if (value == null)
+            {
+                throw new InvalidOperationException(
+                    "Unexpected end of input.");
+            }
+
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+
+        private static bool ReadBoolean()
+        {
+            return bool.Parse(ReadRequiredLine().Trim());
+        }
+    }
+
+    public class HeadSets
+    {
+        private string hname;
+        private string brand;
+        private int price;
+        private bool available;
+
+        public HeadSets(
+            string hname,
+            string brand,
+            int price,
+            bool available)
+        {
+            this.hname = hname;
+            this.brand = brand;
+            this.price = price;
+            this.available = available;
+        }
+
+        public string getHname()
+        {
+            return hname;
+        }
+
+        public void setHname(string value)
+        {
+            hname = value;
+        }
+
+        public string getBrand()
+        {
+            return brand;
+        }
+
+        public void setBrand(string value)
+        {
+            brand = value;
+        }
+
+        public int getPrice()
+        {
+            return price;
+        }
+
+        public void setPrice(int value)
+        {
+            price = value;
+        }
+
+        public bool getAvailable()
+        {
+            return available;
+        }
+
+        public void setAvailable(bool value)
+        {
+            available = value;
+        }
+    }
 }
