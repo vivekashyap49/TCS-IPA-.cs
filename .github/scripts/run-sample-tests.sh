@@ -5169,7 +5169,7 @@ run_contains "IPA50 negative transfer amount is rejected" "IPA50/Answer.cs" "/tm
   "Transfer amount must be positive."
 
 # IPA51 - Beach
-run_input_sample "IPA51 sample" "IPA51/Answer.cs" $'4' <<'INPUT'
+run_input_sample "IPA51 original sample" "IPA51/Answer.cs" $'4' <<'INPUT'
 1001
 Puri
 3
@@ -5187,6 +5187,90 @@ Digha
 4
 5500
 digha
+5000
+INPUT
+
+run_input_sample "IPA51 case-insensitive name matching" "IPA51/Answer.cs" $'2' <<'INPUT'
+1
+Digha
+5
+6000
+2
+DIGHA
+2
+7000
+3
+Puri
+1
+9000
+4
+Goa
+4
+8000
+dIgHa
+5000
+INPUT
+
+run_input_sample "IPA51 cost equal to threshold is excluded" "IPA51/Answer.cs" $'No beach found' <<'INPUT'
+1
+Digha
+2
+5000
+2
+Digha
+3
+5000
+3
+Puri
+4
+7000
+4
+Goa
+5
+8000
+Digha
+5000
+INPUT
+
+run_input_sample "IPA51 minimum rating is selected independent of input order" "IPA51/Answer.cs" $'1' <<'INPUT'
+1
+Digha
+5
+7000
+2
+Digha
+1
+9000
+3
+Digha
+4
+8000
+4
+Puri
+2
+9500
+Digha
+5000
+INPUT
+
+run_input_sample "IPA51 no matching beach name" "IPA51/Answer.cs" $'No beach found' <<'INPUT'
+1
+Digha
+5
+7000
+2
+Digha
+4
+8000
+3
+Puri
+3
+9000
+4
+Goa
+2
+9500
+Marina
 5000
 INPUT
 

@@ -1,94 +1,162 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
+
 namespace IPA51_Answer
 {
-
-public class Answer {
-    public static void Main(string[] args) {
-        Scanner sc = new Scanner();
-        Beach[] bc = new Beach[4];
-        for (int i = 0; i < bc.Length; i++) {
-            int a = sc.nextInt();sc.nextLine();
-            string b = sc.nextLine();
-            int c = sc.nextInt();
-            int d = sc.nextInt();
-            sc.nextLine();
-            bc[i] = new Beach(a,b,c,d);
-        }
-        string e = sc.nextLine();
-        int f = sc.nextInt();
-        int ans = findLeastRatingWithName(bc,e,f);
-        if(ans!=0)
-        {
-            Console.WriteLine(ans);
-        }
-        else
-        {
-            Console.WriteLine("No beach found");
-        }
-
-    }
-    public static int findLeastRatingWithName(Beach[] bc, string e, int f)
+    public class Answer
     {
-        int[] rate = new int[0];
-        for (int i = 0; i < bc.Length; i++) {
-            if(string.Equals(bc[i].getName(), e, StringComparison.OrdinalIgnoreCase) && bc[i].getCost()>f)
+        private const int BeachCount = 4;
+
+        public static void Main(string[] args)
+        {
+            Beach[] beaches = new Beach[BeachCount];
+
+            for (int i = 0; i < beaches.Length; i++)
             {
-                rate = JavaCompat.CopyOf(rate, rate.Length+1);
-                rate[rate.Length-1] = bc[i].getRating();
-                Array.Sort(rate);
+                int id = ReadInt();
+                string name = ReadRequiredLine();
+                int rating = ReadInt();
+                int cost = ReadInt();
+
+                beaches[i] = new Beach(id, name, rating, cost);
+            }
+
+            string requestedName = ReadRequiredLine();
+            int minimumCost = ReadInt();
+
+            int leastRating = findLeastRatingWithName(
+                beaches,
+                requestedName,
+                minimumCost);
+
+            if (leastRating == 0)
+            {
+                Console.WriteLine("No beach found");
+            }
+            else
+            {
+                Console.WriteLine(leastRating);
             }
         }
-        if(rate.Length>0)
+
+        // Finds the minimum rating among beaches with the requested name
+        // and a cost strictly greater than minimumCost.
+        public static int findLeastRatingWithName(
+            Beach[] beaches,
+            string requestedName,
+            int minimumCost)
         {
-            return rate[0];
+            if (beaches == null ||
+                beaches.Length == 0 ||
+                requestedName == null)
+            {
+                return 0;
+            }
+
+            bool found = false;
+            int minimumRating = int.MaxValue;
+
+            foreach (Beach beach in beaches)
+            {
+                if (beach == null)
+                {
+                    continue;
+                }
+
+                bool nameMatches = string.Equals(
+                    beach.getName(),
+                    requestedName,
+                    StringComparison.OrdinalIgnoreCase);
+
+                if (!nameMatches || beach.getCost() <= minimumCost)
+                {
+                    continue;
+                }
+
+                if (!found || beach.getRating() < minimumRating)
+                {
+                    minimumRating = beach.getRating();
+                    found = true;
+                }
+            }
+
+            return found ? minimumRating : 0;
         }
-        return 0;
-    }
-}
-public class Beach
-{
-    private int id;
-    private string name;
-    private int rating;
-    private int cost;
-    public Beach(int id, string name, int rating, int cost) {
-        this.id = id;
-        this.name = name;
-        this.rating = rating;
-        this.cost = cost;
-    }
-    public int getId() {
-        return id;
-    }
-    public void setId(int id) {
-        this.id = id;
-    }
-    public string getName() {
-        return name;
-    }
-    public void setName(string name) {
-        this.name = name;
-    }
-    public int getRating() {
-        return rating;
-    }
-    public void setRating(int rating) {
-        this.rating = rating;
-    }
-    public int getCost() {
-        return cost;
-    }
-    public void setCost(int cost) {
-        this.cost = cost;
-    }
-}
 
-internal class Scanner { private readonly string input=Console.In.ReadToEnd(); private int position=0; private void Skip(){while(position<input.Length&&char.IsWhiteSpace(input[position]))position++;} public string next(){Skip();int st=position;while(position<input.Length&&!char.IsWhiteSpace(input[position]))position++;return input.Substring(st,position-st);} public string nextLine(){if(position>=input.Length)return "";if(input[position]=='\r'||input[position]=='\n'){if(input[position++]=='\r'&&position<input.Length&&input[position]=='\n')position++;else if(position<input.Length&&input[position]=='\n')position++;return "";}int st=position;while(position<input.Length&&input[position]!='\r'&&input[position]!='\n')position++;string v=input.Substring(st,position-st);if(position<input.Length&&input[position]=='\r')position++;if(position<input.Length&&input[position]=='\n')position++;return v;} public int nextInt()=>int.Parse(next(),CultureInfo.InvariantCulture); public long nextLong()=>long.Parse(next(),CultureInfo.InvariantCulture); public double nextDouble()=>double.Parse(next(),CultureInfo.InvariantCulture); public bool nextBoolean()=>bool.Parse(next()); public void close(){} }
-internal static class JavaCompat { public static T[] CopyOf<T>(T[] a,int n){Array.Resize(ref a,n);return a;} public static string JoinArray<T>(T[] a)=>"["+string.Join(", ",a)+"]"; public static string Format(string f,params object[] a)=>Fmt(f,a); public static void Printf(string f,params object[] a)=>Console.Write(Fmt(f,a)); private static string Fmt(string f,object[] a){int i=0;return Regex.Replace(f,@"%([-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%])",m=>{string z=m.Value;if(z=="%%")return "%";if(z=="%n")return Environment.NewLine;if(i>=a.Length)return z;object v=a[i++];char c=z[z.Length-1];if(c=='d'||c=='i')return Convert.ToInt64(v,CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);if(c=='f'||c=='F'){Match p=Regex.Match(z,@"\.(\d+)");int n=p.Success?int.Parse(p.Groups[1].Value):6;return Convert.ToDouble(v,CultureInfo.InvariantCulture).ToString("F"+n,CultureInfo.InvariantCulture);}return Convert.ToString(v,CultureInfo.InvariantCulture);});} }
+        private static string ReadRequiredLine()
+        {
+            string value = Console.ReadLine();
 
+            if (value == null)
+            {
+                throw new InvalidOperationException("Unexpected end of input.");
+            }
+
+            return value;
+        }
+
+        private static int ReadInt()
+        {
+            return int.Parse(
+                ReadRequiredLine().Trim(),
+                NumberStyles.Integer,
+                CultureInfo.InvariantCulture);
+        }
+    }
+
+    public class Beach
+    {
+        private int id;
+        private string name;
+        private int rating;
+        private int cost;
+
+        public Beach(int id, string name, int rating, int cost)
+        {
+            this.id = id;
+            this.name = name;
+            this.rating = rating;
+            this.cost = cost;
+        }
+
+        public int getId()
+        {
+            return id;
+        }
+
+        public void setId(int id)
+        {
+            this.id = id;
+        }
+
+        public string getName()
+        {
+            return name;
+        }
+
+        public void setName(string name)
+        {
+            this.name = name;
+        }
+
+        public int getRating()
+        {
+            return rating;
+        }
+
+        public void setRating(int rating)
+        {
+            this.rating = rating;
+        }
+
+        public int getCost()
+        {
+            return cost;
+        }
+
+        public void setCost(int cost)
+        {
+            this.cost = cost;
+        }
+    }
 }
